@@ -25,3 +25,5 @@ Enquiries accept email, international phone, WhatsApp number, Telegram username/
 Project folders use USD amounts: (0,100000], (100000,1000000], (1000000,100000000], (100000000,+∞). Administrators provide amountUSD for new projects; legacy records without an amount appear only under All projects. Kyrgyz is supported throughout public pages, forms, SEO, content publishing and language selection.
 
 Displayed company address updated at the owner’s request: Bishkek, 130/2 Anarbek Bakaev Street (all six locales).
+
+Services contain nine supplied directions and 58 detailed items in six locales, using native accessible details/summary sections. Architectural design is featured on the homepage. A service-specific CTA preselects the service in the enquiry form; the selected service is saved to the admin-only enquiry record. Fees and qualifications/licensing conditions appear alongside the relevant services.
