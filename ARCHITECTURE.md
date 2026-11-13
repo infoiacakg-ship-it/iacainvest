@@ -31,3 +31,5 @@ Services contain nine supplied directions and 58 detailed items in six locales, 
 Investor pages introduce Kyrgyzstan opportunities, three concrete CAIA service benefits, illustrative sector interests and a prominent enquiry path in six languages. Sector topics do not represent published project availability.
 
 Kyrgyzstan country outlook and sector context reference primary sources: National Investment Agency country guide, World Bank country overview, ADB country overview and EAEU accession treaty. External source links are available on investor pages. No investment returns, exemptions or project availability are promised.
+
+Investor page now publishes the full owner-provided invitation, including seven investment sectors, seven support stages, five statutory-protection points and the director signature, translated into six languages. WTO membership source: https://www.wto.org/english/thewto_e/countries_e/kyrgyz_republic_e.htm . The previous country overview is replaced on the investor route to avoid duplicated messaging.
