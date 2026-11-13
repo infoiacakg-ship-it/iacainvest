@@ -1,0 +1,6 @@
+import pathlib,json
+p=pathlib.Path(__file__).parent
+out='const D='+ (p/'translations.json').read_text()+';\nconst TEMPLATE='+json.dumps((p/'page.html').read_text())+';\nconst CLIENT='+json.dumps((p/'client.js').read_text())+';\n'+(p/'server.js').read_text()
+(p/'dist/server/index.js').write_text(out)
+(p/'dist/.openai').mkdir(exist_ok=True)
+(p/'dist/.openai/hosting.json').write_text((p/'.openai/hosting.json').read_text())

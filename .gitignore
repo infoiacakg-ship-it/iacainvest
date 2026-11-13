@@ -1,0 +1,5 @@
+work/
+worker.mjs
+dist/
+*.tar.gz
+.env*

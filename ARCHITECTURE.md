@@ -1,0 +1,21 @@
+# CAIA
+
+Server-rendered multilingual Cloudflare Worker, no application dependencies.
+
+- `/ru`, `/en`, `/zh`, `/tr`, `/ar`: locale-specific HTML and SEO metadata; Arabic RTL.
+- `/[locale]/investors`, `/entrepreneurs`, `/services`, `/projects`, `/media`, `/contacts`.
+- `/[locale]/admin`: server-authorized publishing and enquiries. `ADMIN_USER_IDS` is a comma-separated allowlist of Sites authenticated user IDs. Denied by default.
+- R2 `BUCKET`: private project and media records, incoming enquiries. Only published projects/media are read by public pages. No public enquiry API or user-to-user communication.
+- `/api/enquiries`: intake disabled until `INTAKE_ENABLED=true`, storage and administrator access are configured. Required consent, validation, body limits, same-origin writes, honeypot.
+- `/api/admin/*`: server-side authorization; publish/delete projects and media, read/delete enquiries. Personal data never stored in browser storage.
+- `/sitemap.xml`, `/robots.txt`, canonical URLs, hreflang, Organization JSON-LD. Search ranking cannot be guaranteed. Private preview is not discoverable by search engines.
+
+## Before public launch
+
+Confirm contact email/WhatsApp, legal address transcription, director's Latin transliteration, privacy notice (controller, retention, deletion/contact), administrator identity and service scope. Configure ADMIN_USER_IDS and enable intake only after approval of privacy details. Add production rate limiting/anti-abuse, retention automation, backup and monitoring. Publish official project/news content. Set public access only on explicit owner request. Submit domain to Google Search Console and Yandex Webmaster.
+
+## Build
+
+`python build.py`, then `node --check dist/server/index.js`.
+
+Rendering uses escaped company/editor data. Hosted sign-in is dispatch-owned. Website templates and translations are versioned; admin manages projects and media. General page copy is edited in source.
