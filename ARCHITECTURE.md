@@ -1,35 +1,38 @@
 # CAIA
 
-Server-rendered multilingual Cloudflare Worker, no application dependencies.
+Dependency-free server-rendered Cloudflare Worker. Build: `python build.py`.
 
-- `/ru`, `/ky`, `/en`, `/zh`, `/tr`, `/ar`: locale-specific HTML and SEO metadata; Arabic RTL.
-- `/[locale]/investors`, `/entrepreneurs`, `/services`, `/projects`, `/media`, `/contacts`.
-- `/[locale]/admin`: server-authorized publishing and enquiries. `ADMIN_USER_IDS` is a comma-separated allowlist of Sites authenticated user IDs. Denied by default.
-- R2 `BUCKET`: private project and media records, incoming enquiries. Only published projects/media are read by public pages. No public enquiry API or user-to-user communication.
-- `/api/enquiries`: intake disabled until `INTAKE_ENABLED=true`, storage and administrator access are configured. Required consent, validation, body limits, same-origin writes, honeypot.
-- `/api/admin/*`: server-side authorization; publish/delete projects and media, read/delete enquiries. Personal data never stored in browser storage.
-- `/sitemap.xml`, `/robots.txt`, canonical URLs, hreflang, Organization JSON-LD. Search ranking cannot be guaranteed. Private preview is not discoverable by search engines.
+## Structure
 
-## Before public launch
+- `server.js`: six-language public pages and enquiry handling.
+- `cms-server.js`: content loading, owner enrollment, authorization and CMS API.
+- `client.js`: public interactions; `admin-client.js`: CMS interface.
+- `translations.json`: original content, preserved as the baseline for restoring text.
+- `page.html`: shared document/styles; `build.py`: embeds assets in `dist/server/index.js`.
+- `.openai/hosting.json`: Site identity and private R2 binding `BUCKET`.
 
-Confirm contact email/WhatsApp, director's Latin transliteration, privacy notice (controller, retention, deletion/contact), administrator identity and service scope. Configure ADMIN_USER_IDS and enable intake only after approval of privacy details. Add production rate limiting/anti-abuse, retention automation, backup and monitoring. Publish official project/news content. Set public access only on explicit owner request. Submit domain to Google Search Console and Yandex Webmaster.
+## Administration
 
-## Build
+`/[locale]/admin` provides text editing for six languages, navigation rename/order/visibility, company contacts, base colours, project/news CRUD, additional text pages, and private enquiries with processing status. Changes are explicitly saved/published. Hidden navigation entries preserve the underlying page. New pages can become menu entries; removal deletes their content after confirmation. Custom page bodies are plain text, with line breaks preserved.
 
-`python build.py`, then `node --check dist/server/index.js`.
+Editable content uses validated, whitelisted leaf paths. Original content and saved overrides are merged at request time; per-language edits do not overwrite other languages. No admin data or account email is included in public responses. Navigation order, contact channels and theme are global. Rekvizites/address, company name and translations are per language. Existing legacy records without publication state remain published.
 
-Rendering uses escaped company/editor data. Hosted sign-in is dispatch-owned. Website templates and translations are versioned; admin manages projects and media. General page copy is edited in source.
+R2 stores `cms/locales/<locale>.json`, `cms/site.json`, `auth/owner.json`, and private `projects/`, `news/`, `pages/`, `enquiries/` prefixes. Public pages load only published project/news/page records. Content and settings use optimistic revision checks and conditional ETag writes. Record edits use UUID revisions and conditional writes. Deletions require confirmation and are permanent. There is no full visual layout editor or media upload manager.
 
-Enquiries accept email, international phone, WhatsApp number, Telegram username/phone and WeChat ID. At least one contact is required; email is optional. Preferred method, when selected, must have corresponding contact details. All contact fields are validated server-side and remain admin-only.
+## Owner access
 
-Project folders use USD amounts: (0,100000], (100000,1000000], (1000000,100000000], (100000000,+∞). Administrators provide amountUSD for new projects; legacy records without an amount appear only under All projects. Kyrgyz is supported throughout public pages, forms, SEO, content publishing and language selection.
+Sites dispatch owns ChatGPT sign-in. The Site owner’s verified account email is configured as the secret `ADMIN_BOOTSTRAP_EMAIL` outside source. First setup requires a matching dispatch-authenticated email and user ID, an explicit same-origin POST, and an atomic write of the Site-scoped ID to `auth/owner.json`. After enrollment, authorization uses that stable ID, not the email. Existing `ADMIN_USER_IDS` is also supported. All CMS operations enforce server-side authorization. An unauthenticated visitor, service bypass token without identity, or other signed-in account cannot administer the site.
 
-Displayed company address updated at the owner’s request: Bishkek, 130/2 Anarbek Bakaev Street (all six locales).
+No passwords, sign-up flows or user-to-user communication are implemented. Owner activation is completed in the browser after signing in to the account that owns the Site. Access audience remains owner-private pending an explicit public-launch request.
 
-Services contain nine supplied directions and 58 detailed items in six locales, using native accessible details/summary sections. Architectural design is featured on the homepage. A service-specific CTA preselects the service in the enquiry form; the selected service is saved to the admin-only enquiry record. Fees and qualifications/licensing conditions appear alongside the relevant services.
+## Personal data and launch
 
-Investor pages introduce Kyrgyzstan opportunities, three concrete CAIA service benefits, illustrative sector interests and a prominent enquiry path in six languages. Sector topics do not represent published project availability.
+Enquiries accept email, phone, WhatsApp, Telegram and WeChat; at least one is required. A preferred channel requires corresponding contact information. Only administrators can read, update status or delete enquiries. Data is not stored in browser storage. Intake remains disabled unless `INTAKE_ENABLED=true` and administrator access/storage are configured. Contact info, service selection, consent time and enquiry purpose are stored privately when intake is enabled.
 
-Kyrgyzstan country outlook and sector context reference primary sources: National Investment Agency country guide, World Bank country overview, ADB country overview and EAEU accession treaty. External source links are available on investor pages. No investment returns, exemptions or project availability are promised.
+Before public launch: confirm official contacts and privacy policy (controller, retention, deletion process), enable and test intake, configure abuse/rate limiting, retention, backups and monitoring, then approve public access and domain. There is no automated backup/retention policy yet. No search ranking is guaranteed.
 
-Investor page now publishes the full owner-provided invitation, including seven investment sectors, seven support stages, five statutory-protection points and the director signature, translated into six languages. WTO membership source: https://www.wto.org/english/thewto_e/countries_e/kyrgyz_republic_e.htm . The previous country overview is replaced on the investor route to avoid duplicated messaging.
+## Verification
+
+`node --check dist/server/index.js`, `node --check client.js`, `node --check admin-client.js`, `node tests/cms.test.mjs`.
+
+The CMS tests cover owner enrollment and takeover prevention, stable identity, server authorization, XSS, language content publishing, revision conflicts, contacts, navigation, strict theme validation, draft/public records, project/news/custom-page CRUD and enquiry confidentiality. Managed browser QA requires the platform `cua_repl.js` tool; it is unavailable in this session, so interactive browser verification is still required.
