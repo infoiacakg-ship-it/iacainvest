@@ -6,6 +6,7 @@ Dependency-free server-rendered Cloudflare Worker. Build: `python build.py`.
 
 - `server.js`: six-language public pages and enquiry handling.
 - `cms-server.js`: content loading, owner enrollment, authorization and CMS API.
+- `media-server.js`: authenticated multipart uploads, binary R2 storage and record-bound media delivery.
 - `client.js`: public interactions; `admin-client.js`: CMS interface.
 - `translations.json`: original content, preserved as the baseline for restoring text.
 - `page.html`: shared document/styles; `build.py`: embeds assets in `dist/server/index.js`.
@@ -17,7 +18,7 @@ Dependency-free server-rendered Cloudflare Worker. Build: `python build.py`.
 
 Editable content uses validated, whitelisted leaf paths. Original content and saved overrides are merged at request time; per-language edits do not overwrite other languages. No admin data or account email is included in public responses. Navigation order, contact channels and theme are global. Rekvizites/address, company name and translations are per language. Existing legacy records without publication state remain published.
 
-R2 stores `cms/locales/<locale>.json`, `cms/site.json`, `auth/owner.json`, and private `projects/`, `news/`, `pages/`, `enquiries/` prefixes. Public pages load only published project/news/page records. Content and settings use optimistic revision checks and conditional ETag writes. Record edits use UUID revisions and conditional writes. Deletions require confirmation and are permanent. There is no full visual layout editor or media upload manager.
+R2 stores `cms/locales/<locale>.json`, `cms/site.json`, `auth/owner.json`, and private `projects/`, `news/`, `pages/`, `enquiries/` prefixes. Public pages load only published project/news/page records. Content and settings use optimistic revision checks and conditional ETag writes. Record edits use UUID revisions and conditional writes. Deletions require confirmation and are permanent. There is no full visual layout editor. Record editors support image, document and video attachments.
 
 ## Owner access
 
@@ -38,3 +39,9 @@ Before public launch: confirm official contacts and privacy policy (controller, 
 The CMS tests cover owner enrollment and takeover prevention, stable identity, server authorization, XSS, language content publishing, revision conflicts, contacts, navigation, strict theme validation, draft/public records, project/news/custom-page CRUD and enquiry confidentiality. Managed browser QA requires the platform `cua_repl.js` tool; it is unavailable in this session, so interactive browser verification is still required.
 
 Embedded scripts and JSON use a single-pass function-based template substitution so JavaScript dollar sequences and user text remain literal. `tests/rendering.test.mjs` compiles the actual delivered script on all six-language routes and executes the real activation-button handler against a controlled DOM/API fixture. Public identity uses a provisional IACA wordmark until the owner supplies final brand artwork.
+
+## Media attachments
+
+Administrators can attach up to eight files per project, publication or custom page, each up to 10 MiB. JPG/PNG/WebP/GIF, PDF, DOCX/XLSX/PPTX and MP4/WebM are accepted, with filename-extension and binary-signature checks. HTML and SVG are rejected. Files use separate `uploads-data/` binary and `uploads-meta/` JSON prefixes. Public URLs validate the owning published record and its attachment list; drafts require admin identity. Responses disable caching so unpublishing also removes public file access. Documents are served as downloads with nosniff; no malicious-file scanning is claimed. Images support alt text and selecting a cover. Removing an existing attachment takes effect when saving the record; unlinked binary objects are retained privately unless explicitly deleted. Newly uploaded pending files can be removed and deleted.
+
+`tests/media.test.mjs` verifies backend file validation and privacy, publishing/unpublishing, downloads/deletion, and executes the actual record-form upload handler against controlled DOM and fetch fixtures. The homepage now uses a distinct split layout with text and a separate illustrative mountain image; no company or project results are invented.
