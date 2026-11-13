@@ -36,3 +36,5 @@ Before public launch: confirm official contacts and privacy policy (controller, 
 `node --check dist/server/index.js`, `node --check client.js`, `node --check admin-client.js`, `node tests/cms.test.mjs`.
 
 The CMS tests cover owner enrollment and takeover prevention, stable identity, server authorization, XSS, language content publishing, revision conflicts, contacts, navigation, strict theme validation, draft/public records, project/news/custom-page CRUD and enquiry confidentiality. Managed browser QA requires the platform `cua_repl.js` tool; it is unavailable in this session, so interactive browser verification is still required.
+
+Embedded scripts and JSON use a single-pass function-based template substitution so JavaScript dollar sequences and user text remain literal. `tests/rendering.test.mjs` compiles the actual delivered script on all six-language routes and executes the real activation-button handler against a controlled DOM/API fixture. Public identity uses a provisional IACA wordmark until the owner supplies final brand artwork.

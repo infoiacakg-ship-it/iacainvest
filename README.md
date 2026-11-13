@@ -13,4 +13,4 @@
 
 Если появилось предупреждение о конфликте, сохраните свой текст отдельно и заново откройте раздел: данные могли измениться в другом окне.
 
-Проверки: `python build.py && node tests/cms.test.mjs`.
+Проверки: `python build.py && node tests/cms.test.mjs && node tests/rendering.test.mjs`.
