@@ -1,4 +1,4 @@
-# CAIA
+# IACA
 
 Dependency-free server-rendered Cloudflare Worker. Build: `python build.py`.
 
