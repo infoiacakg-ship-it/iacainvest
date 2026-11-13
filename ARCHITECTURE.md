@@ -2,7 +2,7 @@
 
 Server-rendered multilingual Cloudflare Worker, no application dependencies.
 
-- `/ru`, `/en`, `/zh`, `/tr`, `/ar`: locale-specific HTML and SEO metadata; Arabic RTL.
+- `/ru`, `/ky`, `/en`, `/zh`, `/tr`, `/ar`: locale-specific HTML and SEO metadata; Arabic RTL.
 - `/[locale]/investors`, `/entrepreneurs`, `/services`, `/projects`, `/media`, `/contacts`.
 - `/[locale]/admin`: server-authorized publishing and enquiries. `ADMIN_USER_IDS` is a comma-separated allowlist of Sites authenticated user IDs. Denied by default.
 - R2 `BUCKET`: private project and media records, incoming enquiries. Only published projects/media are read by public pages. No public enquiry API or user-to-user communication.
@@ -21,3 +21,5 @@ Confirm contact email/WhatsApp, legal address transcription, director's Latin tr
 Rendering uses escaped company/editor data. Hosted sign-in is dispatch-owned. Website templates and translations are versioned; admin manages projects and media. General page copy is edited in source.
 
 Enquiries accept email, international phone, WhatsApp number, Telegram username/phone and WeChat ID. At least one contact is required; email is optional. Preferred method, when selected, must have corresponding contact details. All contact fields are validated server-side and remain admin-only.
+
+Project folders use USD amounts: (0,100000], (100000,1000000], (1000000,100000000], (100000000,+∞). Administrators provide amountUSD for new projects; legacy records without an amount appear only under All projects. Kyrgyz is supported throughout public pages, forms, SEO, content publishing and language selection.
