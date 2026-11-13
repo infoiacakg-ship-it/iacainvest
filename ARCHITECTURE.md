@@ -12,7 +12,7 @@ Server-rendered multilingual Cloudflare Worker, no application dependencies.
 
 ## Before public launch
 
-Confirm contact email/WhatsApp, legal address transcription, director's Latin transliteration, privacy notice (controller, retention, deletion/contact), administrator identity and service scope. Configure ADMIN_USER_IDS and enable intake only after approval of privacy details. Add production rate limiting/anti-abuse, retention automation, backup and monitoring. Publish official project/news content. Set public access only on explicit owner request. Submit domain to Google Search Console and Yandex Webmaster.
+Confirm contact email/WhatsApp, director's Latin transliteration, privacy notice (controller, retention, deletion/contact), administrator identity and service scope. Configure ADMIN_USER_IDS and enable intake only after approval of privacy details. Add production rate limiting/anti-abuse, retention automation, backup and monitoring. Publish official project/news content. Set public access only on explicit owner request. Submit domain to Google Search Console and Yandex Webmaster.
 
 ## Build
 
@@ -23,3 +23,5 @@ Rendering uses escaped company/editor data. Hosted sign-in is dispatch-owned. We
 Enquiries accept email, international phone, WhatsApp number, Telegram username/phone and WeChat ID. At least one contact is required; email is optional. Preferred method, when selected, must have corresponding contact details. All contact fields are validated server-side and remain admin-only.
 
 Project folders use USD amounts: (0,100000], (100000,1000000], (1000000,100000000], (100000000,+∞). Administrators provide amountUSD for new projects; legacy records without an amount appear only under All projects. Kyrgyz is supported throughout public pages, forms, SEO, content publishing and language selection.
+
+Displayed company address updated at the owner’s request: Bishkek, 130/2 Anarbek Bakaev Street (all six locales).
