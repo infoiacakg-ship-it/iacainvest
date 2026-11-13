@@ -29,3 +29,5 @@ Displayed company address updated at the owner’s request: Bishkek, 130/2 Anarb
 Services contain nine supplied directions and 58 detailed items in six locales, using native accessible details/summary sections. Architectural design is featured on the homepage. A service-specific CTA preselects the service in the enquiry form; the selected service is saved to the admin-only enquiry record. Fees and qualifications/licensing conditions appear alongside the relevant services.
 
 Investor pages introduce Kyrgyzstan opportunities, three concrete CAIA service benefits, illustrative sector interests and a prominent enquiry path in six languages. Sector topics do not represent published project availability.
+
+Kyrgyzstan country outlook and sector context reference primary sources: National Investment Agency country guide, World Bank country overview, ADB country overview and EAEU accession treaty. External source links are available on investor pages. No investment returns, exemptions or project availability are promised.
