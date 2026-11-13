@@ -27,3 +27,5 @@ Project folders use USD amounts: (0,100000], (100000,1000000], (1000000,10000000
 Displayed company address updated at the owner’s request: Bishkek, 130/2 Anarbek Bakaev Street (all six locales).
 
 Services contain nine supplied directions and 58 detailed items in six locales, using native accessible details/summary sections. Architectural design is featured on the homepage. A service-specific CTA preselects the service in the enquiry form; the selected service is saved to the admin-only enquiry record. Fees and qualifications/licensing conditions appear alongside the relevant services.
+
+Investor pages introduce Kyrgyzstan opportunities, three concrete CAIA service benefits, illustrative sector interests and a prominent enquiry path in six languages. Sector topics do not represent published project availability.
