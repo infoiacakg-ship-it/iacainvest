@@ -19,3 +19,5 @@ Confirm contact email/WhatsApp, legal address transcription, director's Latin tr
 `python build.py`, then `node --check dist/server/index.js`.
 
 Rendering uses escaped company/editor data. Hosted sign-in is dispatch-owned. Website templates and translations are versioned; admin manages projects and media. General page copy is edited in source.
+
+Enquiries accept email, international phone, WhatsApp number, Telegram username/phone and WeChat ID. At least one contact is required; email is optional. Preferred method, when selected, must have corresponding contact details. All contact fields are validated server-side and remain admin-only.
