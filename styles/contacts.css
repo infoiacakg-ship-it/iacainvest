@@ -1,0 +1,27 @@
+/* Clear contact actions, populated only from the company's saved public details. */
+.contacts-section .contact-lead strong{font-size:18px;font-weight:800;line-height:1.7;color:var(--navy)}
+.contacts-section .contact-intro{font-size:14px;line-height:1.95;color:#526976}
+.cms-public-contacts.contact-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;margin:28px 0}
+.cms-public-contacts.contact-cards .contact-channel{display:flex;align-items:center;gap:17px;min-width:0;min-height:104px;padding:20px 22px;background:#fff;border:1px solid #dbe3de;border-radius:14px;text-decoration:none;color:var(--ink);transition:border-color .18s,box-shadow .18s,background .18s}
+.cms-public-contacts.contact-cards a.contact-channel:hover{border-color:#b69a69;background:#fdfcf8;box-shadow:0 5px 18px #071b2b08}
+.contact-channel-icon{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:13px;background:#f1eadc;border:1px solid #c9ac792d;font-size:23px;line-height:1}
+.contact-whatsapp .contact-channel-icon,.contact-wechat .contact-channel-icon{background:#e7f5ed;border-color:#cce7d7}
+.contact-telegram .contact-channel-icon{background:#eaf3f9;border-color:#d1e5f2}
+.contact-channel-copy{display:flex;flex-direction:column;align-items:start;gap:4px;min-width:0}
+.contact-channel-title{font-size:14px;font-weight:800;color:var(--navy);line-height:1.5}
+.contact-channel-value{font-size:17px;font-weight:800;line-height:1.6;overflow-wrap:anywhere;max-width:100%;color:#19394b}
+.contact-channel-action{font-size:11px;font-weight:700;line-height:1.8;color:#876837;margin-top:3px}
+.contact-whatsapp .contact-channel-action{color:#246944}
+.contacts-section .contact-privacy-note{font-size:12px;line-height:1.9;color:#677e88;border-inline-start:2px solid var(--gold);padding-inline-start:16px;margin:0 0 25px}
+.contact-office{padding:22px 24px;background:#eef2ec;border:1px solid #dce4d9;border-radius:14px;margin:24px 0}
+.contact-office h3{font-size:14px;font-weight:800;margin:0 0 12px;line-height:1.6}
+.contact-office h3 span{margin-inline-end:4px}
+.contact-office p{font-size:12px;line-height:1.95;color:#586f79;margin:0}
+.contacts-section .field label{font-size:12px;font-weight:800;color:#203b4a}
+.contacts-section .form-panel{border-top:3px solid var(--gold)}
+.contact-compact .contact-channel{line-height:1.9}
+.contact-compact .contact-channel strong,.contact-compact .contact-channel bdi{font-weight:700}
+footer .cms-public-contacts.contact-compact{font-size:11px}
+@media(max-width:760px){.contacts-section .contact-lead strong{font-size:17px}.contacts-section .contact-intro{font-size:14px}.cms-public-contacts.contact-cards{gap:12px;margin-block:24px}.cms-public-contacts.contact-cards .contact-channel{padding:18px 20px;min-height:101px}.contact-channel-value{font-size:17px}.contact-office{padding:20px}.contact-office p{font-size:12px}}
+@media(max-width:440px){.cms-public-contacts.contact-cards .contact-channel{gap:13px;padding:18px 16px}.contact-channel-icon{width:40px;height:40px;font-size:21px;border-radius:11px}.contact-channel-title{font-size:13px}.contact-channel-value{font-size:15px}.contact-channel-action{font-size:10px}.contacts-section .contact-lead strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.cms-public-contacts.contact-cards .contact-channel{transition:none}}
