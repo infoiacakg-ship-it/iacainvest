@@ -1,6 +1,8 @@
 import pathlib,json
 p=pathlib.Path(__file__).parent
-out='const D='+ (p/'translations.json').read_text()+';\nconst TEMPLATE='+json.dumps((p/'page.html').read_text())+';\nconst CLIENT='+json.dumps((p/'client.js').read_text()+';\n'+(p/'admin-client.js').read_text())+';\n'+(p/'media-server.js').read_text()+';\n'+(p/'cms-server.js').read_text()+';\n'+(p/'server.js').read_text()
+styles='\n'.join((p/'styles'/name).read_text() for name in ['site.css','admin.css'])
+template=(p/'page.html').read_text().replace('__STYLES__',styles)
+out='const D='+ (p/'translations.json').read_text()+';\nconst FLAGS='+ (p/'flags.json').read_text()+';\nconst TEMPLATE='+json.dumps(template)+';\nconst CLIENT='+json.dumps((p/'client.js').read_text()+';\n'+(p/'admin-client.js').read_text())+';\n'+(p/'media-server.js').read_text()+';\n'+(p/'cms-server.js').read_text()+';\n'+(p/'server.js').read_text()
 (p/'dist/server/index.js').write_text(out)
 (p/'dist/.openai').mkdir(exist_ok=True)
 (p/'dist/.openai/hosting.json').write_text((p/'.openai/hosting.json').read_text())
