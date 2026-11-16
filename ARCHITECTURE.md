@@ -71,3 +71,8 @@ The authenticated ZIP export streams original data and asset bytes with CRC32 an
 The site uses per-response CSP nonces for executable inline JavaScript, no `unsafe-inline` in script-src, object-src none, bounded JSON body reads and protective headers for error and media responses. HSTS deliberately excludes subdomains until their certificates are independently active. www.iacainvest.com redirects with HTTP 308 to the apex, preserving paths and queries; the hostname still requires registrar DNS validation and native SSL activation.
 
 `tests/operations.test.mjs` validates archive CRC/bytes with Python’s independent ZIP parser; recovery conflicts and media restoration; expiry/secret exclusions; nonce and error headers; encrypted notification configuration, test activation, applicant privacy and delivery failures/retries against a local provider stub. No live email account is created or verified by these tests.
+
+
+## Favicons
+
+`favicon-server.js` serves the two build-embedded, public assets from `assets/`, with correct image MIME types, ETags, HEAD and immutable content-version query references in every locale page head. These requests need no administrator identity or storage access. PNG is 512×512; ICO includes six PNG-backed sizes from 16 through 256 pixels, independently decoded by Pillow in `tests/favicon.test.mjs`. The provisional wordmark was commissioned by the owner to unblock favicon publication while the official artwork is unavailable; it must not be described as an officially supplied company logo. The site typography has a matching gold initial, with no page-copy changes.
