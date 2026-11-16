@@ -55,3 +55,7 @@ Credentials live in private `auth/admin-password.json`. Passwords use per-creden
 All state-changing requests retain same-origin and JSON checks. Password forms use POST even without JavaScript. Cookies use the __Host- prefix, HttpOnly, Secure and SameSite=Lax. Account and network throttling use private HMAC keys; no raw network addresses are stored. No password reset email is sent. The password owner downloads recovery codes; Sites owner sign-in is retained for emergency recovery. Expired local sessions and counters are removed by bounded housekeeping.
 
 `tests/admin-auth.test.mjs` covers owner-only setup, credential storage, cookie-only CMS access, origin isolation, CSRF, logout, password/session rotation, expiry, recovery replay rejection, attempt limits and the actual login form handler.
+
+## Director portrait
+
+Global settings reference one validated image asset by UUID in `directorPhoto`. The owner uploads through the existing authenticated media endpoint and publishes through settings with revision checks. Only JPEG/PNG/WebP are accepted for the portrait. The public `/_media/director/:id` route serves only the current selected asset and returns the original bytes; CSS supplies the circular presentation. Other unselected files remain private. Active portraits cannot be deleted until the settings reference is removed. `tests/director-photo.test.mjs` covers publication, privacy, six-language rendering, reference protection and the actual upload-control handler.
