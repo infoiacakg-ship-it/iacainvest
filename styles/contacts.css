@@ -25,3 +25,14 @@ footer .cms-public-contacts.contact-compact{font-size:11px}
 @media(max-width:760px){.contacts-section .contact-lead strong{font-size:17px}.contacts-section .contact-intro{font-size:14px}.cms-public-contacts.contact-cards{gap:12px;margin-block:24px}.cms-public-contacts.contact-cards .contact-channel{padding:18px 20px;min-height:101px}.contact-channel-value{font-size:17px}.contact-office{padding:20px}.contact-office p{font-size:12px}}
 @media(max-width:440px){.cms-public-contacts.contact-cards .contact-channel{gap:13px;padding:18px 16px}.contact-channel-icon{width:40px;height:40px;font-size:21px;border-radius:11px}.contact-channel-title{font-size:13px}.contact-channel-value{font-size:15px}.contact-channel-action{font-size:10px}.contacts-section .contact-lead strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.cms-public-contacts.contact-cards .contact-channel{transition:none}}
+/* Contact links behave as buttons, without underlined names or addresses. */
+.cms-public-contacts .contact-channel,.cms-public-contacts .contact-channel:hover,.cms-public-contacts .contact-channel:focus,.cms-public-contacts .contact-channel *{text-decoration:none}
+.contact-compact .contact-channel{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;min-height:45px;padding:11px 15px;border:1px solid #ffffff26;border-radius:11px;background:#ffffff06;font-size:11px;line-height:1.7;transition:background .18s,border-color .18s;color:#dfc99f}
+.contact-compact a.contact-channel:hover{background:#ffffff0d;border-color:#c9ac7980}
+.cms-public-contacts.contact-cards .contact-channel{min-height:100px;border-radius:16px;box-shadow:0 3px 12px #071b2b04}
+.cms-public-contacts.contact-cards .contact-whatsapp{border-inline-start:3px solid #6fa884}
+.cms-public-contacts.contact-cards .contact-email{border-inline-start:3px solid var(--gold)}
+.contact-channel-action{display:inline-flex;align-items:center;min-height:27px;padding:3px 9px;margin-top:5px;border-radius:7px;background:#f3eddf}
+.contact-whatsapp .contact-channel-action{background:#edf7f0}
+@media(max-width:760px){footer .cms-public-contacts.contact-compact{gap:10px}.contact-compact .contact-channel{justify-content:start;max-width:100%;padding:11px 13px;font-size:11px;overflow-wrap:anywhere}.contact-compact .contact-channel bdi{min-width:0;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.contact-compact .contact-channel{transition:none}}

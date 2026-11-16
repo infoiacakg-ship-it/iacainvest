@@ -1,0 +1,95 @@
+/* Investor narrative: opportunities, legal framework and a clear route to IACA. */
+.investor-welcome{position:relative;overflow:hidden;padding:62px 0 30px;background:var(--navy)}
+.investor-welcome:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 0%,#c9ac7910,transparent 60%);pointer-events:none}
+.investor-welcome>.wrap{position:relative}
+.investor-welcome-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);align-items:center;gap:65px}
+.investor-welcome h1{font-size:clamp(37px,3.8vw,53px);line-height:1.16;max-width:760px;margin:24px 0}
+.investor-welcome-copy .investor-lead{font-size:14px;line-height:1.95;color:#bacdd9;max-width:710px;margin-bottom:18px}
+.investor-welcome-copy .investor-lead strong{color:#e8eff3;font-weight:600}
+.investor-welcome-copy .actions{gap:12px;margin-top:27px}
+.investor-welcome-copy .btn{font-size:12px;min-height:48px;padding:13px 19px}
+.investor-summary{position:relative;border:1px solid #c9ac7940;border-radius:18px;padding:29px;background:#ffffff04;min-width:0}
+.investor-summary:before{content:'';position:absolute;inset-inline:29px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.investor-summary>.compact-icon{width:40px;height:40px;margin-bottom:21px;border-color:#c9ac7938;color:#d6bb8e;background:#c9ac7908}
+.investor-summary .section-label{font-size:10px;letter-spacing:1px;color:#cdb58b;margin-bottom:10px}
+.investor-summary h2{font-size:29px;line-height:1.3;margin-bottom:16px;color:#f3f6f7}
+.investor-summary>p{font-size:12px;line-height:1.9;color:#afc4d2;margin:0 0 22px}
+.investor-summary ul{list-style:none;padding:0;margin:0;border-top:1px solid #ffffff1a}
+.investor-summary li{display:flex;align-items:center;gap:12px;padding-top:17px;font-size:11px;line-height:1.65}
+.investor-summary li>span{display:grid;place-items:center;flex-shrink:0;width:25px;height:28px;color:#cfb88f}
+.investor-summary li svg{width:21px;height:23px}
+.investor-summary li strong{font-weight:600;color:#e0e9ef}
+.investor-section-nav{display:flex;align-items:stretch;gap:11px;flex-wrap:wrap;border-top:1px solid #ffffff20;margin-top:45px;padding-top:25px}
+.investor-section-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #ffffff24;border-radius:10px;font-size:11px;font-weight:600;line-height:1.7;color:#c7d8e3;transition:background .18s,border-color .18s,color .18s}
+.investor-section-nav a:hover{background:#ffffff09;color:#e1c89e;border-color:#c9ac7970}
+.investor-country .country-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:65px;align-items:start}
+.country-title{display:flex;align-items:center;gap:15px;margin-bottom:23px}
+.country-title h2{font-size:clamp(29px,2.7vw,39px);line-height:1.25;margin:0}
+.country-title-flag{display:block;width:44px;height:30px;flex-shrink:0;object-fit:cover;border-radius:5px;border:1px solid #b52c201a;box-shadow:0 3px 9px #071b2b0b}
+.investor-country .country-lead{font-size:16px;line-height:1.9;margin:0 0 23px;color:#254354}
+.investor-country .country-lead strong{font-weight:600}
+.investor-source-link{font-size:11px;line-height:1.8;justify-content:start;max-width:100%;text-wrap:pretty}
+.investor-country-facts{display:flex;flex-direction:column;gap:19px}
+.investor-country-facts article{display:grid;grid-template-columns:38px 1fr;gap:17px;padding:0 0 21px;border-bottom:1px solid #e1e7e3;min-width:0}
+.investor-country-facts article:last-child{padding-bottom:0;border:0}
+.investor-country-facts .compact-icon{width:37px;height:37px;margin:2px 0 0;border-radius:10px}
+.investor-country-facts .compact-icon svg{width:23px;height:24px}
+.investor-country-facts h3{font-size:16px;line-height:1.6;margin:0 0 8px;color:#153447}
+.investor-country-facts p{font-size:13px;line-height:1.95;color:#5c7380;margin:0}
+.investor-legal{background:#edf1eb;border-bottom:1px solid #dce4d9}
+.investor-legal-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:65px;align-items:start}
+.investor-shield{display:grid;place-items:center;width:47px;height:49px;border:1px solid #c9ac7955;border-radius:13px;color:#9f7b43;background:#fff8;margin-bottom:23px}
+.investor-shield svg{width:28px;height:31px}
+.investor-legal-intro h2{font-size:35px;line-height:1.25;max-width:450px}
+.investor-legal-intro .section-label{font-size:10px;margin-bottom:15px}
+.investor-legal-intro p{font-size:13px;color:#5e7480;line-height:1.95}
+.investor-legal-intro .investor-legal-lead{color:#264453;font-size:14px}
+.investor-legal-lead strong{font-weight:600}
+.investor-legal-cards{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.investor-legal-cards li{display:grid;grid-template-columns:29px 1fr;gap:14px;padding:21px 23px;background:#fff;border:1px solid #dae2d7;border-radius:13px}
+.legal-card-icon{display:block;width:27px;height:30px;color:#9a7946;margin-top:2px}
+.legal-card-icon svg{width:22px;height:25px}
+.investor-legal-cards h3{font-size:14px;font-weight:700;line-height:1.7;margin:0 0 6px;color:#19394b}
+.investor-legal-cards p{font-size:12px;line-height:1.85;color:#6a7d86;margin:0}
+.investor-legal-note{margin:29px 0 0;font-size:11px;max-width:1050px;color:#617680}
+.investor-sector-grid{gap:17px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.investor-sector-grid article{padding:0;overflow:hidden;transition:border-color .18s,background .18s}
+.investor-sector-grid article:hover{border-color:#b29a73;background:#fafbf7}
+.investor-sector-link{display:flex;flex-direction:column;align-items:start;min-height:235px;height:100%;padding:25px;gap:0}
+.investor-sector-link .compact-icon{margin-bottom:23px}
+.investor-sector-link h3{font-size:16px;line-height:1.5;margin-bottom:13px}
+.investor-sector-link p{font-size:12px;line-height:1.85;color:#687d88;margin-bottom:22px}
+.investor-sector-action{font-size:11px;font-weight:700;color:#8a6a37;margin-top:auto;line-height:1.7}
+.investor-sector-grid article:last-child{grid-column:span 2}
+.investor-advantages{background:#f0eee6;border-bottom:1px solid #dedfd4}
+.investor-advantages h2{font-size:36px;max-width:750px}
+.investor-reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-top:33px}
+.investor-reasons article{padding-inline-end:24px;border-inline-end:1px solid #d7d7c9}
+.investor-reasons article:last-child{border:0;padding-inline-end:0}
+.investor-reasons .compact-icon{width:35px;height:35px;background:#fff6;margin-bottom:18px}
+.investor-reasons .compact-icon svg{width:22px;height:23px}
+.investor-reasons h3{font-size:17px;margin-bottom:12px}
+.investor-reasons p{font-size:13px;line-height:1.9;color:#62747e;margin:0}
+.investor-support{background:#fff}
+.investor-support-heading{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;margin-bottom:30px}
+.investor-support-heading h2{font-size:36px;margin:0;line-height:1.22}
+.investor-support-heading>p{font-size:13px;color:#627986;line-height:1.95;margin:0}
+.investor-support-list{display:grid;grid-template-columns:1fr 1fr;gap:0 35px;margin:0 0 27px;padding:0;list-style:none}
+.investor-support-list li{display:flex;align-items:center;gap:15px;border-top:1px solid #e0e6e1;padding:20px 0;font-size:13px;font-weight:600;line-height:1.85;color:#2a4656}
+.investor-support-list .compact-icon{width:32px;height:32px;flex-shrink:0;margin:0;border-radius:9px}
+.investor-support-list .compact-icon svg{width:20px;height:21px}
+.investor-support .letter-support-statement{background:#f1f4ee;border-radius:0 12px 12px 0;font-size:13px;line-height:1.95;margin-bottom:25px}
+.investor-support .actions{margin-top:25px}
+.investor-closing .letter-closing-layout{gap:65px}
+.investor-closing h2{font-size:37px;line-height:1.25}
+.investor-closing .section-label{font-size:10px;letter-spacing:.5px}
+.investor-closing .letter-signature{padding:23px;border:1px solid #cfdcd1;border-inline-start:3px solid var(--gold);background:#ffffff8c;border-radius:12px;gap:6px}
+.investor-closing .letter-signature strong{font-size:20px;font-weight:800;line-height:1.6}
+.investor-closing .letter-signature span{font-size:11px;line-height:1.8}
+.investor-closing .letter-signature p{font-size:12px;margin-bottom:8px}
+html[dir=rtl] .investor-welcome h1{line-height:1.45;font-size:46px}
+@media(max-width:1100px){.investor-welcome-layout{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:35px}.investor-welcome h1{font-size:43px}.investor-summary{padding:24px}.investor-summary h2{font-size:26px}.investor-country .country-layout,.investor-legal-layout{gap:35px}.investor-sector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.investor-sector-grid article:last-child{grid-column:span 3}.investor-sector-link{padding:22px}.investor-sector-grid article:last-child .investor-sector-link{min-height:0}.investor-legal-intro h2{font-size:32px}.investor-closing .letter-closing-layout{gap:35px}.investor-section-nav a{font-size:10px;padding-inline:13px}}
+@media(max-width:850px){.investor-welcome-layout{grid-template-columns:1fr;gap:31px}.investor-welcome{padding-top:47px}.investor-welcome h1{font-size:43px;max-width:800px}.investor-summary{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.investor-summary>.compact-icon{display:none}.investor-summary .section-label{grid-column:1}.investor-summary h2{grid-column:1;margin-bottom:13px}.investor-summary>p{grid-column:1;margin:0}.investor-summary ul{grid-column:2;grid-row:1/4;border:0;align-self:center}.investor-summary li{padding:9px 0}.investor-country .country-layout,.investor-legal-layout{grid-template-columns:1fr;gap:27px}.investor-country-intro{max-width:700px}.investor-country .country-lead{max-width:670px;margin-bottom:12px}.investor-legal-intro h2{max-width:700px}.investor-legal-intro .investor-shield{float:inline-end;margin-inline-start:20px}.investor-legal-intro p{max-width:800px}.investor-support-heading{gap:30px}.investor-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.investor-sector-grid article:last-child{grid-column:span 2}.investor-reasons{gap:20px}.investor-reasons article{padding-inline-end:19px}.investor-reasons h3{font-size:15px}.investor-reasons p{font-size:12px}}
+@media(max-width:600px){.investor-welcome{padding-top:39px;padding-bottom:24px}.investor-welcome h1{font-size:36px;margin:20px 0;line-height:1.2}.investor-welcome-copy .investor-lead{font-size:13px;line-height:1.95}.investor-welcome-copy .actions{display:flex;flex-direction:column;align-items:stretch;margin-top:24px}.investor-welcome-copy .btn{width:100%;font-size:11px}.investor-summary{display:block;padding:23px}.investor-summary h2{font-size:27px}.investor-summary>p{margin-bottom:17px}.investor-summary ul{border-top:1px solid #ffffff1c;padding-top:8px}.investor-summary li{font-size:11px;padding:9px 0}.investor-section-nav{margin-top:27px;padding-top:21px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.investor-section-nav a{font-size:10px;text-align:center;min-height:49px;padding:10px;line-height:1.7}.country-title{gap:12px;align-items:center;margin-bottom:19px}.country-title h2{font-size:29px}.country-title-flag{width:38px;height:26px;border-radius:4px}.investor-country .country-lead{font-size:14px}.investor-country-facts article{grid-template-columns:31px 1fr;gap:13px}.investor-country-facts .compact-icon{width:31px;height:33px;border-radius:9px}.investor-country-facts .compact-icon svg{width:20px;height:22px}.investor-country-facts h3{font-size:15px}.investor-country-facts p{font-size:13px;line-height:1.95}.investor-legal-intro h2{font-size:30px}.investor-legal-intro .investor-legal-lead{font-size:13px}.investor-legal-intro p{font-size:12px}.investor-legal-cards li{padding:19px 17px;grid-template-columns:23px 1fr;gap:12px}.legal-card-icon{width:23px}.investor-legal-cards h3{font-size:13px}.investor-legal-cards p{font-size:12px;line-height:1.9}.investor-shield{width:41px;height:43px}.investor-sector-grid{gap:12px}.investor-sector-link{padding:21px 17px;min-height:242px}.investor-sector-link h3{font-size:14px}.investor-sector-link p{font-size:12px}.investor-sector-link .compact-icon{margin-bottom:18px}.investor-sector-action{font-size:10px}.investor-advantages h2{font-size:30px}.investor-reasons{grid-template-columns:1fr;gap:0;margin-top:25px}.investor-reasons article{border-inline-end:0;border-bottom:1px solid #d7d7c9;padding:23px 0}.investor-reasons article:first-child{padding-top:0}.investor-reasons article:last-child{padding-bottom:0}.investor-reasons .compact-icon{margin-bottom:14px}.investor-reasons h3{font-size:17px}.investor-reasons p{font-size:13px}.investor-support-heading{grid-template-columns:1fr;gap:18px;margin-bottom:25px}.investor-support-heading h2{font-size:30px}.investor-support-heading>p{font-size:13px}.investor-support-list{grid-template-columns:1fr;gap:0}.investor-support-list li{font-size:13px;padding:18px 0;gap:13px}.investor-support .letter-support-statement{padding:21px;font-size:12px}.investor-support .actions{flex-direction:column;align-items:stretch}.investor-closing h2{font-size:31px}.investor-closing .letter-signature{padding:21px}.investor-closing .letter-signature strong{font-size:18px}.investor-closing .letter-signature span{font-size:10px}html[dir=rtl] .investor-welcome h1{font-size:34px}}
+@media(max-width:360px){.investor-sector-grid{grid-template-columns:1fr}.investor-sector-grid article:last-child{grid-column:auto}.investor-sector-link{min-height:0}.investor-welcome h1{font-size:33px}.country-title h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.investor-section-nav a,.investor-sector-grid article{transition:none}}
