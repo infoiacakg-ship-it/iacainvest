@@ -38,3 +38,18 @@ footer .cms-public-contacts.contact-compact{font-size:11px}
 @media(prefers-reduced-motion:reduce){.contact-compact .contact-channel{transition:none}}
 
 .launch-contact-panel h3{font-size:22px;font-weight:700;line-height:1.5;margin-bottom:17px}.launch-contact-panel>p{font-size:13px;line-height:1.95;color:#627a87}.launch-contact-panel .contact-cards{margin-block:24px}.launch-contact-panel .contact-channel-value{font-size:16px}.launch-selected-topic{padding:17px 19px;background:#f2f5ee;border:1px solid #dce5d7;border-radius:10px;margin:20px 0;overflow-wrap:anywhere}.launch-selected-topic>span{display:block;font-size:10px;font-weight:600;color:#7e887d;margin-bottom:8px}.launch-selected-topic>strong{font-size:14px;font-weight:700;line-height:1.8;color:var(--navy)}.launch-contact-panel>.btn{width:100%;margin-top:3px}@media(max-width:440px){.launch-contact-panel h3{font-size:20px}.launch-contact-panel .contact-channel-value{font-size:14px}}
+
+/* A consistent, prominent contact action in the header, mobile menu and closing invitation. */
+.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 18px;border:1px solid #071b2b18;border-radius:14px;background-color:var(--gold);background-image:linear-gradient(120deg,#ffffff26,#ffffff00 75%);color:#102333;font-size:14px;line-height:1.45;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 12px #071b2b0d;transition:box-shadow .18s,transform .18s,border-color .18s}
+.contact-button-icon{display:grid;place-items:center;flex-shrink:0;width:29px;height:29px;border-radius:9px;background:#071b2b0a}
+.contact-button-icon svg{display:block}
+.contact-button:hover{color:#102333;border-color:#071b2b38;box-shadow:0 7px 20px #071b2b18;transform:translateY(-1px);text-decoration:none}
+.contact-button:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+.contact-button:active{transform:translateY(0);box-shadow:0 2px 6px #071b2b12}
+.header-contact{flex-shrink:0;white-space:nowrap}
+.cta-contact{flex-shrink:0;min-width:224px;min-height:56px;padding:13px 24px;font-size:15px}
+.nav .nav-contact{display:none}
+@media(max-width:1250px){.header-contact{display:none}}
+@media(max-width:1000px){.nav .nav-contact{display:flex;justify-content:center;gap:10px;min-height:52px;padding:11px 18px;margin-top:12px;border-radius:13px;background-color:var(--gold);color:#102333;font-size:14px}.nav .nav-contact:hover{background-color:var(--gold);color:#102333}.nav .nav-contact:after{display:none}}
+@media(max-width:440px){.cta-contact{width:100%;min-width:0;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.contact-button{transition:none}.contact-button:hover{transform:none}}
