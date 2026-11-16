@@ -30,7 +30,7 @@ No passwords, sign-up flows or user-to-user communication are implemented. Owner
 
 Enquiries accept email, phone, WhatsApp, Telegram and WeChat; at least one is required. A preferred channel requires corresponding contact information. Only administrators can read, update status or delete enquiries. Data is not stored in browser storage. Intake remains disabled unless `INTAKE_ENABLED=true` and administrator access/storage are configured. Contact info, service selection, consent time and enquiry purpose are stored privately when intake is enabled.
 
-Before public launch: confirm official contacts and privacy policy (controller, retention, deletion process), enable and test intake, configure abuse/rate limiting, retention, backups and monitoring, then approve public access and domain. There is no automated backup/retention policy yet. No search ranking is guaranteed.
+Public launch: intake requires INTAKE_ENABLED=true, configured storage and administrator access. INTAKE_HMAC_SECRET protects private, per-minute network-address counters (10 submissions per minute when the trusted Cloudflare client-address header is available). Raw IPs are not stored. New enquiries receive a 365-day expiry; expired entries are excluded and removed during administration reads and periodic request-triggered housekeeping. The privacy page identifies the supplied legal entity, public contact channels, purposes and retention. Source versions are retained by Sites; an independent backup of runtime content/media, external monitoring and an independent security audit have not been configured. No search ranking is guaranteed.
 
 ## Verification
 
