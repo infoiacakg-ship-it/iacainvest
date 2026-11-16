@@ -39,6 +39,7 @@ const activeID=crypto.randomUUID(),expiredID=crypto.randomUUID();await BUCKET.pu
 const archive=await admin('backups/export');assert.equal(archive.headers.get('Content-Type'),'application/zip');assert.ok(archive.headers.get('Content-Disposition').includes('attachment'));const zip=Buffer.from(await archive.arrayBuffer());
 execFileSync('python',['-c',`import sys,io,zipfile,json
 z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()));assert z.testzip() is None
+assert all(i.date_time[:3] == (1980,1,1) for i in z.infolist())
 names=z.namelist();assert 'manifest.json' in names and 'site-baseline.json' in names
 assert not any('/auth/' in n or '/integrations/' in n for n in names)
 assert 'data/enquiries/${activeID}' in names and 'data/enquiries/${expiredID}' not in names
