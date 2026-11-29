@@ -53,3 +53,15 @@ footer .cms-public-contacts.contact-compact{font-size:11px}
 @media(max-width:1000px){.nav .nav-contact{display:flex;justify-content:center;gap:10px;min-height:52px;padding:11px 18px;margin-top:12px;border-radius:13px;background-color:var(--gold);color:#102333;font-size:14px}.nav .nav-contact:hover{background-color:var(--gold);color:#102333}.nav .nav-contact:after{display:none}}
 @media(max-width:440px){.cta-contact{width:100%;min-width:0;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.contact-button{transition:none}.contact-button:hover{transform:none}}
+
+/* Fixed WhatsApp link: no widget scripts or third-party requests until a visitor clicks. */
+.whatsapp-quick-access{position:fixed;inset-inline-end:24px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:2px solid #fff;border-radius:50%;background:#128c4a;color:#fff;text-decoration:none;box-shadow:0 6px 24px #071b2b30;transition:background .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
+.whatsapp-quick-access:hover{background:#0c713b;color:#fff;text-decoration:none;box-shadow:0 8px 28px #071b2b40}
+.whatsapp-quick-access:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.whatsapp-quick-access svg{display:block;flex-shrink:0}
+.whatsapp-quick-label{position:absolute;inset-inline-end:calc(100% + 12px);width:max-content;max-width:calc(100vw - 110px);padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 4px 18px #071b2b12;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s}
+.whatsapp-quick-access:hover .whatsapp-quick-label,.whatsapp-quick-access:focus-visible .whatsapp-quick-label{opacity:1;visibility:visible}
+.footer-has-whatsapp{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){.whatsapp-quick-access{inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px}.whatsapp-quick-access svg{width:28px;height:28px}.footer-has-whatsapp{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+@media(hover:none){.whatsapp-quick-label{display:none}}
+@media(prefers-reduced-motion:reduce){.whatsapp-quick-access,.whatsapp-quick-label{transition:none}}
