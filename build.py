@@ -11,3 +11,10 @@ out='const FAVICONS='+json.dumps(icons)+';\nconst D='+ (p/'translations.json').r
 (p/'dist/server/index.js').write_text(out)
 (p/'dist/.openai').mkdir(exist_ok=True)
 (p/'dist/.openai/hosting.json').write_text((p/'.openai/hosting.json').read_text())
+# Self-hosted Cloudflare Worker build (own account, no OpenAI Sites ingress).
+# Same application, wrapped by selfhost-auth.js which strips forgeable platform headers.
+marker='\nexport default {async fetch(request,env,context){'
+assert out.count(marker)==1, 'server.js export marker not found'
+selfhost=out.replace(marker,'\nconst iacaApp={async fetch(request,env,context){')+';\n'+(p/'selfhost-auth.js').read_text()
+(p/'dist/selfhost').mkdir(parents=True,exist_ok=True)
+(p/'dist/selfhost/index.js').write_text(selfhost)
