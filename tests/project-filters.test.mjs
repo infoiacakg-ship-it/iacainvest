@@ -1,0 +1,25 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const code=fs.readFileSync(new URL('../dist/server/index.js',import.meta.url),'utf8'),{default:app}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+class Bucket{data=new Map();n=0;async get(k){const o=this.data.get(k);return o?{etag:o.etag,json:async()=>JSON.parse(o.value)}:null}async put(k,value,options={}){const old=this.data.get(k),c=options.onlyIf;if(c?.etagMatches&&old?.etag!==c.etagMatches)return null;if(c?.etagDoesNotMatch==='*'&&old)return null;const etag=String(++this.n);this.data.set(k,{value,etag});return {etag}}async delete(k){this.data.delete(k)}async list({prefix}){return {objects:[...this.data.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}
+const env={BUCKET:new Bucket(),ADMIN_USER_IDS:'owner'},origin='https://example.test';
+const call=(path,{method='GET',data,user=null}={})=>app.fetch(new Request(origin+path,{method,headers:{...(user?{'oai-authenticated-user-id':user}:{}),...(method!=='GET'?{origin,'content-type':'application/json'}:{})},body:data===undefined?undefined:JSON.stringify(data)}),env);
+const base={lang:'ru',body:'Описание проекта',sectorId:'energy',amountUSD:500000,published:true};
+const save=data=>call('/api/admin/projects',{method:'POST',user:'owner',data:{...base,...data}});
+assert.equal((await save({title:'ГЭС в Нарыне',regionId:'naryn',initiatorType:'state'})).status,201);
+assert.equal((await save({title:'Цех в Бишкеке',regionId:'bishkek',initiatorType:'company'})).status,201);
+assert.equal((await save({title:'Старый проект',body:'Регион: Чуйская область\nОписание'})).status,201);
+assert.equal((await save({title:'Плохой',regionId:'moscow'})).status,400);
+assert.equal((await save({title:'Плохой',initiatorType:'bank'})).status,400);
+const page=async q=>(await call('/ru/projects'+q)).text();
+let html=await page('');
+assert.equal((html.match(/<select id="region-filter"[\s\S]*?<\/select>/)[0].match(/<option value="[a-z-]+"/g)||[]).length,9);
+assert.equal((html.match(/<select id="initiator-filter"[\s\S]*?<\/select>/)[0].match(/<option value="[a-z]+"/g)||[]).length,4);
+assert.ok(html.includes('id="sector-filter"'));
+for(const lang of ['ky','en','zh','tr','ar'])assert.ok((await (await call('/'+lang+'/projects')).text()).includes('id="initiator-filter"'));
+html=await page('?region=naryn');assert.ok(html.includes('ГЭС в Нарыне'));assert.ok(!html.includes('Цех в Бишкеке'));
+html=await page('?initiator=company');assert.ok(html.includes('Цех в Бишкеке'));assert.ok(!html.includes('ГЭС в Нарыне'));
+html=await page('?region=chui');assert.ok(html.includes('Старый проект'));assert.ok(!html.includes('ГЭС в Нарыне'));
+html=await page('?region=naryn&initiator=company');assert.ok(html.includes('По выбранным условиям проекты не найдены'));
+html=await page('?region=unknown');assert.ok(html.includes('ГЭС в Нарыне')&&html.includes('Цех в Бишкеке'));
+html=await page('?region=naryn');assert.ok(/href="\/en\/projects\?region=naryn"/.test(html));
+console.log('PASS: catalog keeps the sector filter and adds 9 regions and 4 initiator types in six languages; CMS validates both, legacy "Регион:" text is recognised, filters combine and survive language switching.');
