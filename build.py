@@ -1,6 +1,6 @@
 import pathlib,json,base64,hashlib
 p=pathlib.Path(__file__).parent
-styles='\n'.join((p/'styles'/name).read_text() for name in ['site.css','budgets.css','contacts.css','investors.css','admin.css','auth.css'])
+styles='\n'.join((p/'styles'/name).read_text() for name in ['site.css','admin.css','auth.css'])
 icons={}
 for name,content_type in [('favicon.png','image/png'),('favicon.ico','image/vnd.microsoft.icon')]:
  data=(p/'assets'/name).read_bytes()
@@ -13,8 +13,8 @@ out='const FAVICONS='+json.dumps(icons)+';\nconst D='+ (p/'translations.json').r
 (p/'dist/.openai/hosting.json').write_text((p/'.openai/hosting.json').read_text())
 # Self-hosted Cloudflare Worker build (own account, no OpenAI Sites ingress).
 # Same application, wrapped by selfhost-auth.js which strips forgeable platform headers.
-marker='\nexport default {async fetch(request,env,context){'
+marker='\nexport default {'
 assert out.count(marker)==1, 'server.js export marker not found'
-selfhost=out.replace(marker,'\nconst iacaApp={async fetch(request,env,context){')+';\n'+(p/'selfhost-auth.js').read_text()
+selfhost=out.replace(marker,'\nconst iacaApp={')+';\n'+(p/'selfhost-auth.js').read_text()
 (p/'dist/selfhost').mkdir(parents=True,exist_ok=True)
 (p/'dist/selfhost/index.js').write_text(selfhost)

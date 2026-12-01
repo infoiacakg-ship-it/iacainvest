@@ -1,73 +1,574 @@
-const langs=['ru','ky','en','zh','tr','ar'];
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const logo=`<a class="logo logo-wordmark" href="/LANG" aria-label="IACA — Investment Alliance of Central Asia"><span><span class="wordmark">IACA</span><span class="brand-small">INVESTMENT ALLIANCE<br>OF CENTRAL ASIA</span></span></a>`;
-const legal={ky:'«Борбордук Азиянын инвестициялык альянсы» ЖЧК · ИНН 01211202610053 · Кыргыз Республикасы, Бишкек ш., Анарбек Бакаев көчөсү, 130/2',ru:'ОсОО «Инвестиционный альянс Центральной Азии» · ИНН 01211202610053 · Кыргызская Республика, г. Бишкек, ул. Анарбека Бакаева, 130/2',en:'Registered legal name: ОсОО «Инвестиционный альянс Центральной Азии» · Tax ID 01211202610053 · Kyrgyz Republic, Bishkek, 130/2 Anarbek Bakaev Street',zh:'法定名称：ОсОО «Инвестиционный альянс Центральной Азии» · 税号 01211202610053 · 吉尔吉斯共和国，比什凯克，阿纳尔别克·巴卡耶夫街（Anarbek Bakaev），130/2号',tr:'Tescilli unvan: ОсОО «Инвестиционный альянс Центральной Азии» · Vergi no. 01211202610053 · Kırgız Cumhuriyeti, Bişkek, Anarbek Bakayev Caddesi, 130/2',ar:'الاسم القانوني: ОсОО «Инвестиционный альянс Центральной Азии» · الرقم الضريبي 01211202610053 · جمهورية قيرغيزستان، بيشكيك، شارع أناربيك باكاييف، 130/2'};
-const arrow='';
-function button(url,label,cls='gold'){return `<a class="btn ${cls}" href="${url}">${esc(label)}${arrow}</a>`}
-function contactButton(url,label,variant=''){return `<a class="contact-button ${variant}" href="${url}"><span class="contact-button-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M8 9h8M8 13h5"/></svg></span><span>${esc(label)}</span></a>`}
-function principleIcon(index){const paths=[`<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c4.5 4 4.5 13 0 17M12 3.5c-4.5 4-4.5 13 0 17"/>`,`<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v7a5 5 0 0 0 5 5h5M10 5h8v8M15 13h3"/>`,`<path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6Z"/><path d="M8 9h8M8 13h5"/>`];return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${paths[index]}</svg>`}
-function processIcon(index){const paths=[`<path d="M5 5.5h18v14H13l-6 5v-5H5z"/><path d="M9 10h10M9 14h7"/>`,`<circle cx="12" cy="12" r="7"/><path d="m17.5 17.5 6 6M9 12h6M12 9v6"/>`,`<path d="M8 3.5h10l5 5V25H8zM18 3.5v6h5M12 14h7M12 18h7M12 22h4"/><path d="M5 8v16a4 4 0 0 0 4 4"/>`,`<path d="m3 12 6-6 6 3 5-2 7 6-6 11-5 1-8-5-5-8Z"/><path d="m9 6-3 8M20 7l-6 7-4-1 3-5M14 17l6 5M17 14l6 5"/>`];return `<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${paths[index]}</svg>`}
-function compactIcon(type){const paths={idea:`<path d="M8.5 16.5c0-2-3.5-3.2-3.5-7a7 7 0 1 1 14 0c0 3.8-3.5 5-3.5 7M8.5 17h7M9.5 20h5M10.5 23h3"/>`,invest:`<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12a24 24 0 0 0 18 0M10 12h4v4h-4z"/>`,service:`<path d="M6 2.5h9l4 4V22H6zM15 2.5V7h4M9 11h7M9 15h7M9 19h4"/>`,grow:`<path d="M4 21h16M7 17v-5M12 17V8M17 17V4"/>`,connect:`<path d="m3 10 5-5 5 3 5-2 4 5-5 10-5 1-7-5-2-7ZM8 5l-3 8M18 6l-5 7-4-1M12 16l5 4M15 13l5 5"/>`,energy:`<path d="m13 2-9 12h7l-1 8 10-13h-8z"/>`,industry:`<path d="M3 22V10l6 4v-4l6 4V3h4l2 19H3ZM6 18h2M11 18h2M16 18h2"/>`,mining:`<path d="m3 19 9-15 9 15H3ZM8 19l4-7 4 7M12 4v4"/>`,building:`<path d="M5 22V3h10v19M15 9h5v13M3 22h19M8 7h4M8 11h4M8 15h4M9 22v-4h3v4"/>`,agriculture:`<path d="M5 20c1-7 6-12 14-16 1 9-2 15-9 15H5ZM5 20l10-9"/>`,logistics:`<path d="M3 9 12 3l9 6v13H3zM7 22V12h10v10M8 16h8M8 19h8"/>`,tourism:`<path d="m3 21 7-13 7 13H3Zm12-7 3-5 5 12h-6M7 14l3 2 3-2"/><circle cx="18" cy="4" r="2"/>`};return `<svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${paths[type]||paths.service}</svg>`}
-function form(t,lang,type,service='',project=null){if(t.intakeEnabled===false)return `<section class="form-panel launch-contact-panel"><div class="section-label">IACA</div><h3>${esc(t.launchContactTitle)}</h3><p>${esc(t.launchContactText)}</p>${project?`<div class="launch-selected-topic"><span>${esc(t.selectedProject)}</span><strong>${esc(project.title)}</strong></div>`:''}${service?`<div class="launch-selected-topic"><span>${esc(t.selectedService)}</span><strong>${esc(service)}</strong></div>`:''}${cmsContactPanel({contacts:t.publicContacts},t,'cards')}<a class="btn dark" href="/${lang}/contacts">${esc(t.contact)}</a></section>`;return `<form class="form-panel" id="enquiry"><div class="fields">${project?`<div class="field full"><label for="selected-project">${esc(t.selectedProject)}</label><input id="selected-project" name="projectTitle" value="${esc(project.title)}" readonly><input type="hidden" name="projectId" value="${esc(project.id)}"></div>`:''}${service?`<div class="field full"><label for="selected-service">${esc(t.selectedService)}</label><input id="selected-service" name="service" value="${esc(service)}" readonly maxlength="200"></div>`:''}${t.formLabels.map((x,i)=>`<div class="field ${i===4?'full':''}"><label for="f${i}">${esc(x)}</label>${i===4?'<textarea id="f4" name="message" maxlength="5000" required></textarea>':`<input id="f${i}" name="${['name','email','company','country'][i]}" type="${i===1?'email':'text'}" maxlength="${i===1?254:160}" ${i===0?'required':''} autocomplete="${['name','email','organization','country-name'][i]}">`}</div>`).join('')}<div class="field full"><p class="notice" id="contact-hint">${esc(t.contactHint)}</p></div>${t.contactLabels.map((label,i)=>`<div class="field"><label for="contact-${i}">${esc(label)}</label><input id="contact-${i}" name="${['phone','whatsapp','telegram','wechat'][i]}" type="${i<2?'tel':'text'}" maxlength="${i<2?40:100}" ${i<2?'dir="ltr" inputmode="tel"':''} placeholder="${['+996 …','+996 …','@username','WeChat ID'][i]}" aria-describedby="contact-hint"></div>`).join('')}<div class="field full"><label for="preferred-contact">${esc(t.preferredLabel)}</label><select id="preferred-contact" name="preferredContact"><option value="">${esc(t.noPreference)}</option>${['email','phone','whatsapp','telegram','wechat'].map((value,i)=>`<option value="${value}">${esc(i===0?t.formLabels[1]:t.contactLabels[i-1])}</option>`).join('')}</select></div></div><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div><label class="consent"><input type="checkbox" name="consent" required><span>${esc(t.consent)} <a href="/${lang}/privacy" target="_blank">${esc(t.privacy)}</a></span></label><button class="btn dark" type="submit">${esc(t.send)}${arrow}</button><div class="form-status" id="status" role="status" aria-live="polite"></div></form>`}
-const intro=(label,title,text)=>`<section class="page-head"><div class="wrap"><div class="eyebrow">${esc(label)}</div><h1>${esc(title)}</h1><p>${esc(text)}</p></div></section>`;
-function empty(t,lang){return `<div class="empty"><div class="empty-icon">◇</div><div><h3>${esc(t.empty)}</h3><p>${esc(t.emptyText)}</p></div><a class="text-link" href="/${lang}/entrepreneurs">${esc(t.submit)} ${arrow}</a></div>`}
-async function list(env,kind){if(!env.BUCKET)return [];let cursor,objects=[];do{const result=await env.BUCKET.list({prefix:kind+'/',limit:1000,cursor});objects.push(...result.objects);cursor=result.truncated?result.cursor:undefined}while(cursor);return (await Promise.all(objects.map(async o=>{const record=await env.BUCKET.get(o.key);return record?rebrandContent(await record.json()):null}))).filter(Boolean).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}
-function localized(x,lang){return x.lang===lang}
-const budgetKeys=['up-to-100k','100k-to-1m','1m-to-100m','over-100m'];
-function budgetOf(value){const n=Number(value);if(!Number.isFinite(n)||n<=0)return '';return n<=100000?budgetKeys[0]:n<=1000000?budgetKeys[1]:n<=100000000?budgetKeys[2]:budgetKeys[3]}
-function projectSector(record,settings){const sector=settings.sectors.find(s=>s.id===record.sectorId)||settings.sectors.find(s=>Object.values(s.labels).some(label=>label.trim().toLocaleLowerCase()===String(record.sector||'').trim().toLocaleLowerCase()));return sector?{id:sector.id,label:sector.labels[record.lang]||sector.labels.en}:{id:record.sector?'legacy:'+record.sector:'other',label:record.sector||settings.sectors.find(s=>s.id==='other')?.labels[record.lang]||''}}
-function sectorOptions(rows,settings,lang){const options=settings.sectors.filter(s=>s.enabled||rows.some(r=>projectSector(r,settings).id===s.id)).map(s=>({id:s.id,label:s.labels[lang]||s.labels.en}));for(const r of rows){const sector=projectSector(r,settings);if(!options.some(x=>x.id===sector.id))options.push(sector)}return options}
-function projects(rows,t,lang,settings){if(!rows.length)return empty(t,lang);return `<div class="cards project-grid">${rows.map(x=>`<article class="project-card" data-search="${esc(x.title+' '+x.body+' '+projectSector(x,settings).label)}">${mediaCover(x,'projects')}<div class="section-label">${esc(projectSector(x,settings).label||'IACA')}</div><h3>${esc(x.title)}</h3>${budgetOf(x.amountUSD)?`<p class="investment-amount">${new Intl.NumberFormat(lang,{style:"currency",currency:"USD",maximumFractionDigits:2}).format(x.amountUSD)}</p>`:''}<p class="project-summary">${esc(x.summary|| (x.body.length>280?x.body.slice(0,280)+'…':x.body))}</p>${button('/'+lang+'/projects/'+encodeURIComponent(x.id),t.projectDetails,'dark')}</article>`).join('')}</div>`}
-function projectPage(record,t,lang,settings,requestType=''){const amount=new Intl.NumberFormat(lang,{style:'currency',currency:'USD',maximumFractionDigits:2}).format(record.amountUSD),media=mediaGallery(record,'projects',t,true),pairs=rows=>rows.map(row=>`<div><dt>${esc(row.label)}</dt><dd>${esc(row.value)}</dd></div>`).join('');return intro(projectSector(record,settings).label,record.title,record.summary||'')+`<section class="section project-detail-section"><div class="wrap"><a class="text-link" href="/${lang}/projects">${esc(t.backToProjects)}</a><div class="project-detail-layout"><div class="project-main-column">${mediaCover(record,'projects')}<article class="project-info-box"><h2>${esc(t.projectDescription)}</h2><p>${esc(record.body)}</p></article><section class="project-info-box"><h2>${esc(t.projectFinancials)}</h2><dl class="project-data-grid"><div><dt>${esc(t.investmentLabel)}</dt><dd>${amount}</dd></div>${pairs(record.financials||[])}</dl></section>${record.participation?`<section class="project-info-box"><h2>${esc(t.projectParticipation)}</h2><p>${esc(record.participation)}</p></section>`:''}${record.parameters?.length?`<section class="project-info-box"><h2>${esc(t.projectParameters)}</h2><dl class="project-data-grid project-parameter-grid">${pairs(record.parameters)}</dl></section>`:''}${record.location||record.region?`<section class="project-info-box project-location"><h2>${esc(t.projectLocation)}</h2><p>${esc(record.location||record.region)}</p></section>`:''}${media?`<section class="project-info-box"><h2>${esc(t.projectMaterials)}</h2>${media}</section>`:''}</div><aside class="project-sidebar"><div class="project-facts"><dl><div><dt>${esc(t.investmentLabel)}</dt><dd class="project-facts-amount">${amount}</dd></div>${record.region?`<div><dt>${esc(t.projectRegion)}</dt><dd>${esc(record.region)}</dd></div>`:''}<div><dt>${esc(t.sectorLabel)}</dt><dd>${esc(projectSector(record,settings).label)}</dd></div>${record.stage?`<div><dt>${esc(t.projectStage)}</dt><dd>${esc(t.projectStages[record.stage]||record.stage)}</dd></div>`:''}</dl>${button('#project-enquiry',t.projectDiscuss,'dark')}</div><div class="project-partner"><div class="section-label">IACA</div><h3>${esc(t.projectCoordination)}</h3><p>${esc(t.projectEnquiryText)}</p></div></aside></div></div></section><section class="section project-enquiry" id="project-enquiry"><div class="wrap form-layout"><div><div class="section-label">IACA</div><h2>${esc(t.projectEnquiryTitle)}</h2><p>${esc(t.projectEnquiryText)}</p><p>${esc(t.formDesc)}</p></div>${form(t,lang,'investor',requestType==='presentation'?t.presentationRequest:'',record)}</div></section>`}
-function services(t,lang){return `<div class="service-list">${t.services.map((title,i)=>`<details class="service service-detail" id="service-${i+1}" ${i===8?'open':''}><summary><span class="section-label">IACA ADVISORY</span><h3>${esc(title)}</h3><span class="detail-toggle" aria-hidden="true">+</span></summary><div class="service-content">${i===8?`<p>${esc(t.designIntro)}</p>`:''}<ul>${t.serviceDetails[i].map(item=>`<li>${esc(item)}</li>`).join('')}</ul><p class="service-price">${esc(t.servicePrice)}</p>${i===8?`<p class="notice">${esc(t.designLicenseNote)}</p>`:''}${button('/'+lang+'/contacts?service='+encodeURIComponent(title),i===8?t.designRequest:t.request,'dark')}</div></details>`).join('')}</div><p class="notice services-disclaimer">${esc(t.specialistNote)}</p>`}
-function architecture(t,lang){return `<section class="section architecture"><div class="wrap architecture-layout"><div class="architecture-art" aria-hidden="true"><svg viewBox="0 0 400 250" fill="none"><path d="M50 205h300M90 205V90l120-55 110 55v115M90 90l120 50 110-50M210 140v65M120 105v100m30-87v87m30-75v75m60-77v77m30-90v90m30-103v103M60 220h280M70 50v175M55 65h285" stroke="currentColor"/><path d="M90 90V60l120-55 110 55v30M210 5v30" stroke="currentColor" stroke-dasharray="5 5"/></svg></div><div><div class="section-label">IACA / DESIGN & ENGINEERING</div><h2>${esc(t.services[8])}</h2><p>${esc(t.designIntro)}</p><p class="service-price">${esc(t.servicePrice)}</p><div class="actions">${button('/'+lang+'/contacts?service='+encodeURIComponent(t.services[8]),t.designRequest,'dark')}<a class="text-link" href="/${lang}/services#service-9">${esc(t.more)}${arrow}</a></div><p class="notice">${esc(t.designLicenseNote)}</p></div></div></section>`}
-function investmentProtection(t,lang){const v=t.investmentProtection,source=lang==='ru'?'ru':'en';return `<div class="wrap investment-protection"><div class="section-label">KYRGYZSTAN / INVESTOR FRAMEWORK</div><h2>${esc(v.title)}</h2><p class="protection-intro">${esc(v.intro)}</p><div class="protection-grid">${v.headings.map((heading,i)=>`<article><h3>${esc(heading)}</h3><p>${esc(v.texts[i])}</p></article>`).join('')}</div><p class="notice">${esc(v.conditions)}</p><a class="protection-source" href="https://invest.gov.kg/${source}/invest-compass/start/investment-climate" target="_blank" rel="noopener noreferrer">${esc(v.sourceLabel)}</a></div>`}
-function countryOverview(t,lang){const v=t.countryOverview;return `<section class="section country-overview"><div class="wrap country-layout"><div><div class="section-label">KYRGYZSTAN / INVESTMENT OUTLOOK</div><h2>${esc(v.title)}</h2></div><div><p>${esc(v.geography)}</p><p>${esc(v.potential)}</p></div></div>${investmentProtection(t,lang)}</section>`}
-function countryBridge(t){const v=t.countryOverview;return `<div class="country-bridge"><h3>${esc(v.bridgeTitle)}</h3><p>${esc(v.bridgeText)}</p></div><details class="country-sources"><summary>${esc(v.sourcesLabel)}</summary><div><a href="https://invest.gov.kg/en/invest-compass/start/country" target="_blank" rel="noopener noreferrer">National Investment Agency · Kyrgyz Republic</a><a href="https://www.worldbank.org/ext/en/country/kyrgyzrepublic" target="_blank" rel="noopener noreferrer">World Bank · Kyrgyz Republic</a><a href="https://www.adb.org/where-we-work/kyrgyz-republic/overview" target="_blank" rel="noopener noreferrer">Asian Development Bank · Kyrgyz Republic</a><a href="https://docs.eaeunion.org/en/documents/236/1400/" target="_blank" rel="noopener noreferrer">EAEU · Accession Treaty</a></div></details>`}
-function directorPortrait(settings,t,small=false){return mediaUUID(settings.directorPhoto)?`<span class="director-portrait ${small?'director-portrait-small':''}"><img src="/_media/director/${settings.directorPhoto}" alt="${esc(t.director)}" width="90" height="90" loading="lazy" decoding="async"></span>`:''}
-function investorOverview(t,lang,settings){const v=t.investorLetter,x=t.investorExperience,source=lang==='ru'||lang==='ky'?'ru':'en';const shield=`<svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5v7c0 5.5 4.5 9 8.5 11 4-2 8.5-5.5 8.5-11v-7L12 2Z"/><path d="m8 12 3 3 5-6"/></svg>`;return `<section class="investor-hero investor-letter-hero investor-welcome"><div class="wrap"><div class="investor-welcome-layout"><div class="investor-welcome-copy"><div class="eyebrow">${esc(t.nav[2])} / IACA</div><h1>${esc(v.headline)}</h1><p class="investor-lead"><strong>${esc(v.openingStrong)}</strong></p><p class="investor-lead">${esc(v.invitation)}</p><div class="actions">${button('#investor-enquiry',t.investorPage.cta)}${button('/'+lang+'/projects',t.all,'')}</div></div><aside class="investor-summary"><span class="compact-icon" aria-hidden="true">${compactIcon('invest')}</span><div class="section-label">${esc(x.summaryLabel)}</div><h2>${esc(x.summaryTitle)}</h2><p>${esc(v.purpose)}</p><ul>${x.summaryBenefits.map((text,i)=>`<li><span aria-hidden="true">${compactIcon(['invest','service','connect'][i])}</span><strong>${esc(text)}</strong></li>`).join('')}</ul></aside></div><nav class="investor-section-nav" aria-label="${esc(x.sectionNavLabel)}"><a href="#why-kyrgyzstan">${esc(v.whyTitle)}</a><a href="#investment-protection">${esc(v.protectionTitle)}</a><a href="#investment-focus">${esc(v.sectorsTitle)}</a><a href="#iaca-partnership">${esc(v.supportTitle)}</a></nav></div></section>
-<section class="section country-overview investor-country" id="why-kyrgyzstan"><div class="wrap country-layout"><div class="investor-country-intro"><div class="section-label">${esc(x.countryName)}</div><div class="country-title"><img class="country-title-flag" src="${FLAGS.kg}" alt="${esc(x.countryName)}" width="44" height="30" loading="lazy"><h2>${esc(v.whyTitle)}</h2></div><p class="country-lead"><strong>${esc(v.whyLead)}</strong></p><a class="text-link investor-source-link" href="https://invest.gov.kg/${source}/why-kyrgyzstan" target="_blank" rel="noopener noreferrer">${esc(v.sourcesLabel)}</a></div><div class="investor-country-facts">${[v.geography,v.membership,v.resources].map((text,i)=>`<article><span class="compact-icon" aria-hidden="true">${compactIcon(['connect','logistics','energy'][i])}</span><div><h3>${esc(x.countryTitles[i])}</h3><p>${esc(text)}</p></div></article>`).join('')}</div></div></section>
-<section class="section investor-legal" id="investment-protection"><div class="wrap"><div class="investor-legal-layout"><div class="investor-legal-intro"><span class="investor-shield" aria-hidden="true">${shield}</span><div class="section-label">${esc(x.legalLabel)}</div><h2>${esc(v.protectionTitle)}</h2><p class="investor-legal-lead"><strong>${esc(v.protectionLead)}</strong></p><p>${esc(v.protectionIntro)}</p><a class="text-link investor-source-link" href="https://invest.gov.kg/${source}/invest-compass/start/investment-climate" target="_blank" rel="noopener noreferrer">${esc(x.legalSourceLabel)}</a></div><ul class="investor-legal-cards">${v.protectionItems.map((item,i)=>`<li><span class="legal-card-icon" aria-hidden="true">${shield}</span><div><h3>${esc(item)}</h3><p>${esc(x.legalDetails[i]||'')}</p></div></li>`).join('')}</ul></div><p class="notice investor-legal-note">${esc(v.protectionEnd)}</p></div></section>
-<section class="section investor-sectors" id="investment-focus"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.nav[3])} / IACA</div><h2>${esc(v.sectorsTitle)}</h2></div><a class="text-link" href="/${lang}/projects">${esc(t.all)}</a></div><p class="projects-note">${esc(v.sectorsIntro)}</p><div class="sector-topics letter-sector-grid investor-sector-grid">${v.sectors.map((item,i)=>`<article><a class="investor-sector-link" href="/${lang}/projects?sector=${['energy','industry','mining','construction','agriculture','logistics','tourism'][i]}"><span class="compact-icon" aria-hidden="true">${compactIcon(['energy','industry','mining','building','agriculture','logistics','tourism'][i])}</span><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><span class="investor-sector-action">${esc(t.folderView)}</span></a></article>`).join('')}</div></div></section>
-<section class="section investor-advantages"><div class="wrap"><div class="section-label">IACA</div><h2>${esc(x.whyUsTitle)}</h2><div class="investor-reasons">${x.reasons.map((item,i)=>`<article><span class="compact-icon" aria-hidden="true">${compactIcon(['connect','service','invest'][i])}</span><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`).join('')}</div></div></section>
-<section class="section letter-support investor-support" id="iaca-partnership"><div class="wrap"><div class="investor-support-heading"><div><div class="section-label">${esc(x.summaryLabel)}</div><h2>${esc(v.supportTitle)}</h2></div><p>${esc(v.supportIntro)}</p></div><ul class="investor-support-list">${v.supportItems.map((item,i)=>`<li><span class="compact-icon" aria-hidden="true">${compactIcon(['invest','grow','service','connect','building','service','logistics'][i])}</span><span>${esc(item)}</span></li>`).join('')}</ul><p class="letter-support-statement"><strong>${esc(v.supportStrong)}</strong></p><div class="actions">${button('#investor-enquiry',t.investorPage.cta,'dark')}${button('/'+lang+'/services',t.nav[4],'')}</div></div></section>
-<section class="section letter-closing investor-closing"><div class="wrap letter-closing-layout"><div><div class="section-label">${esc(t.companyLocalName)}</div><h2>${esc(v.closingTitle)}</h2><p>${esc(v.conviction)}</p></div><div><p><strong>${esc(v.closingInvite)}</strong></p><p>${esc(v.closingReady)}</p><div class="letter-signature"><p>${esc(v.salutation)}</p><div class="director-identity signature-identity">${directorPortrait(settings,t,true)}<div class="director-identity-copy"><strong>${esc(t.director)}</strong><span>${esc(t.role)}</span><span>Investment Alliance of Central Asia (IACA)</span></div></div></div><details class="country-sources"><summary>${esc(v.sourcesLabel)}</summary><div><a href="https://invest.gov.kg/${source}/why-kyrgyzstan" target="_blank" rel="noopener noreferrer">National Investment Agency · Kyrgyz Republic</a><a href="https://invest.gov.kg/${source}/invest-compass/start/investment-climate" target="_blank" rel="noopener noreferrer">National Investment Agency · Investment Climate</a><a href="https://www.wto.org/english/thewto_e/countries_e/kyrgyz_republic_e.htm" target="_blank" rel="noopener noreferrer">WTO · Kyrgyz Republic</a><a href="https://docs.eaeunion.org/en/documents/236/1400/" target="_blank" rel="noopener noreferrer">EAEU · Accession Treaty</a></div></details></div></div></section>`}
+const langs = ["ru", "ky", "en", "zh", "tr", "ar"];
+const esc = (x) =>
+  String(x ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+const logo = `<a class="logo logo-wordmark" href="/LANG" aria-label="IACA — Investment Alliance of Central Asia"><span><span class="wordmark">IACA</span><span class="brand-small">INVESTMENT ALLIANCE<br>OF CENTRAL ASIA</span></span></a>`;
+const legal = {
+  ky: "«Борбордук Азиянын инвестициялык альянсы» ЖЧК · ИНН 01211202610053 · Кыргыз Республикасы, Бишкек ш., Анарбек Бакаев көчөсү, 130/2",
+  ru: "ОсОО «Инвестиционный альянс Центральной Азии» · ИНН 01211202610053 · Кыргызская Республика, г. Бишкек, ул. Анарбека Бакаева, 130/2",
+  en: "Registered legal name: ОсОО «Инвестиционный альянс Центральной Азии» · Tax ID 01211202610053 · Kyrgyz Republic, Bishkek, 130/2 Anarbek Bakaev Street",
+  zh: "法定名称：ОсОО «Инвестиционный альянс Центральной Азии» · 税号 01211202610053 · 吉尔吉斯共和国，比什凯克，阿纳尔别克·巴卡耶夫街（Anarbek Bakaev），130/2号",
+  tr: "Tescilli unvan: ОсОО «Инвестиционный альянс Центральной Азии» · Vergi no. 01211202610053 · Kırgız Cumhuriyeti, Bişkek, Anarbek Bakayev Caddesi, 130/2",
+  ar: "الاسم القانوني: ОсОО «Инвестиционный альянс Центральной Азии» · الرقم الضريبي 01211202610053 · جمهورية قيرغيزستان، بيشكيك، شارع أناربيك باكاييف، 130/2",
+};
+function button(url, label, cls = "primary") {
+  return `<a class="btn ${cls}" href="${url}">${esc(label)}</a>`;
+}
+function contactButton(url, label, variant = "") {
+  return `<a class="btn contact-button ${variant}" href="${url}">${esc(label)}</a>`;
+}
+const pad2 = (n) => String(n).padStart(2, "0");
+// Renders CMS plain text (blank-line paragraphs, "•" lists, short title lines and
+// optional "Label: value" rows) as structured, escaped HTML.
+function richText(text, { pairs = false } = {}) {
+  const blocks = String(text ?? "")
+    .replace(/\r/g, "")
+    .replace(/([.!?])(\d+\.\s)/g, "$1\n\n$2")
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+  let html = "",
+    items = [],
+    rows = [];
+  const flush = () => {
+    if (items.length) html += `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    if (rows.length)
+      html += `<dl class="text-pairs">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+    items = [];
+    rows = [];
+  };
+  for (const block of blocks) {
+    const lines = block
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    lines.forEach((line, i) => {
+      const bullet = line.match(/^[•·▪–—-]\s*(.+)$/);
+      if (bullet) {
+        if (rows.length) flush();
+        items.push(bullet[1]);
+        return;
+      }
+      const pair = pairs && line.match(/^([^:：]{2,40})[:：]\s+(.{1,140})$/);
+      if (pair && !/[.!?]\s/.test(pair[1])) {
+        if (items.length) flush();
+        rows.push([pair[1], pair[2].replace(/[.;]$/, "")]);
+        return;
+      }
+      flush();
+      const heading =
+        line.length <= 90 && !/[.,;:!?…。：；，]$/u.test(line) && ((lines.length > 1 && i === 0) || /^\d+\.\s/.test(line));
+      html += heading ? `<h3>${esc(line)}</h3>` : `<p>${esc(line)}</p>`;
+    });
+  }
+  flush();
+  return html;
+}
+// First descriptive paragraph of a CMS text, for cards and previews.
+function excerpt(text, max = 220) {
+  const paragraphs = String(text ?? "")
+    .replace(/\r/g, "")
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const lead =
+    paragraphs.find((p) => p.length > 80 && !/^[^:：]{2,40}[:：]/.test(p) && !/^\d+\.\s/.test(p)) ||
+    paragraphs.join(" ");
+  if (lead.length <= max) return lead;
+  const cut = lead.slice(0, max);
+  return cut.slice(0, Math.max(cut.lastIndexOf(" "), max * 0.7)).replace(/[,;:—–-]\s*$/, "") + "…";
+}
+function form(t, lang, type, service = "", project = null) {
+  if (t.intakeEnabled === false)
+    return `<section class="form-panel launch-contact-panel"><h2 class="panel-title">${esc(t.launchContactTitle)}</h2><p>${esc(t.launchContactText)}</p>${project ? `<div class="launch-selected-topic"><span>${esc(t.selectedProject)}</span><strong>${esc(project.title)}</strong></div>` : ""}${service ? `<div class="launch-selected-topic"><span>${esc(t.selectedService)}</span><strong>${esc(service)}</strong></div>` : ""}${cmsContactPanel({ contacts: t.publicContacts }, t, "cards")}</section>`;
+  return `<form class="form-panel" id="enquiry"><div class="fields">${project ? `<div class="field full"><label for="selected-project">${esc(t.selectedProject)}</label><input id="selected-project" name="projectTitle" value="${esc(project.title)}" readonly><input type="hidden" name="projectId" value="${esc(project.id)}"></div>` : ""}${service ? `<div class="field full"><label for="selected-service">${esc(t.selectedService)}</label><input id="selected-service" name="service" value="${esc(service)}" readonly maxlength="200"></div>` : ""}${t.formLabels.map((x, i) => `<div class="field ${i === 4 ? "full" : ""}"><label for="f${i}">${esc(x)}</label>${i === 4 ? '<textarea id="f4" name="message" maxlength="5000" rows="5" required></textarea>' : `<input id="f${i}" name="${["name", "email", "company", "country"][i]}" type="${i === 1 ? "email" : "text"}" maxlength="${i === 1 ? 254 : 160}" ${i === 0 ? "required" : ""} autocomplete="${["name", "email", "organization", "country-name"][i]}">`}</div>`).join("")}<div class="field full"><p class="notice" id="contact-hint">${esc(t.contactHint)}</p></div>${t.contactLabels.map((label, i) => `<div class="field"><label for="contact-${i}">${esc(label)}</label><input id="contact-${i}" name="${["phone", "whatsapp", "telegram", "wechat"][i]}" type="${i < 2 ? "tel" : "text"}" maxlength="${i < 2 ? 40 : 100}" ${i < 2 ? 'dir="ltr" inputmode="tel"' : ""} placeholder="${["+996 …", "+996 …", "@username", "WeChat ID"][i]}" aria-describedby="contact-hint"></div>`).join("")}<div class="field full"><label for="preferred-contact">${esc(t.preferredLabel)}</label><select id="preferred-contact" name="preferredContact"><option value="">${esc(t.noPreference)}</option>${["email", "phone", "whatsapp", "telegram", "wechat"].map((value, i) => `<option value="${value}">${esc(i === 0 ? t.formLabels[1] : t.contactLabels[i - 1])}</option>`).join("")}</select></div></div><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div><label class="consent"><input type="checkbox" name="consent" required><span>${esc(t.consent)} <a href="/${lang}/privacy" target="_blank">${esc(t.privacy)}</a></span></label><button class="btn primary" type="submit">${esc(t.send)}</button><div class="form-status" id="status" role="status" aria-live="polite"></div></form>`;
+}
+const intro = (label, title, text) =>
+  `<section class="page-head"><div class="wrap"><div class="eyebrow">${esc(label)}</div><h1>${esc(title)}</h1>${text ? `<p class="lead">${esc(text)}</p>` : ""}</div></section>`;
+function empty(t, lang) {
+  return `<div class="empty"><div><h3>${esc(t.empty)}</h3><p>${esc(t.emptyText)}</p></div><a class="text-link" href="/${lang}/entrepreneurs">${esc(t.submit)}</a></div>`;
+}
+async function list(env, kind) {
+  if (!env.BUCKET) return [];
+  let cursor,
+    objects = [];
+  do {
+    const result = await env.BUCKET.list({ prefix: kind + "/", limit: 1000, cursor });
+    objects.push(...result.objects);
+    cursor = result.truncated ? result.cursor : undefined;
+  } while (cursor);
+  return (
+    await Promise.all(
+      objects.map(async (o) => {
+        const record = await env.BUCKET.get(o.key);
+        return record ? rebrandContent(await record.json()) : null;
+      }),
+    )
+  )
+    .filter(Boolean)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+function localized(x, lang) {
+  return x.lang === lang;
+}
+const budgetKeys = ["up-to-100k", "100k-to-1m", "1m-to-100m", "over-100m"];
+function budgetOf(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  return n <= 100000 ? budgetKeys[0] : n <= 1000000 ? budgetKeys[1] : n <= 100000000 ? budgetKeys[2] : budgetKeys[3];
+}
+function projectSector(record, settings) {
+  const sector =
+    settings.sectors.find((s) => s.id === record.sectorId) ||
+    settings.sectors.find((s) =>
+      Object.values(s.labels).some(
+        (label) =>
+          label.trim().toLocaleLowerCase() ===
+          String(record.sector || "")
+            .trim()
+            .toLocaleLowerCase(),
+      ),
+    );
+  return sector
+    ? { id: sector.id, label: sector.labels[record.lang] || sector.labels.en }
+    : {
+        id: record.sector ? "legacy:" + record.sector : "other",
+        label: record.sector || settings.sectors.find((s) => s.id === "other")?.labels[record.lang] || "",
+      };
+}
+function sectorOptions(rows, settings, lang) {
+  const options = settings.sectors
+    .filter((s) => s.enabled || rows.some((r) => projectSector(r, settings).id === s.id))
+    .map((s) => ({ id: s.id, label: s.labels[lang] || s.labels.en }));
+  for (const r of rows) {
+    const sector = projectSector(r, settings);
+    if (!options.some((x) => x.id === sector.id)) options.push(sector);
+  }
+  return options;
+}
+const money = (lang, value) =>
+  new Intl.NumberFormat(lang, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+function projects(rows, t, lang, settings) {
+  if (!rows.length) return empty(t, lang);
+  return `<div class="project-list">${rows
+    .map((x) => {
+      const url = "/" + lang + "/projects/" + encodeURIComponent(x.id),
+        sector = projectSector(x, settings).label;
+      return `<article class="project-card" data-search="${esc(x.title + " " + x.body + " " + sector)}">${mediaCover(x, "projects")}<div class="project-card-body"><div class="project-card-meta"><span>${esc(sector || "IACA")}</span>${budgetOf(x.amountUSD) ? `<span class="investment-amount">${money(lang, x.amountUSD)}</span>` : ""}</div><h3><a href="${url}">${esc(x.title)}</a></h3><p class="project-summary">${esc(x.summary || excerpt(x.body))}</p><a class="text-link" href="${url}">${esc(t.projectDetails)}</a></div></article>`;
+    })
+    .join("")}</div>`;
+}
+function projectPage(record, t, lang, settings, requestType = "") {
+  const amount = money(lang, record.amountUSD),
+    media = mediaGallery(record, "projects", t, true),
+    sector = projectSector(record, settings).label,
+    pairs = (rows) => rows.map((row) => `<div><dt>${esc(row.label)}</dt><dd>${esc(row.value)}</dd></div>`).join("");
+  return (
+    `<section class="page-head project-head"><div class="wrap"><a class="back-link" href="/${lang}/projects">${esc(t.backToProjects)}</a><div class="eyebrow">${esc(sector)}</div><h1>${esc(record.title)}</h1>${record.summary ? `<p class="lead">${esc(record.summary)}</p>` : ""}</div></section>` +
+    `<section class="section project-detail-section"><div class="wrap project-detail-layout"><div class="project-main-column">${mediaCover(record, "projects")}<article class="project-block prose"><h2>${esc(t.projectDescription)}</h2>${richText(record.body, { pairs: true })}</article>${record.financials?.length ? `<section class="project-block"><h2>${esc(t.projectFinancials)}</h2><dl class="text-pairs">${pairs(record.financials)}</dl></section>` : ""}${record.participation ? `<section class="project-block prose"><h2>${esc(t.projectParticipation)}</h2>${richText(record.participation)}</section>` : ""}${record.parameters?.length ? `<section class="project-block"><h2>${esc(t.projectParameters)}</h2><dl class="text-pairs">${pairs(record.parameters)}</dl></section>` : ""}${record.location || record.region ? `<section class="project-block prose"><h2>${esc(t.projectLocation)}</h2><p>${esc(record.location || record.region)}</p></section>` : ""}${media ? `<section class="project-block"><h2>${esc(t.projectMaterials)}</h2>${media}</section>` : ""}</div><aside class="project-sidebar"><dl class="project-facts"><div><dt>${esc(t.investmentLabel)}</dt><dd class="project-facts-amount">${amount}</dd></div>${record.region ? `<div><dt>${esc(t.projectRegion)}</dt><dd>${esc(record.region)}</dd></div>` : ""}<div><dt>${esc(t.sectorLabel)}</dt><dd>${esc(sector)}</dd></div>${record.stage ? `<div><dt>${esc(t.projectStage)}</dt><dd>${esc(t.projectStages[record.stage] || record.stage)}</dd></div>` : ""}</dl>${button("#project-enquiry", t.projectDiscuss)}<p class="project-partner"><strong>${esc(t.projectCoordination)}</strong> ${esc(t.projectEnquiryText)}</p></aside></div></section><section class="section section-alt project-enquiry" id="project-enquiry"><div class="wrap form-layout"><div class="form-intro"><h2>${esc(t.projectEnquiryTitle)}</h2><p>${esc(t.projectEnquiryText)}</p><p class="small-note">${esc(t.formDesc)}</p></div>${form(t, lang, "investor", requestType === "presentation" ? t.presentationRequest : "", record)}</div></section>`
+  );
+}
+function services(t, lang) {
+  return `<div class="service-list">${t.services
+    .map(
+      (title, i) =>
+        `<details class="service-detail" id="service-${i + 1}"><summary><span class="index">${pad2(i + 1)}</span><span class="service-heading"><h2>${esc(title)}</h2><span class="service-short">${esc(t.serviceText?.[i] || "")}</span></span><span class="detail-toggle" aria-hidden="true"></span></summary><div class="service-content">${i === 8 ? `<p>${esc(t.designIntro)}</p>` : ""}<ul>${t.serviceDetails[i].map((item) => `<li>${esc(item)}</li>`).join("")}</ul>${i === 8 ? `<p class="small-note">${esc(t.designLicenseNote)}</p>` : ""}<div class="actions">${button("/" + lang + "/contacts?service=" + encodeURIComponent(title), i === 8 ? t.designRequest : t.request, "secondary")}</div></div></details>`,
+    )
+    .join(
+      "",
+    )}</div><div class="service-notes"><p>${esc(t.servicePrice)}</p><p>${esc(t.specialistNote)}</p></div>`;
+}
+function directorPortrait(settings, t, small = false) {
+  return mediaUUID(settings.directorPhoto)
+    ? `<span class="director-portrait ${small ? "director-portrait-small" : ""}"><img src="/_media/director/${settings.directorPhoto}" alt="${esc(t.director)}" width="${small ? 72 : 480}" height="${small ? 72 : 600}" loading="lazy" decoding="async"></span>`
+    : "";
+}
+const sourceLinks = (links) =>
+  links.map(([href, label]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join("");
+function investorOverview(t, lang, settings) {
+  const v = t.investorLetter,
+    x = t.investorExperience,
+    source = lang === "ru" || lang === "ky" ? "ru" : "en",
+    sectorIds = ["energy", "industry", "mining", "construction", "agriculture", "logistics", "tourism"];
+  return `<section class="page-head page-head-split"><div class="wrap"><div class="page-head-main"><div class="eyebrow">${esc(t.nav[2])}</div><h1>${esc(v.headline)}</h1><p class="lead">${esc(v.openingStrong)}</p><p>${esc(v.invitation)}</p><div class="actions">${button("#investor-enquiry", t.investorPage.cta)}${button("/" + lang + "/projects", t.all, "secondary")}</div></div><aside class="head-aside"><div class="aside-label">${esc(x.summaryLabel)}</div><h2>${esc(x.summaryTitle)}</h2><p>${esc(v.purpose)}</p><ul class="plain-list">${x.summaryBenefits.map((text) => `<li>${esc(text)}</li>`).join("")}</ul></aside></div><div class="wrap"><nav class="section-nav" aria-label="${esc(x.sectionNavLabel)}"><a href="#why-kyrgyzstan">${esc(v.whyTitle)}</a><a href="#investment-protection">${esc(v.protectionTitle)}</a><a href="#investment-focus">${esc(v.sectorsTitle)}</a><a href="#iaca-partnership">${esc(v.supportTitle)}</a></nav></div></section>
+<section class="section" id="why-kyrgyzstan"><div class="wrap split"><div class="split-head"><div class="section-label">${esc(x.countryName)}</div><h2 class="country-title"><img class="country-title-flag" src="${FLAGS.kg}" alt="" width="36" height="24" loading="lazy">${esc(v.whyTitle)}</h2><p class="lead">${esc(v.whyLead)}</p><a class="text-link" href="https://invest.gov.kg/${source}/why-kyrgyzstan" target="_blank" rel="noopener noreferrer">${esc(v.sourcesLabel)}</a></div><ol class="numbered-rows">${[v.geography, v.membership, v.resources].map((text, i) => `<li><span class="index">${pad2(i + 1)}</span><div><h3>${esc(x.countryTitles[i])}</h3><p>${esc(text)}</p></div></li>`).join("")}</ol></div></section>
+<section class="section section-alt" id="investment-protection"><div class="wrap split"><div class="split-head"><div class="section-label">${esc(x.legalLabel)}</div><h2>${esc(v.protectionTitle)}</h2><p class="lead">${esc(v.protectionLead)}</p><p>${esc(v.protectionIntro)}</p><a class="text-link" href="https://invest.gov.kg/${source}/invest-compass/start/investment-climate" target="_blank" rel="noopener noreferrer">${esc(x.legalSourceLabel)}</a></div><ol class="numbered-rows">${v.protectionItems.map((item, i) => `<li><span class="index">${pad2(i + 1)}</span><div><h3>${esc(item)}</h3><p>${esc(x.legalDetails[i] || "")}</p></div></li>`).join("")}</ol></div><div class="wrap"><p class="small-note rule-note">${esc(v.protectionEnd)}</p></div></section>
+<section class="section" id="investment-focus"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.nav[3])}</div><h2>${esc(v.sectorsTitle)}</h2><p class="section-intro">${esc(v.sectorsIntro)}</p></div><a class="text-link" href="/${lang}/projects">${esc(t.all)}</a></div><div class="sector-index">${v.sectors.map((item, i) => `<a class="sector-row" href="/${lang}/projects?sector=${sectorIds[i]}"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><span class="sector-row-action">${esc(t.folderView)}</span></a>`).join("")}</div></div></section>
+<section class="section section-alt"><div class="wrap"><div class="section-label">IACA</div><h2>${esc(x.whyUsTitle)}</h2><div class="columns-3">${x.reasons.map((item, i) => `<article class="column-item"><span class="index">${pad2(i + 1)}</span><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`).join("")}</div></div></section>
+<section class="section" id="iaca-partnership"><div class="wrap split"><div class="split-head"><div class="section-label">${esc(x.summaryLabel)}</div><h2>${esc(v.supportTitle)}</h2><p>${esc(v.supportIntro)}</p></div><div><ul class="check-list">${v.supportItems.map((item) => `<li>${esc(item)}</li>`).join("")}</ul><p class="statement">${esc(v.supportStrong)}</p><div class="actions">${button("#investor-enquiry", t.investorPage.cta)}${button("/" + lang + "/services", t.nav[4], "secondary")}</div></div></div></section>
+<section class="section section-dark letter"><div class="wrap split"><div class="split-head"><div class="section-label">${esc(t.companyLocalName)}</div><h2>${esc(v.closingTitle)}</h2><p>${esc(v.conviction)}</p></div><div class="letter-body"><p class="lead">${esc(v.closingInvite)}</p><p>${esc(v.closingReady)}</p><div class="signature"><p>${esc(v.salutation)}</p><div class="director-identity">${directorPortrait(settings, t, true)}<div><strong>${esc(t.director)}</strong><span>${esc(t.role)}</span></div></div></div><details class="sources"><summary>${esc(v.sourcesLabel)}</summary><div>${sourceLinks([
+    [`https://invest.gov.kg/${source}/why-kyrgyzstan`, "National Investment Agency · Kyrgyz Republic"],
+    [`https://invest.gov.kg/${source}/invest-compass/start/investment-climate`, "National Investment Agency · Investment Climate"],
+    ["https://www.wto.org/english/thewto_e/countries_e/kyrgyz_republic_e.htm", "WTO · Kyrgyz Republic"],
+    ["https://docs.eaeunion.org/en/documents/236/1400/", "EAEU · Accession Treaty"],
+  ])}</div></details></div></div></section>`;
+}
+function entrepreneurOverview(t, lang) {
+  const v = t.entrepreneurPage;
+  return `<section class="page-head"><div class="wrap"><div class="eyebrow">${esc(t.nav[1])}</div><h1>${esc(v.headline)}</h1><p class="lead">${esc(v.lead)}</p><div class="actions">${button("#entrepreneur-enquiry", v.cta)}${button("/" + lang + "/services", t.nav[4], "secondary")}</div></div></section><section class="section"><div class="wrap split"><div class="split-head"><h2>${esc(v.appealTitle)}</h2></div><p class="lead">${esc(v.appealText)}</p></div><div class="wrap columns-3 columns-spaced">${v.values.map((title, i) => `<article class="column-item"><span class="index">${pad2(i + 1)}</span><h3>${esc(title)}</h3><p>${esc(v.valueTexts[i])}</p></article>`).join("")}</div></section><section class="section section-alt"><div class="wrap split"><div class="split-head"><h2>${esc(v.partnerTitle)}</h2></div><div><p>${esc(v.partnerText)}</p><p>${esc(v.invitation)}</p><h3 class="list-title">${esc(t.services[0])}</h3><ul class="check-list">${t.serviceDetails[0].map((item) => `<li>${esc(item)}</li>`).join("")}</ul></div></div></section>`;
+}
+const languageInfo = [
+  ["ru", "RU", "Русский", "ru"],
+  ["ky", "КЫР", "Кыргызча", "kg"],
+  ["en", "EN", "English", "gb"],
+  ["zh", "中文", "中文", "cn"],
+  ["tr", "TR", "Türkçe", "tr"],
+  ["ar", "AR", "العربية", "sa"],
+];
+function languageSwitcher(t, lang, suffix) {
+  const current = languageInfo.find((x) => x[0] === lang);
+  return `<details class="language-picker" id="language-picker"><summary aria-label="${esc(t.languageLabel)}: ${current[2]}"><img class="language-flag" src="${FLAGS[current[3]]}" width="24" height="24" alt=""><span>${current[1]}</span></summary><div class="language-options"><p class="language-options-title">${esc(t.languageLabel)}</p><div class="language-grid">${languageInfo.map(([l, short, name, flag]) => `<a class="language-option" lang="${l}" hreflang="${l}" href="/${l}${esc(suffix)}" ${l === lang ? 'aria-current="true"' : ""}><img class="language-flag" src="${FLAGS[flag]}" width="25" height="25" alt=""><span>${name}</span></a>`).join("")}</div></div></details>`;
+}
+function budgetNavigation(rows, t, lang, selected = "", sector = "", q = "") {
+  return `<nav class="budget-ranges" aria-label="${esc(t.budgetTitle)}">${budgetKeys
+    .map((key, i) => {
+      const count = rows.filter((x) => budgetOf(x.amountUSD) === key).length;
+      const href = `/${lang}/projects?${esc(new URLSearchParams({ budget: key, ...(sector ? { sector } : {}), ...(q ? { q } : {}) }).toString())}`;
+      return `<a class="budget-range ${selected === key ? "selected" : ""} ${count ? "" : "is-empty"}" href="${href}" ${selected === key ? 'aria-current="page"' : ""}><span class="budget-range-label">${esc(t.budgetFolders[i])}</span><span class="budget-range-count" aria-label="${esc(t.folderCountLabel)}: ${count}">${count}</span></a>`;
+    })
+    .join("")}</nav>`;
+}
+function newsPreview(news, t, lang) {
+  return `<div class="news-list">${news
+    .map(
+      (x) =>
+        `<article class="news-item"><div class="news-meta">${esc(x.sector === "analytics" ? t.analytics : t.news)}</div><h3><a href="/${lang}/media#news-${esc(x.id)}">${esc(x.title)}</a></h3><p>${esc(excerpt(x.body, 180))}</p></article>`,
+    )
+    .join("")}</div>`;
+}
+function homepage(t, lang, pr, news, settings) {
+  const base = "/" + lang,
+    portrait = directorPortrait(settings, t);
+  return `<section class="hero"><div class="wrap hero-layout"><div class="hero-main"><div class="eyebrow hero-company-local">${esc(t.companyLocalName)}</div><h1>${cmsRich(t.title.replace(/<span>\s*[.。]\s*<\/span>\s*$/u, ""))}</h1><p class="lead">${esc(t.intro)}</p><div class="actions">${button(base + "/investors", t.invest)}${button(base + "/entrepreneurs", t.submit, "secondary")}</div><a class="text-link" href="${base}/contacts?service=${encodeURIComponent(t.ideaService)}">${esc(t.ideaCTA)}</a></div><nav class="hero-paths" aria-label="${esc(t.focus)}">${[1, 0, 2]
+    .map(
+      (i) =>
+        `<a class="hero-path" href="${base}/${["entrepreneurs", "investors", "services"][i]}"><span class="hero-path-title">${esc(t.paths[i])}</span><span class="hero-path-text">${esc(t.pathText[i])}</span></a>`,
+    )
+    .join("")}</nav></div></section>
+<section class="section section-alt" id="about"><div class="wrap about-layout"><div class="about-copy"><div class="section-label">${esc(t.nav[0])}</div><h2>${cmsRich(t.aboutTitle)}</h2><p class="lead">${esc(t.aboutText)}</p><h3 class="list-title">${esc(t.investorLetter.sectorsTitle)}</h3><ul class="inline-list">${t.investorLetter.sectors.map((x) => `<li><a href="${base}/investors#investment-focus">${esc(x.title)}</a></li>`).join("")}</ul></div><figure class="director-figure ${portrait ? "" : "no-portrait"}">${portrait}<figcaption class="director-identity-caption"><span class="aside-label">${esc(t.directorLabel)}</span><strong>${esc(t.director)}</strong><span>${esc(t.role)}</span></figcaption></figure></div></section>
+<section class="section"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.nav[4])}</div><h2>${esc(t.servicesTitle)}</h2></div><a class="text-link" href="${base}/services">${esc(t.more)}</a></div><ol class="service-index">${t.services.map((x, i) => `<li><a href="${base}/services#service-${i + 1}"><span class="index">${pad2(i + 1)}</span><span><strong>${esc(x)}</strong><span>${esc(t.serviceText?.[i] || "")}</span></span></a></li>`).join("")}</ol><p class="small-note">${esc(t.servicePrice)} ${esc(t.designLicenseNote)}</p></div></section>
+<section class="section section-alt"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.budgetTitle)}</div><h2>${esc(t.projectsTitle)}</h2><p class="section-intro">${esc(t.projectsText)}</p></div><a class="text-link" href="${base}/projects">${esc(t.all)}</a></div>${budgetNavigation(pr, t, lang)}${pr.length ? projects(pr.slice(0, 3), t, lang, settings) : `<p class="small-note">${esc(t.emptyText)}</p>`}</div></section>
+<section class="section"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.process)}</div><h2>${esc(t.processTitle)}</h2><p class="section-intro">${esc(t.processIntro)}</p></div></div><ol class="steps">${t.steps.map((x, i) => `<li><span class="index">${pad2(i + 1)}</span><h3>${esc(x)}</h3><p>${esc(t.stepText[i])}</p></li>`).join("")}</ol><div class="inline-cta"><div><h3>${esc(t.processCtaTitle)}</h3><p>${esc(t.processCtaText)}</p></div>${button(base + "/contacts", t.processCTA)}</div></div></section>
+<section class="section section-alt"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.news)} · ${esc(t.analytics)}</div><h2>${esc(t.mediaTitle)}</h2></div><a class="text-link" href="${base}/media">${esc(t.more)}</a></div>${news.length ? newsPreview(news.slice(0, 3), t, lang) : `<p class="small-note">${esc(t.noNews)}</p>`}</div></section>`;
+}
 
-function entrepreneurOverview(t,lang){const v=t.entrepreneurPage;return `<section class="investor-hero entrepreneur-hero"><div class="wrap"><div class="eyebrow">IACA / KYRGYZSTAN</div><h1>${esc(v.headline)}</h1><p class="investor-lead">${esc(v.lead)}</p><div class="actions">${button('#entrepreneur-enquiry',v.cta)}${button('/'+lang+'/services',t.nav[4],'')}</div></div></section><section class="section entrepreneur-appeal"><div class="wrap"><div class="entrepreneur-intro"><h2>${esc(v.appealTitle)}</h2><p>${esc(v.appealText)}</p></div><div class="investor-benefits">${v.values.map((title,i)=>`<article class="investor-benefit"><span class="compact-icon" aria-hidden="true">${compactIcon(['idea','grow','connect'][i])}</span><h3>${esc(title)}</h3><p>${esc(v.valueTexts[i])}</p></article>`).join('')}</div></div></section><section class="section entrepreneur-partner"><div class="wrap entrepreneur-partner-layout"><h2>${esc(v.partnerTitle)}</h2><div><p>${esc(v.partnerText)}</p><p>${esc(v.invitation)}</p></div></div></section>`}
-const languageInfo=[['ru','RU','Русский','ru'],['ky','КЫР','Кыргызча','kg'],['en','EN','English','gb'],['zh','中文','中文','cn'],['tr','TR','Türkçe','tr'],['ar','AR','العربية','sa']];
-function languageSwitcher(t,lang,suffix){const current=languageInfo.find(x=>x[0]===lang);return `<details class="language-picker" id="language-picker"><summary aria-label="${esc(t.languageLabel)}: ${current[2]}"><img class="language-flag" src="${FLAGS[current[3]]}" width="24" height="24" alt=""><span>${current[1]}</span></summary><div class="language-options"><p class="language-options-title">${esc(t.languageLabel)}</p><div class="language-grid">${languageInfo.map(([l,short,name,flag])=>`<a class="language-option" lang="${l}" hreflang="${l}" href="/${l}${esc(suffix)}" ${l===lang?'aria-current="true"':''}><img class="language-flag" src="${FLAGS[flag]}" width="25" height="25" alt=""><span>${name}</span></a>`).join('')}</div></div></details>`}
-function budgetIcon(index){const shapes=[`<ellipse cx="24" cy="16" rx="13" ry="5"/><path d="M11 16v15c0 2.8 5.8 5 13 5s13-2.2 13-5V16M11 23c0 2.8 5.8 5 13 5s13-2.2 13-5"/>`,`<ellipse cx="20" cy="13" rx="12" ry="4.5"/><path d="M8 13v15c0 2.5 5.4 4.5 12 4.5M8 20c0 2.5 5.4 4.5 12 4.5M32 13v5"/><ellipse cx="30" cy="24" rx="10" ry="4"/><path d="M20 24v11c0 2.2 4.5 4 10 4s10-1.8 10-4V24M20 30c0 2.2 4.5 4 10 4s10-1.8 10-4"/>`,`<path d="M8 38V23h8v15M20 38V16h8v22M32 38V8h8v30M6 39h36"/><path d="M10 18h4M22 11h4M34 3h4" opacity=".6"/>`,`<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c10 9 10 25 0 34M24 7c-10 9-10 25 0 34M11 14.5a35 35 0 0 0 26 0M11 33.5a35 35 0 0 1 26 0"/>`];return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${shapes[index]}</svg>`}
-function budgetNavigation(rows,t,lang,selected='',sector='',q=''){return `<div class="budget-folders">${budgetKeys.map((key,i)=>{const count=rows.filter(x=>budgetOf(x.amountUSD)===key).length;return `<a class="budget-folder ${selected===key?'selected':''}" href="/${lang}/projects?${esc(new URLSearchParams({budget:key,...(sector?{sector}:{}),...(q?{q}:{})}).toString())}" ${selected===key?'aria-current="page"':''}><div class="folder-top"><span class="folder-icon" aria-hidden="true">${budgetIcon(i)}</span><span class="folder-count" aria-label="${esc(t.folderCountLabel)}: ${count}"><span class="folder-count-label">${esc(t.folderCountLabel)}</span><b>${count}</b></span></div><div class="folder-summary"><div class="folder-value"><span>${esc(t.budgetAmounts[i])}</span><span class="folder-currency">USD</span></div><span class="folder-range">${esc(t.budgetFolders[i])}</span></div><div class="folder-bottom"><span class="folder-view">${esc(t.folderView)}</span><svg class="folder-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/></svg></div></a>`}).join('')}</div>`}
-function homepage(t,lang,pr,news,settings){const base='/'+lang;return `<section class="hero hero-panorama"><picture class="hero-backdrop" aria-hidden="true"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=2560&amp;q=90" srcset="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1280&amp;q=85 1280w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=2560&amp;q=90 2560w" sizes="100vw" width="2560" height="1707" alt="" fetchpriority="high" decoding="async"></picture><div class="wrap hero-inner"><div class="hero-company"><div class="eyebrow">INVESTMENT ALLIANCE OF CENTRAL ASIA</div><p class="hero-company-local">${esc(t.companyLocalName)}</p></div><h1>${cmsRich(t.title.replace(/<span>\s*[.。]\s*<\/span>\s*$/u,''))}</h1><p>${esc(t.intro)}</p><div class="actions">${button(base+'/investors',t.invest)}${button(base+'/entrepreneurs',t.submit,'')}${button(base+'/contacts?service='+encodeURIComponent(t.ideaService),t.ideaCTA,'idea')}</div><div class="scroll-note">${esc(t.region)}</div></div></section><div class="principles"><div class="wrap principle-grid">${t.principles.map((x,i)=>`<div class="principle"><span class="principle-icon" aria-hidden="true">${principleIcon(i)}</span><div class="principle-copy"><h3>${esc(x)}</h3><p>${esc(t.principleDescriptions[i])}</p></div></div>`).join('')}</div></div>
-<section class="section focus"><div class="wrap"><div class="section-label">${esc(t.focus)}</div><div class="heading-row"><h2>${esc(t.focusTitle)}</h2></div><div class="cards">${[1,0,2].map(i=>`<article class="card ${i===1?'featured':''}"><span class="compact-icon" aria-hidden="true">${compactIcon(['idea','invest','service'][i])}</span><h3>${esc(t.paths[i])}</h3><p>${esc(t.pathText[i])}</p><a class="text-link" href="${base}/${['entrepreneurs','investors','services'][i]}">${esc(t.more)}</a></article>`).join('')}</div></div></section>
-<section class="section about-section" id="about"><div class="wrap about"><div><div class="section-label">${esc(t.nav[0])}</div><h2>${cmsRich(t.aboutTitle)}</h2><div class="about-sectors">${t.investorLetter.sectors.map(x=>`<a href="${base}/investors#investment-focus">${esc(x.title)}</a>`).join('')}</div><p class="about-caption">${esc(t.investorLetter.sectorsTitle)}</p></div><div><p>${esc(t.aboutText)}</p><div class="director director-profile"><div class="director-profile-top"><span class="director-label">${esc(t.directorLabel)}</span><span class="director-wordmark" aria-hidden="true">IACA</span></div><div class="director-identity">${directorPortrait(settings,t)}<div class="director-identity-copy"><strong class="director-name">${esc(t.director)}</strong><small class="director-role">${esc(t.role)}</small></div></div><div class="director-company">Investment Alliance of Central Asia</div></div></div></div></section>
-<section class="section services-preview"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.nav[4])}</div><h2>${esc(t.servicesTitle)}</h2></div><a class="text-link" href="${base}/services">${esc(t.more)}</a></div><div class="service-preview-grid">${t.services.map((x,i)=>`<a class="service-preview-link" href="${base}/services#service-${i+1}"><span class="compact-icon" aria-hidden="true">${compactIcon(['idea','invest','grow','service','connect','logistics','service','building','building'][i])}</span><h3>${esc(x)}</h3></a>`).join('')}</div><p class="preview-note">${esc(t.servicePrice)}</p></div></section>${architecture(t,lang)}
-<section class="section home-projects"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.budgetTitle)}</div><h2>${esc(t.projectsTitle)}</h2></div><a class="text-link" href="${base}/projects">${esc(t.all)}</a></div><p class="projects-note">${esc(t.projectsText)}</p>${budgetNavigation(pr,t,lang)}${pr.length?projects(pr.slice(0,3),t,lang,settings):`<p class="preview-note">${esc(t.emptyText)}</p>`}</div></section>
-<section class="section process process-refined"><div class="wrap"><div class="process-heading"><div><div class="section-label">${esc(t.process)}</div><h2>${esc(t.processTitle)}</h2></div><p class="process-intro">${esc(t.processIntro)}</p></div><ol class="steps">${t.steps.map((x,i)=>`<li class="step"><div class="step-icon" aria-hidden="true">${processIcon(i)}</div><h3>${esc(x)}</h3><p>${esc(t.stepText[i])}</p></li>`).join('')}</ol><div class="process-invitation"><div><h3>${esc(t.processCtaTitle)}</h3><p>${esc(t.processCtaText)}</p></div>${button(base+'/contacts',t.processCTA)}</div></div></section>
-<section class="section media"><div class="wrap"><div class="heading-row"><div><div class="section-label">IACA INSIGHTS</div><h2>${esc(t.mediaTitle)}</h2></div><a class="text-link" href="${base}/media">${esc(t.more)}</a></div><p class="projects-note">${esc(t.mediaText)}</p>${news.length?news.slice(0,2).map(x=>`<article><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>${mediaGallery(x,'news',t)}</article>`).join(''):`<div class="empty"><p>${esc(t.noNews)}</p></div>`}</div></section>`}
-
-async function page(request,env){const u=new URL(request.url),parts=u.pathname.split('/').filter(Boolean),lang=langs.includes(parts[0])?parts[0]:'ru',route=parts[1]||'',t=await cmsLocale(env,lang),settings=await cmsSettings(env),base='/'+lang;t.intakeEnabled=!!(env.BUCKET&&env.INTAKE_ENABLED==='true'&&(env.ADMIN_USER_IDS||await cmsOwner(env)));t.publicContacts=settings.contacts;const whatsappQuickLink=route==='admin'?'':whatsappQuickAccess(settings,t);let body='',title=t.footerText,type=route==='entrepreneurs'?'entrepreneur':route==='investors'?'investor':'contact';const pr=(await list(env,'projects')).filter(x=>localized(x,lang)&&x.published!==false);const customPages=(await list(env,'pages')).filter(x=>localized(x,lang)&&x.published!==false);const news=(await list(env,'news')).filter(x=>localized(x,lang)&&x.published!==false);
-if(!route){title='IACA — '+t.footerText;body=homepage(t,lang,pr,news,settings)}
-else if(['investors','entrepreneurs','contacts'].includes(route)){const isInvestor=route==='investors',isEntrepreneur=route==='entrepreneurs',audience=isInvestor?t.investorPage:isEntrepreneur?t.entrepreneurPage:null;title=isInvestor?t.investorLetter.headline:audience?audience.headline:t.contactsTitle;body=(isInvestor?investorOverview(t,lang,settings):isEntrepreneur?entrepreneurOverview(t,lang):intro('IACA / CONTACT',title,Object.values(settings.contacts).some(Boolean)?t.contactAvailableNote:t.contactsText))+`<section class="section ${route==='contacts'?'contacts-section':''}" ${isInvestor?'id="investor-enquiry"':isEntrepreneur?'id="entrepreneur-enquiry"':''}><div class="wrap form-layout"><div><div class="section-label">${esc(isInvestor?t.investorPage.formTitle:t.formTitle)}</div><h2>${esc(isInvestor?t.investorPage.nextTitle:isEntrepreneur?t.entrepreneurPage.formTitle:t.ctaTitle)}</h2>${audience?`<p>${esc(isInvestor?t.investorPage.nextText:t.entrepreneurPage.formText)}</p>`:route==='contacts'?`<p class="contact-lead"><strong>${esc(t.contactPage.lead)}</strong></p><p class="contact-intro">${esc(t.contactPage.text)}</p>`:''}${route==='contacts'?cmsContactPanel(settings,t,'cards'):''}<p ${route==='contacts'?'class="contact-privacy-note"':''}>${esc(t.formDesc)}</p>${route==='contacts'?`<div class="contact-office"><h3><span aria-hidden="true">📍</span> ${esc(t.contactPage.office)}</h3><p>${esc(t.legalText)}</p></div>`:''}<p class="notice">${esc(t.servicesIntro)}</p><a class="text-link" href="${base}/services">${esc(t.nav[4])}${arrow}</a></div>${form(t,lang,type,(u.searchParams.get('service')||'').slice(0,200))}</div></section>`}
-else if(route==='services'){title=t.nav[4];body=intro('IACA ADVISORY',t.servicesTitle,t.servicesIntro)+`<section class="section"><div class="wrap">${services(t,lang)}</div></section>`}
-else if(route==='projects'&&parts[2]){const record=pr.find(p=>p.id===parts[2]);if(!record||parts.length!==3)return new Response('Not found',{status:404});title=record.title;type='investor';body=projectPage(record,t,lang,settings,u.searchParams.get('request'))}
-else if(route==='projects'){title=t.projectsTitle;const selected=budgetKeys.includes(u.searchParams.get('budget'))?u.searchParams.get('budget'):'';const options=sectorOptions(pr,settings,lang),sector=options.some(s=>s.id===u.searchParams.get('sector'))?u.searchParams.get('sector'):'';const q=(u.searchParams.get('q')||'').trim().slice(0,160);const sectorRows=sector?pr.filter(x=>projectSector(x,settings).id===sector):pr;const filtered=sectorRows.filter(x=>(!selected||budgetOf(x.amountUSD)===selected)&&(!q||(x.title+' '+x.body+' '+projectSector(x,settings).label).toLocaleLowerCase().includes(q.toLocaleLowerCase())));body=intro('IACA PROJECTS',title,t.projectsText)+`<section class="section"><div class="wrap"><div class="section-label">${esc(t.budgetTitle)}</div>${budgetNavigation(sectorRows,t,lang,selected,sector,q)}<p class="projects-note">${esc(t.currencyNote)}</p><div class="project-filter-panel"><h2>${esc(t.sectorFilterTitle)}</h2><form class="project-filters" id="project-filters" method="get" action="${base}/projects">${selected?`<input type="hidden" name="budget" value="${selected}">`:''}<div class="field"><label for="sector-filter">${esc(t.sectorLabel)}</label><select id="sector-filter" name="sector"><option value="">${esc(t.allSectors)}</option>${options.map(o=>`<option value="${esc(o.id)}" ${o.id===sector?'selected':''}>${esc(o.label)}</option>`).join('')}</select></div><div class="field"><label for="search">${esc(t.search)}</label><input id="search" name="q" type="search" maxlength="160" value="${esc(q)}" placeholder="${esc(t.search)}"></div><button class="btn dark" type="submit">${esc(t.applyFilters)}</button>${selected||sector||q?`<a class="text-link" href="${base}/projects">${esc(t.resetFilters)}</a>`:''}</form></div><div class="heading-row"><h2 class="budget-heading">${esc(selected?t.budgetFolders[budgetKeys.indexOf(selected)]:t.allProjects)}</h2></div>${filtered.length?projects(filtered,t,lang,settings):selected||sector||q?`<div class="empty"><p>${esc(t.emptyFilters)}</p></div>`:empty(t,lang)}<p id="noresults" hidden>${esc(t.noResults)}</p></div></section>`}
-else if(route==='media'){title=t.mediaTitle;body=intro('IACA INSIGHTS',title,t.mediaText)+`<section class="section"><div class="wrap">${news.length?news.map(x=>`<article class="service article"><div class="section-label">${esc(x.sector==='analytics'?t.analytics:t.news)}</div><h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>${mediaGallery(x,'news',t)}</article>`).join(''):`<div class="empty"><p>${esc(t.noNews)}</p></div>`}</div></section>`}
-else if(route==='privacy'){title=t.privacyTitle;body=intro('IACA',title,'')+`<section class="section"><div class="wrap article"><p>${esc(t.intakeEnabled?t.privacyText:t.privacyContactModeText)}</p><h2>${esc(t.privacyOperatorTitle)}</h2><p>${esc(t.legalText)}</p>${cmsContactPanel(settings,t,'cards')}</div></section>`}
-else if(route==='admin'){title='IACA Administration';body=(await isAdmin(request,env))?cmsAdminPage(t,lang):await cmsLoginPage(request,await cmsCanEnroll(request,env),lang,env)}
-else if(customPages.some(x=>x.slug===route)){const record=customPages.find(x=>x.slug===route);title=record.title;body=intro('IACA',record.title,'')+`<section class="section"><article class="wrap article"><p>${esc(record.body)}</p>${mediaGallery(record,'pages',t)}</article></section>`}
-else return new Response('Not found',{status:404});
-const query=new URLSearchParams();for(const key of ['budget','service','project','sector','q']){const value=u.searchParams.get(key);if(value&&value.length<=200&&(key!=='budget'||budgetKeys.includes(value)))query.set(key,value)}const suffix=(route?'/'+route:'')+(query.size?'?'+query.toString():'');
-const nav=settings.navigation.filter(n=>n.visible).map(n=>`<a ${route===n.route&&route?'class="active" aria-current="page"':''} href="${base}${n.route?'/'+n.route:'/#about'}">${esc(t.nav[n.index])}</a>`).join('')+customPages.filter(p=>p.inMenu).map(p=>`<a href="${base}/${esc(p.slug)}" ${route===p.slug?'class="active" aria-current="page"':''}>${esc(p.navLabel||p.title)}</a>`).join('');const header=`<header><div class="wrap header">${logo.replace('LANG',lang)}<nav class="nav" id="main-navigation" aria-label="${esc(t.navigationLabel)}">${nav}${contactButton(base+'/contacts',t.contact,'nav-contact')}</nav>${languageSwitcher(t,lang,suffix)}${contactButton(base+'/contacts',t.contact,'header-contact')}<button class="menu" id="menu" aria-label="${esc(t.navigationLabel)}" aria-controls="main-navigation" aria-expanded="false">☰</button></div></header>`;const cta=route==='admin'||route==='privacy'?'':`<section class="cta"><div class="wrap"><div><h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p></div>${contactButton(base+'/contacts',t.contact,'cta-contact')}</div></section>`;const footer=`<footer${whatsappQuickLink?' class="footer-has-whatsapp"':''}><div class="wrap"><div class="footer-top"><div>${logo.replace('LANG',lang)}<p class="footer-company-local">${esc(t.footerText)}</p></div><div class="footer-links"><a href="${base}/contacts">${esc(t.contact)}</a><a href="${base}/privacy">${esc(t.privacy)}</a><a href="${base}/admin">${esc(t.admin)}</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} IACA</span><div><p>${esc(t.disclaimer)}</p><p>${esc(t.legalText)}</p></div><span>KYRGYZSTAN · CENTRAL ASIA</span></div>${cmsContactPanel(settings,t)}</div></footer>`;
-const nonce=authRandom(16);const projectDetail=route==='projects'&&parts[2];const canonical=u.origin+base+(route?'/'+route:'')+(projectDetail?'/'+encodeURIComponent(parts[2]):'');const seo=`<link rel="canonical" href="${canonical}">${langs.filter(l=>!projectDetail||l===lang).map(l=>`<link rel="alternate" hreflang="${l}" href="${u.origin}/${l}${route?'/'+route:''}${projectDetail?'/'+encodeURIComponent(parts[2]):''}">`).join('')}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(t.intro)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}">${route==='admin'?'<meta name="robots" content="noindex,nofollow">':''}<script type="application/ld+json" nonce="${nonce}">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Investment Alliance of Central Asia',alternateName:'IACA',url:u.origin,areaServed:[{'@type':'Country',name:'Kyrgyzstan'}]}).replace(/</g,'\\u003c')}</script>`;
-const initial=JSON.stringify({t,lang,type,suffix,adminSetup:route==='admin'&&u.searchParams.get('setup')==='1'}).replace(/</g,'\\u003c');
-const tokens={NONCE:nonce,LANG:lang,DIR:lang==='ar'?'rtl':'ltr',TITLE:esc(title),DESC:esc(t.intro),SEO:seo+`<style>:root{--navy:${settings.theme.navy};--gold:${settings.theme.gold};--paper:${settings.theme.paper}}</style>`,BODY:header+'<main>'+body+'</main>'+cta+footer+whatsappQuickLink,INITIAL:initial,SCRIPT:CLIENT};
-return new Response(TEMPLATE.replace(/__(LANG|DIR|TITLE|DESC|SEO|BODY|INITIAL|SCRIPT|NONCE)__/g,(_match,key)=>tokens[key]),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':siteCSP(nonce)}})}
-const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-async function api(request,env,u){if(request.method!=='GET'){if(request.headers.get('origin')!==u.origin)return json({error:'Forbidden origin'},403);if(!request.headers.get('content-type')?.startsWith('application/json')&&!(u.pathname==='/api/admin/media'&&request.method==='POST'&&request.headers.get('content-type')?.startsWith('multipart/form-data;'))&&request.method!=='DELETE')return json({error:'Unsupported content type'},415)}
-if(u.pathname.startsWith('/api/admin/auth/'))return adminAuthAPI(request,env,u);
-if(u.pathname==='/api/enquiries'&&request.method==='POST'){if(!env.BUCKET||(!env.ADMIN_USER_IDS&&!(await cmsOwner(env)))||env.INTAKE_ENABLED!=='true')return json({error:'Intake is not configured'},503);const raw=new TextDecoder().decode(await mediaLimitedBody(request,15000));let x;try{x=JSON.parse(raw)}catch{return json({error:'Invalid JSON'},400)}if(!x||typeof x!=='object'||Array.isArray(x))return json({error:'Invalid fields'},400);if(x.website)return json({ok:true});if(['name','message','company','country','service'].some(k=>x[k]!==undefined&&typeof x[k]!=='string')||x.consent!==true)return json({error:'Invalid fields'},400);const channels=['email','phone','whatsapp','telegram','wechat'];if(channels.some(k=>x[k]!==undefined&&typeof x[k]!=='string'))return json({error:'Invalid contact'},400);const contacts=Object.fromEntries(channels.map(k=>[k,(x[k]||'').trim()]));if(!channels.some(k=>contacts[k])||channels.some(k=>contacts[k].length>(k==='email'?254:['phone','whatsapp'].includes(k)?40:100))||(contacts.email&&!/^\S+@\S+\.\S+$/.test(contacts.email))||['phone','whatsapp'].some(k=>contacts[k]&&(!/^[+\d\s().-]+$/.test(contacts[k])||contacts[k].replace(/\D/g,'').length<7||contacts[k].replace(/\D/g,'').length>20))||(x.preferredContact&&(!channels.includes(x.preferredContact)||!contacts[x.preferredContact])))return json({error:'Invalid contact'},400);if(!x.consent||!String(x.name||'').trim()||String(x.name).length>160||!String(x.message||'').trim()||String(x.message).length>5000)return json({error:'Invalid fields'},400);if(!(await intakeRateAllowed(request,env)))return json({error:'Please try again later'},429);let referencedProject=null;if(x.projectId){if(typeof x.projectId!=='string'||!(/^[\da-f-]{36}$/i).test(x.projectId))return json({error:'Invalid project'},400);const obj=await env.BUCKET.get('projects/'+x.projectId);referencedProject=obj?await obj.json():null;if(!referencedProject||referencedProject.published===false||referencedProject.lang!==x.lang)return json({error:'Project unavailable'},400)}const id=crypto.randomUUID(),record={id,type:['entrepreneur','investor','contact'].includes(x.type)?x.type:'contact',lang:langs.includes(x.lang)?x.lang:'en',name:String(x.name).trim(),...contacts,preferredContact:x.preferredContact||'',service:String(x.service||'').trim().slice(0,200),...(referencedProject?{projectId:referencedProject.id,projectTitle:referencedProject.title}:{}),company:String(x.company||'').slice(0,160),country:String(x.country||'').slice(0,160),message:String(x.message),consentAt:new Date().toISOString(),createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+intakeRetentionMs).toISOString(),status:'new'};await env.BUCKET.put('enquiries/'+id,JSON.stringify(record));await notificationQueue(env,id);return json({ok:true,id},201)}
-if(u.pathname.startsWith('/api/admin/'))return cmsAdminAPI(request,env,u);return json({error:'Not found'},404)}
-function siteCSP(nonce){return "default-src 'self'; script-src "+(nonce?"'self' 'nonce-"+nonce+"'":"'none'")+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"}
-function secureResponse(response,request){const headers=new Headers(response.headers);headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','strict-origin-when-cross-origin');headers.set('X-Frame-Options','SAMEORIGIN');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');if(!headers.has('Content-Security-Policy'))headers.set('Content-Security-Policy',siteCSP());if(new URL(request.url).protocol==='https:')headers.set('Strict-Transport-Security','max-age=31536000');if(new URL(request.url).pathname.startsWith('/api/')||/^\/(?:ru|ky|en|zh|tr|ar)\/admin(?:\/|$)/.test(new URL(request.url).pathname))headers.set('X-Robots-Tag','noindex, nofollow');return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers})}
-export default {async fetch(request,env,context){let response;try{const u=new URL(request.url);if(u.hostname==='www.iacainvest.com')return secureResponse(Response.redirect('https://iacainvest.com'+u.pathname+u.search,308),request);await sweepIntakeData(env);if(Object.hasOwn(FAVICONS,u.pathname))response=faviconResponse(request,u.pathname);else if(u.pathname.startsWith('/_media/'))response=await mediaPublic(request,env,u);else if(u.pathname.startsWith('/api/'))response=await api(request,env,u);else if(u.pathname==='/robots.txt')response=new Response('User-agent: *\nDisallow: /*/admin\nDisallow: /api/\nSitemap: '+u.origin+'/sitemap.xml',{headers:{'Content-Type':'text/plain'}});else if(u.pathname==='/sitemap.xml')response=await cmsSitemap(env,u);else if(u.pathname==='/admin')response=Response.redirect(u.origin+'/ru/admin',302);else if(u.pathname==='/')response=Response.redirect(u.origin+'/ru',302);else response=await page(request,env);if(context?.waitUntil)context.waitUntil(operationsMaintenance(env));else await operationsMaintenance(env)}catch(error){response=json({error:error.message==='body_too_large'?'Payload too large':error.message==='invalid_json'?'Invalid JSON':'Service unavailable'},error.message==='body_too_large'?413:error.message==='invalid_json'?400:503)}return secureResponse(response,request)}};
+async function page(request, env) {
+  const u = new URL(request.url),
+    parts = u.pathname.split("/").filter(Boolean),
+    lang = langs.includes(parts[0]) ? parts[0] : "ru",
+    route = parts[1] || "",
+    t = await cmsLocale(env, lang),
+    settings = await cmsSettings(env),
+    base = "/" + lang;
+  t.intakeEnabled = !!(env.BUCKET && env.INTAKE_ENABLED === "true" && (env.ADMIN_USER_IDS || (await cmsOwner(env))));
+  t.publicContacts = settings.contacts;
+  const whatsappQuickLink = route === "admin" ? "" : whatsappQuickAccess(settings, t);
+  let body = "",
+    title = t.footerText,
+    type = route === "entrepreneurs" ? "entrepreneur" : route === "investors" ? "investor" : "contact";
+  const pr = (await list(env, "projects")).filter((x) => localized(x, lang) && x.published !== false);
+  const customPages = (await list(env, "pages")).filter((x) => localized(x, lang) && x.published !== false);
+  const news = (await list(env, "news")).filter((x) => localized(x, lang) && x.published !== false);
+  if (!route) {
+    title = "IACA — " + t.footerText;
+    body = homepage(t, lang, pr, news, settings);
+  } else if (["investors", "entrepreneurs", "contacts"].includes(route)) {
+    const isInvestor = route === "investors",
+      isEntrepreneur = route === "entrepreneurs",
+      audience = isInvestor ? t.investorPage : isEntrepreneur ? t.entrepreneurPage : null;
+    title = isInvestor ? t.investorLetter.headline : audience ? audience.headline : t.contactsTitle;
+    const isContacts = route === "contacts",
+      hasContacts = Object.values(settings.contacts).some(Boolean);
+    body =
+      (isInvestor
+        ? investorOverview(t, lang, settings)
+        : isEntrepreneur
+          ? entrepreneurOverview(t, lang)
+          : intro(t.contact, title, hasContacts ? t.contactAvailableNote : t.contactsText)) +
+      `<section class="section ${isContacts ? "contacts-section" : "section-alt"}" ${isInvestor ? 'id="investor-enquiry"' : isEntrepreneur ? 'id="entrepreneur-enquiry"' : ""}><div class="wrap form-layout"><div class="form-intro">${isContacts ? `<h2>${esc(t.contactPage.lead)}</h2><p>${esc(t.contactPage.text)}</p><div class="contact-office"><h3>${esc(t.contactPage.office)}</h3><p>${esc(t.legalText)}</p></div>` : `<div class="section-label">${esc(isInvestor ? t.investorPage.formTitle : t.formTitle)}</div><h2>${esc(isInvestor ? t.investorPage.nextTitle : t.entrepreneurPage.formTitle)}</h2><p>${esc(isInvestor ? t.investorPage.nextText : t.entrepreneurPage.formText)}</p>`}<p class="small-note">${esc(t.formDesc)}</p><p class="small-note">${esc(t.servicesIntro)} <a class="text-link" href="${base}/services">${esc(t.nav[4])}</a></p></div>${form(t, lang, type, (u.searchParams.get("service") || "").slice(0, 200))}</div></section>`;
+  } else if (route === "services") {
+    title = t.nav[4];
+    body =
+      intro(t.nav[4], t.servicesTitle, t.servicesIntro) +
+      `<section class="section"><div class="wrap">${services(t, lang)}</div></section>`;
+  } else if (route === "projects" && parts[2]) {
+    const record = pr.find((p) => p.id === parts[2]);
+    if (!record || parts.length !== 3) return new Response("Not found", { status: 404 });
+    title = record.title;
+    type = "investor";
+    body = projectPage(record, t, lang, settings, u.searchParams.get("request"));
+  } else if (route === "projects") {
+    title = t.projectsTitle;
+    const selected = budgetKeys.includes(u.searchParams.get("budget")) ? u.searchParams.get("budget") : "";
+    const options = sectorOptions(pr, settings, lang),
+      sector = options.some((s) => s.id === u.searchParams.get("sector")) ? u.searchParams.get("sector") : "";
+    const q = (u.searchParams.get("q") || "").trim().slice(0, 160);
+    const sectorRows = sector ? pr.filter((x) => projectSector(x, settings).id === sector) : pr;
+    const filtered = sectorRows.filter(
+      (x) =>
+        (!selected || budgetOf(x.amountUSD) === selected) &&
+        (!q ||
+          (x.title + " " + x.body + " " + projectSector(x, settings).label)
+            .toLocaleLowerCase()
+            .includes(q.toLocaleLowerCase())),
+    );
+    body =
+      intro(t.budgetTitle, title, t.projectsText) +
+      `<section class="section catalog"><div class="wrap"><div class="catalog-controls"><div class="catalog-ranges"><h2 class="control-title">${esc(t.budgetTitle)}</h2>${budgetNavigation(sectorRows, t, lang, selected, sector, q)}<p class="small-note">${esc(t.currencyNote)}</p></div><form class="project-filters" id="project-filters" method="get" action="${base}/projects"><h2 class="control-title">${esc(t.sectorFilterTitle)}</h2>${selected ? `<input type="hidden" name="budget" value="${selected}">` : ""}<div class="field"><label for="sector-filter">${esc(t.sectorLabel)}</label><select id="sector-filter" name="sector"><option value="">${esc(t.allSectors)}</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === sector ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div><div class="field"><label for="search">${esc(t.search)}</label><input id="search" name="q" type="search" maxlength="160" value="${esc(q)}"></div><div class="filter-actions"><button class="btn primary" type="submit">${esc(t.applyFilters)}</button>${selected || sector || q ? `<a class="text-link" href="${base}/projects">${esc(t.resetFilters)}</a>` : ""}</div></form></div><div class="catalog-results"><h2 class="results-title">${esc(selected ? t.budgetFolders[budgetKeys.indexOf(selected)] : t.allProjects)} <span>${filtered.length}</span></h2>${filtered.length ? projects(filtered, t, lang, settings) : selected || sector || q ? `<div class="empty"><p>${esc(t.emptyFilters)}</p></div>` : empty(t, lang)}<p id="noresults" class="empty" hidden>${esc(t.noResults)}</p></div></div></section>`;
+  } else if (route === "media") {
+    title = t.mediaTitle;
+    body =
+      intro(t.news + " · " + t.analytics, title, t.mediaText) +
+      `<section class="section"><div class="wrap">${news.length ? `<div class="article-list">${news.map((x) => { const image = x.media?.find((m) => m.type.startsWith("image/")), rest = { ...x, media: (x.media || []).filter((m) => m !== image) }; return `<article class="news-article" id="news-${esc(x.id)}"><header class="news-article-head"><div class="news-meta">${esc(x.sector === "analytics" ? t.analytics : t.news)}</div><h2>${esc(x.title)}</h2></header><div class="news-article-body prose">${richText(x.body)}${mediaGallery(rest, "news", t)}</div>${image ? `<figure class="news-article-figure"><img src="/_media/news/${esc(x.id)}/${esc(image.id)}" alt="${esc(image.alt || x.title)}" loading="lazy" decoding="async"></figure>` : ""}</article>`; }).join("")}</div>` : `<div class="empty"><p>${esc(t.noNews)}</p></div>`}</div></section>`;
+  } else if (route === "privacy") {
+    title = t.privacyTitle;
+    body =
+      intro(t.privacy, title, "") +
+      `<section class="section"><div class="wrap narrow prose">${richText(t.intakeEnabled ? t.privacyText : t.privacyContactModeText)}<h2>${esc(t.privacyOperatorTitle)}</h2><p>${esc(t.legalText)}</p>${cmsContactPanel(settings, t, "cards")}</div></section>`;
+  } else if (route === "admin") {
+    title = "IACA Administration";
+    body = (await isAdmin(request, env))
+      ? cmsAdminPage(t, lang)
+      : await cmsLoginPage(request, await cmsCanEnroll(request, env), lang, env);
+  } else if (customPages.some((x) => x.slug === route)) {
+    const record = customPages.find((x) => x.slug === route);
+    title = record.title;
+    body =
+      intro("IACA", record.title, "") +
+      `<section class="section"><article class="wrap narrow prose">${richText(record.body)}${mediaGallery(record, "pages", t)}</article></section>`;
+  } else return new Response("Not found", { status: 404 });
+  const query = new URLSearchParams();
+  for (const key of ["budget", "service", "project", "sector", "q"]) {
+    const value = u.searchParams.get(key);
+    if (value && value.length <= 200 && (key !== "budget" || budgetKeys.includes(value))) query.set(key, value);
+  }
+  const suffix = (route ? "/" + route : "") + (query.size ? "?" + query.toString() : "");
+  const nav =
+    settings.navigation
+      .filter((n) => n.visible)
+      .map(
+        (n) =>
+          `<a ${route === n.route && route ? 'class="active" aria-current="page"' : ""} href="${base}${n.route ? "/" + n.route : "/#about"}">${esc(t.nav[n.index])}</a>`,
+      )
+      .join("") +
+    customPages
+      .filter((p) => p.inMenu)
+      .map(
+        (p) =>
+          `<a href="${base}/${esc(p.slug)}" ${route === p.slug ? 'class="active" aria-current="page"' : ""}>${esc(p.navLabel || p.title)}</a>`,
+      )
+      .join("");
+  const header = `<header class="site-header"><div class="wrap header">${logo.replace("LANG", lang)}<nav class="nav" id="main-navigation" aria-label="${esc(t.navigationLabel)}">${nav}${contactButton(base + "/contacts", t.contact, "nav-contact")}</nav>${languageSwitcher(t, lang, suffix)}${contactButton(base + "/contacts", t.contact, "header-contact")}<button class="menu" id="menu" type="button" aria-label="${esc(t.navigationLabel)}" aria-controls="main-navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></header>`;
+  const endsWithEnquiry = ["admin", "privacy", "contacts", "investors", "entrepreneurs"].includes(route) || (route === "projects" && parts[2]);
+  const cta = endsWithEnquiry
+    ? ""
+    : `<section class="cta"><div class="wrap cta-layout"><div><h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p></div>${contactButton(base + "/contacts", t.contact, "cta-contact")}</div></section>`;
+  const footerNav = settings.navigation
+    .filter((n) => n.visible && n.route)
+    .map((n) => `<li><a href="${base}/${n.route}">${esc(t.nav[n.index])}</a></li>`)
+    .join("");
+  const footer = `<footer class="site-footer${whatsappQuickLink ? " footer-has-whatsapp" : ""}"><div class="wrap"><div class="footer-grid"><div class="footer-brand">${logo.replace("LANG", lang)}<p>${esc(t.footerText)}</p><p class="footer-legal">${esc(t.legalText)}</p></div><nav class="footer-col" aria-label="${esc(t.navigationLabel)}"><ul>${footerNav}<li><a href="${base}/contacts">${esc(t.contactsTitle)}</a></li></ul></nav><div class="footer-col"><h2 class="footer-title">${esc(t.contactsTitle)}</h2>${cmsContactPanel(settings, t)}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} IACA</span><p>${esc(t.disclaimer)}</p><div class="footer-links"><a href="${base}/privacy">${esc(t.privacy)}</a><a href="${base}/admin">${esc(t.admin)}</a></div></div></div></footer>`;
+  const nonce = authRandom(16);
+  const projectDetail = route === "projects" && parts[2];
+  const canonical =
+    u.origin + base + (route ? "/" + route : "") + (projectDetail ? "/" + encodeURIComponent(parts[2]) : "");
+  const seo = `<link rel="canonical" href="${canonical}">${langs
+    .filter((l) => !projectDetail || l === lang)
+    .map(
+      (l) =>
+        `<link rel="alternate" hreflang="${l}" href="${u.origin}/${l}${route ? "/" + route : ""}${projectDetail ? "/" + encodeURIComponent(parts[2]) : ""}">`,
+    )
+    .join(
+      "",
+    )}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(t.intro)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}">${route === "admin" ? '<meta name="robots" content="noindex,nofollow">' : ""}<script type="application/ld+json" nonce="${nonce}">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Investment Alliance of Central Asia", alternateName: "IACA", url: u.origin, areaServed: [{ "@type": "Country", name: "Kyrgyzstan" }] }).replace(/</g, "\\u003c")}</script>`;
+  const initial = JSON.stringify({
+    t,
+    lang,
+    type,
+    suffix,
+    adminSetup: route === "admin" && u.searchParams.get("setup") === "1",
+  }).replace(/</g, "\\u003c");
+  const tokens = {
+    NONCE: nonce,
+    LANG: lang,
+    DIR: lang === "ar" ? "rtl" : "ltr",
+    TITLE: esc(title),
+    DESC: esc(t.intro),
+    SEO:
+      seo +
+      `<style>:root{--navy:${settings.theme.navy};--gold:${settings.theme.gold};--paper:${settings.theme.paper}}</style>`,
+    BODY: header + "<main>" + body + "</main>" + cta + footer + whatsappQuickLink,
+    INITIAL: initial,
+    SCRIPT: CLIENT,
+  };
+  return new Response(
+    TEMPLATE.replace(/__(LANG|DIR|TITLE|DESC|SEO|BODY|INITIAL|SCRIPT|NONCE)__/g, (_match, key) => tokens[key]),
+    {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Content-Security-Policy": siteCSP(nonce),
+      },
+    },
+  );
+}
+const json = (data, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+async function api(request, env, u) {
+  if (request.method !== "GET") {
+    if (request.headers.get("origin") !== u.origin) return json({ error: "Forbidden origin" }, 403);
+    if (
+      !request.headers.get("content-type")?.startsWith("application/json") &&
+      !(
+        u.pathname === "/api/admin/media" &&
+        request.method === "POST" &&
+        request.headers.get("content-type")?.startsWith("multipart/form-data;")
+      ) &&
+      request.method !== "DELETE"
+    )
+      return json({ error: "Unsupported content type" }, 415);
+  }
+  if (u.pathname.startsWith("/api/admin/auth/")) return adminAuthAPI(request, env, u);
+  if (u.pathname === "/api/enquiries" && request.method === "POST") {
+    if (!env.BUCKET || (!env.ADMIN_USER_IDS && !(await cmsOwner(env))) || env.INTAKE_ENABLED !== "true")
+      return json({ error: "Intake is not configured" }, 503);
+    const raw = new TextDecoder().decode(await mediaLimitedBody(request, 15000));
+    let x;
+    try {
+      x = JSON.parse(raw);
+    } catch {
+      return json({ error: "Invalid JSON" }, 400);
+    }
+    if (!x || typeof x !== "object" || Array.isArray(x)) return json({ error: "Invalid fields" }, 400);
+    if (x.website) return json({ ok: true });
+    if (
+      ["name", "message", "company", "country", "service"].some(
+        (k) => x[k] !== undefined && typeof x[k] !== "string",
+      ) ||
+      x.consent !== true
+    )
+      return json({ error: "Invalid fields" }, 400);
+    const channels = ["email", "phone", "whatsapp", "telegram", "wechat"];
+    if (channels.some((k) => x[k] !== undefined && typeof x[k] !== "string"))
+      return json({ error: "Invalid contact" }, 400);
+    const contacts = Object.fromEntries(channels.map((k) => [k, (x[k] || "").trim()]));
+    if (
+      !channels.some((k) => contacts[k]) ||
+      channels.some((k) => contacts[k].length > (k === "email" ? 254 : ["phone", "whatsapp"].includes(k) ? 40 : 100)) ||
+      (contacts.email && !/^\S+@\S+\.\S+$/.test(contacts.email)) ||
+      ["phone", "whatsapp"].some(
+        (k) =>
+          contacts[k] &&
+          (!/^[+\d\s().-]+$/.test(contacts[k]) ||
+            contacts[k].replace(/\D/g, "").length < 7 ||
+            contacts[k].replace(/\D/g, "").length > 20),
+      ) ||
+      (x.preferredContact && (!channels.includes(x.preferredContact) || !contacts[x.preferredContact]))
+    )
+      return json({ error: "Invalid contact" }, 400);
+    if (
+      !x.consent ||
+      !String(x.name || "").trim() ||
+      String(x.name).length > 160 ||
+      !String(x.message || "").trim() ||
+      String(x.message).length > 5000
+    )
+      return json({ error: "Invalid fields" }, 400);
+    if (!(await intakeRateAllowed(request, env))) return json({ error: "Please try again later" }, 429);
+    let referencedProject = null;
+    if (x.projectId) {
+      if (typeof x.projectId !== "string" || !/^[\da-f-]{36}$/i.test(x.projectId))
+        return json({ error: "Invalid project" }, 400);
+      const obj = await env.BUCKET.get("projects/" + x.projectId);
+      referencedProject = obj ? await obj.json() : null;
+      if (!referencedProject || referencedProject.published === false || referencedProject.lang !== x.lang)
+        return json({ error: "Project unavailable" }, 400);
+    }
+    const id = crypto.randomUUID(),
+      record = {
+        id,
+        type: ["entrepreneur", "investor", "contact"].includes(x.type) ? x.type : "contact",
+        lang: langs.includes(x.lang) ? x.lang : "en",
+        name: String(x.name).trim(),
+        ...contacts,
+        preferredContact: x.preferredContact || "",
+        service: String(x.service || "")
+          .trim()
+          .slice(0, 200),
+        ...(referencedProject ? { projectId: referencedProject.id, projectTitle: referencedProject.title } : {}),
+        company: String(x.company || "").slice(0, 160),
+        country: String(x.country || "").slice(0, 160),
+        message: String(x.message),
+        consentAt: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + intakeRetentionMs).toISOString(),
+        status: "new",
+      };
+    await env.BUCKET.put("enquiries/" + id, JSON.stringify(record));
+    await notificationQueue(env, id);
+    return json({ ok: true, id }, 201);
+  }
+  if (u.pathname.startsWith("/api/admin/")) return cmsAdminAPI(request, env, u);
+  return json({ error: "Not found" }, 404);
+}
+function siteCSP(nonce) {
+  return (
+    "default-src 'self'; script-src " +
+    (nonce ? "'self' 'nonce-" + nonce + "'" : "'none'") +
+    "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+  );
+}
+function secureResponse(response, request) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (!headers.has("Content-Security-Policy")) headers.set("Content-Security-Policy", siteCSP());
+  if (new URL(request.url).protocol === "https:") headers.set("Strict-Transport-Security", "max-age=31536000");
+  if (
+    new URL(request.url).pathname.startsWith("/api/") ||
+    /^\/(?:ru|ky|en|zh|tr|ar)\/admin(?:\/|$)/.test(new URL(request.url).pathname)
+  )
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(request.method === "HEAD" ? null : response.body, { status: response.status, headers });
+}
+export default {
+  async fetch(request, env, context) {
+    let response;
+    try {
+      const u = new URL(request.url);
+      if (u.hostname === "www.iacainvest.com")
+        return secureResponse(Response.redirect("https://iacainvest.com" + u.pathname + u.search, 308), request);
+      await sweepIntakeData(env);
+      if (Object.hasOwn(FAVICONS, u.pathname)) response = faviconResponse(request, u.pathname);
+      else if (u.pathname.startsWith("/_media/")) response = await mediaPublic(request, env, u);
+      else if (u.pathname.startsWith("/api/")) response = await api(request, env, u);
+      else if (u.pathname === "/robots.txt")
+        response = new Response(
+          "User-agent: *\nDisallow: /*/admin\nDisallow: /api/\nSitemap: " + u.origin + "/sitemap.xml",
+          { headers: { "Content-Type": "text/plain" } },
+        );
+      else if (u.pathname === "/sitemap.xml") response = await cmsSitemap(env, u);
+      else if (u.pathname === "/admin") response = Response.redirect(u.origin + "/ru/admin", 302);
+      else if (u.pathname === "/") response = Response.redirect(u.origin + "/ru", 302);
+      else response = await page(request, env);
+      if (context?.waitUntil) context.waitUntil(operationsMaintenance(env));
+      else await operationsMaintenance(env);
+    } catch (error) {
+      response = json(
+        {
+          error:
+            error.message === "body_too_large"
+              ? "Payload too large"
+              : error.message === "invalid_json"
+                ? "Invalid JSON"
+                : "Service unavailable",
+        },
+        error.message === "body_too_large" ? 413 : error.message === "invalid_json" ? 400 : 503,
+      );
+    }
+    return secureResponse(response, request);
+  },
+};
