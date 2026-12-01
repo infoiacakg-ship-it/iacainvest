@@ -2297,7 +2297,7 @@ a.contact-channel:hover .contact-channel-value {
   font: 800 0.9375rem var(--sans);
 }
 
-/* ---------- Feature cards: larger titles, accented frame ---------- */
+/* ---------- Feature cards: quiet, premium surface ---------- */
 .numbered-rows li,
 .service-index li,
 .steps li,
@@ -2305,39 +2305,14 @@ a.contact-channel:hover .contact-channel-value {
 .news-item,
 .sector-row {
   position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--gold) 70%, #fff), var(--line) 35%, var(--line) 65%, color-mix(in srgb, var(--navy) 35%, #fff)) border-box;
-  border: 1px solid transparent;
-  border-radius: 22px;
-  box-shadow: 0 1px 2px rgba(7, 27, 43, 0.04), 0 12px 32px rgba(7, 27, 43, 0.07);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfaf7 100%);
+  border: 1px solid rgba(7, 27, 43, 0.07);
+  border-radius: 24px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 24px 48px -28px rgba(7, 27, 43, 0.28);
   transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.numbered-rows li::before,
-.service-index li::before,
-.steps li::before,
-.column-item::before,
-.news-item::before,
-.sector-row::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 22px;
-  bottom: 22px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--gold) 40%, var(--navy)));
-}
-[dir="rtl"] .numbered-rows li::before,
-[dir="rtl"] .service-index li::before,
-[dir="rtl"] .steps li::before,
-[dir="rtl"] .column-item::before,
-[dir="rtl"] .news-item::before,
-[dir="rtl"] .sector-row::before {
-  border-radius: 4px 0 0 4px;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 .numbered-rows li:hover,
 .service-index li:hover,
@@ -2345,8 +2320,9 @@ a.contact-channel:hover .contact-channel-value {
 .column-item:hover,
 .news-item:hover,
 .sector-row:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(7, 27, 43, 0.05), 0 18px 40px rgba(7, 27, 43, 0.12);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 32px 56px -28px rgba(7, 27, 43, 0.38);
 }
 @media (prefers-reduced-motion: reduce) {
   .numbered-rows li:hover,
@@ -2358,15 +2334,30 @@ a.contact-channel:hover .contact-channel-value {
     transform: none;
   }
 }
+/* small gold rule above each card title */
+.numbered-rows h3::before,
+.column-item h3::before,
+.service-index strong::before,
+.sector-row h3::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 18px;
+  border-radius: 2px;
+  background: var(--gold);
+}
 .numbered-rows li,
 .steps li,
 .column-item {
-  padding: 28px 28px 28px 32px;
+  padding: 32px;
 }
-[dir="rtl"] .numbered-rows li,
-[dir="rtl"] .steps li,
-[dir="rtl"] .column-item {
-  padding: 28px 32px 28px 28px;
+.service-index a,
+.news-item {
+  padding: 30px;
+}
+.sector-row {
+  padding: 26px 30px;
 }
 .numbered-rows h3,
 .steps h3,
@@ -2374,7 +2365,7 @@ a.contact-channel:hover .contact-channel-value {
 .service-index strong {
   font: 700 clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem) / 1.25 var(--serif);
   color: var(--ink);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 .numbered-rows p,
 .steps p,
@@ -2383,17 +2374,26 @@ a.contact-channel:hover .contact-channel-value {
   font-size: 1rem;
   color: var(--body);
 }
-.service-index a {
-  padding: 26px 26px 26px 30px;
-}
-.news-item {
-  padding: 26px 26px 26px 30px;
-}
-.sector-row {
-  padding: 22px 24px 22px 30px;
-}
 .service-heading h2 {
   font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+}
+/* Process steps: large numerals */
+.steps li {
+  padding-top: 28px;
+}
+.step-number {
+  display: block;
+  margin-bottom: 18px;
+  font: 700 clamp(3rem, 2.4rem + 2vw, 4.25rem) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  background: linear-gradient(160deg, var(--gold) 10%, color-mix(in srgb, var(--gold) 45%, var(--navy)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.header-contact {
+  white-space: nowrap;
 }
 
 /* ---------- Investment volume cards ---------- */
@@ -2542,7 +2542,7 @@ a.contact-channel:hover .contact-channel-value {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1120px) {
+@media (max-width: 1280px) {
   .header-contact {
     display: none;
   }
