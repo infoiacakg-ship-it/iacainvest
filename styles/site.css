@@ -730,8 +730,8 @@ main {
 }
 .numbered-rows li {
   display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 0;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -852,8 +852,8 @@ main {
 }
 .service-index a {
   display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 0;
   padding: 22px 0;
   height: 100%;
 }
@@ -1263,7 +1263,7 @@ main {
 }
 .service-detail summary {
   display: grid;
-  grid-template-columns: 52px 1fr 32px;
+  grid-template-columns: 1fr 32px;
   gap: 20px;
   gap: 16px;
   align-items: start;
@@ -2297,6 +2297,105 @@ a.contact-channel:hover .contact-channel-value {
   font: 800 0.9375rem var(--sans);
 }
 
+/* ---------- Feature cards: larger titles, accented frame ---------- */
+.numbered-rows li,
+.service-index li,
+.steps li,
+.column-item,
+.news-item,
+.sector-row {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--gold) 70%, #fff), var(--line) 35%, var(--line) 65%, color-mix(in srgb, var(--navy) 35%, #fff)) border-box;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(7, 27, 43, 0.04), 0 12px 32px rgba(7, 27, 43, 0.07);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.numbered-rows li::before,
+.service-index li::before,
+.steps li::before,
+.column-item::before,
+.news-item::before,
+.sector-row::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 22px;
+  bottom: 22px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--gold) 40%, var(--navy)));
+}
+[dir="rtl"] .numbered-rows li::before,
+[dir="rtl"] .service-index li::before,
+[dir="rtl"] .steps li::before,
+[dir="rtl"] .column-item::before,
+[dir="rtl"] .news-item::before,
+[dir="rtl"] .sector-row::before {
+  border-radius: 4px 0 0 4px;
+}
+.numbered-rows li:hover,
+.service-index li:hover,
+.steps li:hover,
+.column-item:hover,
+.news-item:hover,
+.sector-row:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 4px rgba(7, 27, 43, 0.05), 0 18px 40px rgba(7, 27, 43, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .numbered-rows li:hover,
+  .service-index li:hover,
+  .steps li:hover,
+  .column-item:hover,
+  .news-item:hover,
+  .sector-row:hover {
+    transform: none;
+  }
+}
+.numbered-rows li,
+.steps li,
+.column-item {
+  padding: 28px 28px 28px 32px;
+}
+[dir="rtl"] .numbered-rows li,
+[dir="rtl"] .steps li,
+[dir="rtl"] .column-item {
+  padding: 28px 32px 28px 28px;
+}
+.numbered-rows h3,
+.steps h3,
+.column-item h3,
+.service-index strong {
+  font: 700 clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem) / 1.25 var(--serif);
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.numbered-rows p,
+.steps p,
+.column-item p,
+.service-index a span span {
+  font-size: 1rem;
+  color: var(--body);
+}
+.service-index a {
+  padding: 26px 26px 26px 30px;
+}
+.news-item {
+  padding: 26px 26px 26px 30px;
+}
+.sector-row {
+  padding: 22px 24px 22px 30px;
+}
+.service-heading h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .header-contact {
@@ -2457,6 +2556,7 @@ a.contact-channel:hover .contact-channel-value {
   }
   .service-detail summary {
     grid-template-columns: 1fr 32px;
+    align-items: center;
     gap: 6px 16px;
     padding: 22px 0;
   }
@@ -2469,8 +2569,8 @@ a.contact-channel:hover .contact-channel-value {
     gap: 2px;
   }
   .numbered-rows li {
-    grid-template-columns: 52px 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
   .budget-range {
     padding: 14px;
