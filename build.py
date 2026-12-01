@@ -2,7 +2,7 @@ import pathlib,json,base64,hashlib
 p=pathlib.Path(__file__).parent
 styles='\n'.join((p/'styles'/name).read_text() for name in ['site.css','admin.css','auth.css'])
 icons={}
-for name,content_type in [('favicon.png','image/png'),('favicon.ico','image/vnd.microsoft.icon')]:
+for name,content_type in [('favicon.png','image/png'),('favicon.ico','image/vnd.microsoft.icon'),('logo-emblem.png','image/png'),('logo-text-navy.png','image/png'),('logo-text-white.png','image/png')]:
  data=(p/'assets'/name).read_bytes()
  icons['/'+name]={'base64':base64.b64encode(data).decode(),'type':content_type,'etag':'\"'+hashlib.sha256(data).hexdigest()+'\"'}
 favicon_version=hashlib.sha256((p/'assets/favicon.png').read_bytes()).hexdigest()[:12]

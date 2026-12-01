@@ -2500,6 +2500,47 @@ a.contact-channel:hover .contact-channel-value {
   }
 }
 
+/* ---------- Brand logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-emblem {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 2px 4px rgba(7, 27, 43, 0.18));
+}
+.logo-text {
+  width: auto;
+  height: 40px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--line-strong);
+}
+.site-footer .logo-emblem {
+  width: 72px;
+  height: 72px;
+}
+.site-footer .logo-text {
+  height: 52px;
+  border-inline-start-color: rgba(255, 255, 255, 0.25);
+}
+@media (max-width: 640px) {
+  .site-header .logo-emblem {
+    width: 44px;
+    height: 44px;
+  }
+  .site-header .logo-text {
+    height: 30px;
+    padding-inline-start: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .site-header .logo-text {
+    display: none;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .header-contact {

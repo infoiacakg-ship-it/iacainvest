@@ -4,7 +4,7 @@ const esc = (x) =>
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
-const logo = `<a class="logo logo-wordmark" href="/LANG" aria-label="IACA — Investment Alliance of Central Asia"><span><span class="wordmark">IACA</span><span class="brand-small">INVESTMENT ALLIANCE<br>OF CENTRAL ASIA</span></span></a>`;
+const logo = `<a class="logo" href="/LANG" aria-label="IACA — Investment Alliance of Central Asia"><img class="logo-emblem" src="/logo-emblem.png" width="56" height="56" alt=""><img class="logo-text" src="/logo-text-navy.png" width="212" height="60" alt="IACA — Investment Alliance of Central Asia"></a>`;
 const legal = {
   ky: "«Борбордук Азиянын инвестициялык альянсы» ЖЧК · ИНН 01211202610053 · Кыргыз Республикасы, Бишкек ш., Анарбек Бакаев көчөсү, 130/2",
   ru: "ОсОО «Инвестиционный альянс Центральной Азии» · ИНН 01211202610053 · Кыргызская Республика, г. Бишкек, ул. Анарбека Бакаева, 130/2",
@@ -394,7 +394,7 @@ async function page(request, env) {
     .filter((n) => n.visible && n.route)
     .map((n) => `<li><a href="${base}/${n.route}">${esc(t.nav[n.index])}</a></li>`)
     .join("");
-  const footer = `<footer class="site-footer${whatsappQuickLink ? " footer-has-whatsapp" : ""}"><div class="wrap"><div class="footer-grid"><div class="footer-brand">${logo.replace("LANG", lang)}<p>${esc(t.footerText)}</p><p class="footer-legal">${esc(t.legalText)}</p></div><nav class="footer-col" aria-label="${esc(t.navigationLabel)}"><ul>${footerNav}<li><a href="${base}/contacts">${esc(t.contactsTitle)}</a></li></ul></nav><div class="footer-col"><h2 class="footer-title">${esc(t.contactsTitle)}</h2>${cmsContactPanel(settings, t)}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} IACA</span><p>${esc(t.disclaimer)}</p><div class="footer-links"><a href="${base}/privacy">${esc(t.privacy)}</a><a href="${base}/admin">${esc(t.admin)}</a></div></div></div></footer>`;
+  const footer = `<footer class="site-footer${whatsappQuickLink ? " footer-has-whatsapp" : ""}"><div class="wrap"><div class="footer-grid"><div class="footer-brand">${logo.replace("LANG", lang).replace("logo-text-navy.png", "logo-text-white.png")}<p>${esc(t.footerText)}</p><p class="footer-legal">${esc(t.legalText)}</p></div><nav class="footer-col" aria-label="${esc(t.navigationLabel)}"><ul>${footerNav}<li><a href="${base}/contacts">${esc(t.contactsTitle)}</a></li></ul></nav><div class="footer-col"><h2 class="footer-title">${esc(t.contactsTitle)}</h2>${cmsContactPanel(settings, t)}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} IACA</span><p>${esc(t.disclaimer)}</p><div class="footer-links"><a href="${base}/privacy">${esc(t.privacy)}</a><a href="${base}/admin">${esc(t.admin)}</a></div></div></div></footer>`;
   const nonce = authRandom(16);
   const projectDetail = route === "projects" && parts[2];
   const canonical =
