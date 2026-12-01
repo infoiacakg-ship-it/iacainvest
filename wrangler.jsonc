@@ -23,8 +23,8 @@
     { "binding": "BUCKET", "bucket_name": "iacainvest-site" }
   ],
   "vars": {
-    // Public enquiry form stays off on the test stage.
-    "INTAKE_ENABLED": "false"
+    // Public enquiry form: enabled by the owner on 2026-12-01.
+    "INTAKE_ENABLED": "true"
   },
   // Keep dashboard-managed plain variables across deploys.
   "keep_vars": true,
