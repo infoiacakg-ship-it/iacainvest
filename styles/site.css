@@ -232,10 +232,10 @@ main {
 }
 .index {
   display: block;
-  font: 500 0.875rem/1 var(--sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  letter-spacing: 0.04em;
+  font: 700 2rem/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gold);
+  letter-spacing: -0.01em;
 }
 .list-title {
   margin: 32px 0 14px;
@@ -725,13 +725,13 @@ main {
 }
 .numbered-rows li {
   display: grid;
-  grid-template-columns: 48px 1fr;
+  grid-template-columns: 64px 1fr;
   gap: 16px;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 .numbered-rows .index {
-  padding-top: 4px;
+  padding-top: 0;
 }
 .numbered-rows h3 {
   margin-bottom: 6px;
@@ -847,13 +847,13 @@ main {
 }
 .service-index a {
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 56px 1fr;
   gap: 12px;
   padding: 22px 0;
   height: 100%;
 }
 .service-index .index {
-  padding-top: 4px;
+  padding-top: 0;
 }
 .service-index strong {
   display: block;
@@ -1258,7 +1258,7 @@ main {
 }
 .service-detail summary {
   display: grid;
-  grid-template-columns: 56px 1fr 32px;
+  grid-template-columns: 72px 1fr 32px;
   gap: 16px;
   align-items: start;
   padding: 28px 0;
@@ -1269,7 +1269,7 @@ main {
   display: none;
 }
 .service-detail summary .index {
-  padding-top: 8px;
+  padding-top: 0;
 }
 .service-heading h2 {
   font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
@@ -2303,7 +2303,7 @@ a.contact-channel:hover .contact-channel-value {
     gap: 2px;
   }
   .numbered-rows li {
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 52px 1fr;
     gap: 8px;
   }
   .budget-range {
