@@ -150,6 +150,23 @@ function sectorOptions(rows, settings, lang) {
 }
 const money = (lang, value) =>
   new Intl.NumberFormat(lang, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+// Region and initiator come from the dedicated CMS fields, or from a
+// "Регион: …" / "Инициатор: …" line in older project descriptions.
+const projectFieldLabels = {
+  region: ["Регион", "Region", "Аймак", "地区", "Bölge", "المنطقة"],
+  initiator: ["Инициатор", "Initiator", "Демилгечи", "发起人", "发起方", "Girişimci", "المبادر"],
+};
+function projectField(record, key) {
+  if (String(record[key] || "").trim()) return String(record[key]).trim();
+  for (const line of String(record.body || "").split("\n")) {
+    const m = line.trim().match(/^([^:：]{2,40})[:：]\s*(.{1,160})$/);
+    if (m && projectFieldLabels[key].some((l) => m[1].trim().toLocaleLowerCase() === l.toLocaleLowerCase()))
+      return m[2].trim().replace(/[.;]$/, "");
+  }
+  return "";
+}
+const uniqueValues = (rows, key) =>
+  [...new Set(rows.map((r) => projectField(r, key)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 function projects(rows, t, lang, settings) {
   if (!rows.length) return empty(t, lang);
   return `<div class="project-list">${rows
@@ -167,7 +184,7 @@ function projectPage(record, t, lang, settings, requestType = "") {
     pairs = (rows) => rows.map((row) => `<div><dt>${esc(row.label)}</dt><dd>${esc(row.value)}</dd></div>`).join("");
   return (
     `<section class="page-head project-head"><div class="wrap"><a class="back-link" href="/${lang}/projects">${esc(t.backToProjects)}</a><div class="eyebrow">${esc(sector)}</div><h1>${esc(record.title)}</h1>${record.summary ? `<p class="lead">${esc(record.summary)}</p>` : ""}</div></section>` +
-    `<section class="section project-detail-section"><div class="wrap project-detail-layout"><div class="project-main-column">${mediaCover(record, "projects")}<article class="project-block prose"><h2>${esc(t.projectDescription)}</h2>${richText(record.body, { pairs: true })}</article>${record.financials?.length ? `<section class="project-block"><h2>${esc(t.projectFinancials)}</h2><dl class="text-pairs">${pairs(record.financials)}</dl></section>` : ""}${record.participation ? `<section class="project-block prose"><h2>${esc(t.projectParticipation)}</h2>${richText(record.participation)}</section>` : ""}${record.parameters?.length ? `<section class="project-block"><h2>${esc(t.projectParameters)}</h2><dl class="text-pairs">${pairs(record.parameters)}</dl></section>` : ""}${record.location || record.region ? `<section class="project-block prose"><h2>${esc(t.projectLocation)}</h2><p>${esc(record.location || record.region)}</p></section>` : ""}${media ? `<section class="project-block"><h2>${esc(t.projectMaterials)}</h2>${media}</section>` : ""}</div><aside class="project-sidebar"><dl class="project-facts"><div><dt>${esc(t.investmentLabel)}</dt><dd class="project-facts-amount">${amount}</dd></div>${record.region ? `<div><dt>${esc(t.projectRegion)}</dt><dd>${esc(record.region)}</dd></div>` : ""}<div><dt>${esc(t.sectorLabel)}</dt><dd>${esc(sector)}</dd></div>${record.stage ? `<div><dt>${esc(t.projectStage)}</dt><dd>${esc(t.projectStages[record.stage] || record.stage)}</dd></div>` : ""}</dl>${button("#project-enquiry", t.projectDiscuss)}<p class="project-partner"><strong>${esc(t.projectCoordination)}</strong> ${esc(t.projectEnquiryText)}</p></aside></div></section><section class="section section-alt project-enquiry" id="project-enquiry"><div class="wrap form-layout"><div class="form-intro"><h2>${esc(t.projectEnquiryTitle)}</h2><p>${esc(t.projectEnquiryText)}</p><p class="small-note">${esc(t.formDesc)}</p></div>${form(t, lang, "investor", requestType === "presentation" ? t.presentationRequest : "", record)}</div></section>`
+    `<section class="section project-detail-section"><div class="wrap project-detail-layout"><div class="project-main-column">${mediaCover(record, "projects")}<article class="project-block prose"><h2>${esc(t.projectDescription)}</h2>${richText(record.body, { pairs: true })}</article>${record.financials?.length ? `<section class="project-block"><h2>${esc(t.projectFinancials)}</h2><dl class="text-pairs">${pairs(record.financials)}</dl></section>` : ""}${record.participation ? `<section class="project-block prose"><h2>${esc(t.projectParticipation)}</h2>${richText(record.participation)}</section>` : ""}${record.parameters?.length ? `<section class="project-block"><h2>${esc(t.projectParameters)}</h2><dl class="text-pairs">${pairs(record.parameters)}</dl></section>` : ""}${record.location || record.region ? `<section class="project-block prose"><h2>${esc(t.projectLocation)}</h2><p>${esc(record.location || record.region)}</p></section>` : ""}${media ? `<section class="project-block"><h2>${esc(t.projectMaterials)}</h2>${media}</section>` : ""}</div><aside class="project-sidebar"><dl class="project-facts"><div><dt>${esc(t.investmentLabel)}</dt><dd class="project-facts-amount">${amount}</dd></div>${projectField(record, "region") ? `<div><dt>${esc(t.projectRegion)}</dt><dd>${esc(projectField(record, "region"))}</dd></div>` : ""}${projectField(record, "initiator") ? `<div><dt>${esc(t.projectInitiator)}</dt><dd>${esc(projectField(record, "initiator"))}</dd></div>` : ""}<div><dt>${esc(t.sectorLabel)}</dt><dd>${esc(sector)}</dd></div>${record.stage ? `<div><dt>${esc(t.projectStage)}</dt><dd>${esc(t.projectStages[record.stage] || record.stage)}</dd></div>` : ""}</dl>${button("#project-enquiry", t.projectDiscuss)}<p class="project-partner"><strong>${esc(t.projectCoordination)}</strong> ${esc(t.projectEnquiryText)}</p></aside></div></section><section class="section section-alt project-enquiry" id="project-enquiry"><div class="wrap form-layout"><div class="form-intro"><h2>${esc(t.projectEnquiryTitle)}</h2><p>${esc(t.projectEnquiryText)}</p><p class="small-note">${esc(t.formDesc)}</p></div>${form(t, lang, "investor", requestType === "presentation" ? t.presentationRequest : "", record)}</div></section>`
   );
 }
 function services(t, lang) {
@@ -221,12 +238,12 @@ function languageSwitcher(t, lang, suffix) {
   const current = languageInfo.find((x) => x[0] === lang);
   return `<details class="language-picker" id="language-picker"><summary aria-label="${esc(t.languageLabel)}: ${current[2]}"><img class="language-flag" src="${FLAGS[current[3]]}" width="24" height="24" alt=""><span>${current[1]}</span></summary><div class="language-options"><p class="language-options-title">${esc(t.languageLabel)}</p><div class="language-grid">${languageInfo.map(([l, short, name, flag]) => `<a class="language-option" lang="${l}" hreflang="${l}" href="/${l}${esc(suffix)}" ${l === lang ? 'aria-current="true"' : ""}><img class="language-flag" src="${FLAGS[flag]}" width="25" height="25" alt=""><span>${name}</span></a>`).join("")}</div></div></details>`;
 }
-function budgetNavigation(rows, t, lang, selected = "", sector = "", q = "") {
+function budgetNavigation(rows, t, lang, selected = "", sector = "", q = "", extra = {}) {
   return `<nav class="budget-ranges" aria-label="${esc(t.budgetTitle)}">${budgetKeys
     .map((key, i) => {
       const count = rows.filter((x) => budgetOf(x.amountUSD) === key).length;
-      const href = `/${lang}/projects?${esc(new URLSearchParams({ budget: key, ...(sector ? { sector } : {}), ...(q ? { q } : {}) }).toString())}`;
-      return `<a class="budget-range ${selected === key ? "selected" : ""} ${count ? "" : "is-empty"}" href="${href}" ${selected === key ? 'aria-current="page"' : ""}><span class="budget-range-label">${esc(t.budgetFolders[i])}</span><span class="budget-range-count" aria-label="${esc(t.folderCountLabel)}: ${count}">${count}</span></a>`;
+      const href = `/${lang}/projects?${esc(new URLSearchParams({ budget: key, ...(sector ? { sector } : {}), ...(extra.region ? { region: extra.region } : {}), ...(extra.initiator ? { initiator: extra.initiator } : {}), ...(q ? { q } : {}) }).toString())}`;
+      return `<a class="budget-range ${selected === key ? "selected" : ""} ${count ? "" : "is-empty"}" href="${href}" ${selected === key ? 'aria-current="page"' : ""}><span class="budget-range-copy"><span class="budget-range-amount">${esc(t.budgetAmounts[i])} <small>USD</small></span><span class="budget-range-label">${esc(t.budgetFolders[i])}</span></span><span class="budget-range-count" aria-label="${esc(t.folderCountLabel)}: ${count}">${count}</span></a>`;
     })
     .join("")}</nav>`;
 }
@@ -305,7 +322,16 @@ async function page(request, env) {
     const options = sectorOptions(pr, settings, lang),
       sector = options.some((s) => s.id === u.searchParams.get("sector")) ? u.searchParams.get("sector") : "";
     const q = (u.searchParams.get("q") || "").trim().slice(0, 160);
-    const sectorRows = sector ? pr.filter((x) => projectSector(x, settings).id === sector) : pr;
+    const regions = uniqueValues(pr, "region"),
+      initiators = uniqueValues(pr, "initiator");
+    const region = regions.includes(u.searchParams.get("region")) ? u.searchParams.get("region") : "",
+      initiator = initiators.includes(u.searchParams.get("initiator")) ? u.searchParams.get("initiator") : "";
+    const sectorRows = pr.filter(
+      (x) =>
+        (!sector || projectSector(x, settings).id === sector) &&
+        (!region || projectField(x, "region") === region) &&
+        (!initiator || projectField(x, "initiator") === initiator),
+    );
     const filtered = sectorRows.filter(
       (x) =>
         (!selected || budgetOf(x.amountUSD) === selected) &&
@@ -316,7 +342,7 @@ async function page(request, env) {
     );
     body =
       intro(t.budgetTitle, title, t.projectsText) +
-      `<section class="section catalog"><div class="wrap"><div class="catalog-controls"><div class="catalog-ranges"><h2 class="control-title">${esc(t.budgetTitle)}</h2>${budgetNavigation(sectorRows, t, lang, selected, sector, q)}<p class="small-note">${esc(t.currencyNote)}</p></div><form class="project-filters" id="project-filters" method="get" action="${base}/projects"><h2 class="control-title">${esc(t.sectorFilterTitle)}</h2>${selected ? `<input type="hidden" name="budget" value="${selected}">` : ""}<div class="field"><label for="sector-filter">${esc(t.sectorLabel)}</label><select id="sector-filter" name="sector"><option value="">${esc(t.allSectors)}</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === sector ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div><div class="field"><label for="search">${esc(t.search)}</label><input id="search" name="q" type="search" maxlength="160" value="${esc(q)}"></div><div class="filter-actions"><button class="btn primary" type="submit">${esc(t.applyFilters)}</button>${selected || sector || q ? `<a class="text-link" href="${base}/projects">${esc(t.resetFilters)}</a>` : ""}</div></form></div><div class="catalog-results"><h2 class="results-title">${esc(selected ? t.budgetFolders[budgetKeys.indexOf(selected)] : t.allProjects)} <span>${filtered.length}</span></h2>${filtered.length ? projects(filtered, t, lang, settings) : selected || sector || q ? `<div class="empty"><p>${esc(t.emptyFilters)}</p></div>` : empty(t, lang)}<p id="noresults" class="empty" hidden>${esc(t.noResults)}</p></div></div></section>`;
+      `<section class="section catalog"><div class="wrap"><div class="catalog-controls"><div class="catalog-ranges"><h2 class="control-title">${esc(t.budgetTitle)}</h2>${budgetNavigation(sectorRows, t, lang, selected, sector, q, { region, initiator })}<p class="small-note">${esc(t.currencyNote)}</p></div><form class="project-filters" id="project-filters" method="get" action="${base}/projects"><h2 class="control-title">${esc(t.search)}</h2>${selected ? `<input type="hidden" name="budget" value="${selected}">` : ""}<div class="field"><label for="sector-filter">${esc(t.sectorLabel)}</label><select id="sector-filter" name="sector"><option value="">${esc(t.allSectors)}</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === sector ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div>${regions.length ? `<div class="field"><label for="region-filter">${esc(t.projectRegion)}</label><select id="region-filter" name="region"><option value="">${esc(t.allRegions)}</option>${regions.map((o) => `<option value="${esc(o)}" ${o === region ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>` : ""}${initiators.length ? `<div class="field"><label for="initiator-filter">${esc(t.projectInitiator)}</label><select id="initiator-filter" name="initiator"><option value="">${esc(t.allInitiators)}</option>${initiators.map((o) => `<option value="${esc(o)}" ${o === initiator ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>` : ""}<div class="field"><label for="search">${esc(t.search)}</label><input id="search" name="q" type="search" maxlength="160" value="${esc(q)}"></div><div class="filter-actions"><button class="btn primary" type="submit">${esc(t.applyFilters)}</button>${selected || sector || q || region || initiator ? `<a class="text-link" href="${base}/projects">${esc(t.resetFilters)}</a>` : ""}</div></form></div><div class="catalog-results"><h2 class="results-title">${esc(selected ? t.budgetFolders[budgetKeys.indexOf(selected)] : t.allProjects)} <span>${filtered.length}</span></h2>${filtered.length ? projects(filtered, t, lang, settings) : selected || sector || q || region || initiator ? `<div class="empty"><p>${esc(t.emptyFilters)}</p></div>` : empty(t, lang)}<p id="noresults" class="empty" hidden>${esc(t.noResults)}</p></div></div></section>`;
   } else if (route === "media") {
     title = t.mediaTitle;
     body =
@@ -340,7 +366,7 @@ async function page(request, env) {
       `<section class="section"><article class="wrap narrow prose">${richText(record.body)}${mediaGallery(record, "pages", t)}</article></section>`;
   } else return new Response("Not found", { status: 404 });
   const query = new URLSearchParams();
-  for (const key of ["budget", "service", "project", "sector", "q"]) {
+  for (const key of ["budget", "service", "project", "sector", "region", "initiator", "q"]) {
     const value = u.searchParams.get(key);
     if (value && value.length <= 200 && (key !== "budget" || budgetKeys.includes(value))) query.set(key, value);
   }
