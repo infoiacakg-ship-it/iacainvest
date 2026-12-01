@@ -1,5 +1,6 @@
 // Self-hosted Cloudflare Worker for iacainvest.com (own account, no OpenAI Sites).
-// Test stage only: published on *.workers.dev, NO custom domain / routes.
+// Production: iacainvest.com and www.iacainvest.com (cut-over approved by the owner on 2026-12-01).
+// *.workers.dev stays available as a noindex test address.
 // Secrets are set in the Cloudflare dashboard (Settings → Variables and Secrets), never here:
 //   ADMIN_PASSWORD_PEPPER, INTAKE_HMAC_SECRET, ADMIN_BOOTSTRAP_EMAIL, ADMIN_SETUP_TOKEN (>= 32 chars, remove after owner setup)
 {
@@ -13,8 +14,11 @@
     "command": "mkdir -p dist/server && python3 build.py && node --check dist/selfhost/index.js"
   },
   "workers_dev": true,
+  "routes": [
+    { "pattern": "iacainvest.com", "custom_domain": true },
+    { "pattern": "www.iacainvest.com", "custom_domain": true }
+  ],
   "preview_urls": false,
-  // Do not add "routes" / custom domains until the cut-over is explicitly approved.
   "r2_buckets": [
     { "binding": "BUCKET", "bucket_name": "iacainvest-site" }
   ],

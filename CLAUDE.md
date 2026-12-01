@@ -20,10 +20,14 @@
   удаление старого сайта в ChatGPT Sites, удаление данных, смену `ADMIN_PASSWORD_PEPPER`.
 - `ADMIN_SETUP_TOKEN` включать только временно и сразу удалять.
 
-## Состояние (2026-12-01)
-- Публичный контент старого сайта перенесён (2 проекта, 10 новостей, фото, контакты).
-- DNS: зона добавлена в Cloudflare, NS в Namecheap сменены на arely/jarred.ns.cloudflare.com;
-  записи скопированы как DNS-only и всё ещё указывают на старый сайт в ChatGPT Sites.
-- Осталось: дождаться активации зоны → Email Routing (catch-all → почта владельца) →
-  по команде владельца привязать iacainvest.com и www к Worker, включить INTAKE_ENABLED=true →
-  настроить Resend в админке → через неделю стабильной работы отключить старый сайт.
+## Состояние (2026-12-01, вечер)
+- iacainvest.com и www.iacainvest.com привязаны к Worker `iacainvest-selfhost` (custom domains, есть в wrangler.jsonc).
+  Откат: удалить custom domains и вернуть DNS (DNS-only): A iacainvest.com → 172.66.3.26 и 162.159.143.30,
+  CNAME www → custom-domains.chatgpt.site (старый сайт в ChatGPT Sites ещё работает).
+- Email Routing включён: catch-all @iacainvest.com → почта владельца (адрес подтверждён). Старые MX Namecheap удалены.
+- Новый дизайн (styles/site.css — единый файл), логотипы в assets/ (эмблема, надпись navy/white, favicon).
+- Каталог: фильтры «Отрасль», «Регион» (9, regionId), «Тип инициатора» (4, initiatorType) — списки в project-lists.js.
+- INTAKE_ENABLED=false (форма заявок выключена, показываются контакты) — включать по команде владельца.
+- Оба опубликованных проекта — тестовые (с тестовыми фото); снять/заменить — решение владельца.
+- Осталось: Resend в админке → INTAKE_ENABLED=true → через неделю стабильной работы отключить старый сайт.
+- Владелец просит отчитываться о каждом действии; поправки присылает с телефона.
