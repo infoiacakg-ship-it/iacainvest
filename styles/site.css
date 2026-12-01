@@ -2396,6 +2396,110 @@ a.contact-channel:hover .contact-channel-value {
   font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
 }
 
+/* ---------- Investment volume cards ---------- */
+.budget-ranges {
+  gap: 16px;
+}
+.budget-range,
+.budget-range:last-child,
+.catalog-ranges .budget-range:nth-child(-n + 2) {
+  position: relative;
+  overflow: hidden;
+  min-height: 132px;
+  padding: 24px 24px 22px;
+  align-items: flex-end;
+  border: 1px solid rgba(201, 172, 121, 0.35);
+  border-radius: 22px;
+  background:
+    radial-gradient(18rem 9rem at 100% 0%, rgba(201, 172, 121, 0.28), transparent 70%),
+    linear-gradient(145deg, var(--navy) 0%, color-mix(in srgb, var(--navy) 78%, #2a5a78) 100%);
+  box-shadow: 0 10px 28px rgba(7, 27, 43, 0.18);
+  color: #fff;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.budget-range::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -10px;
+  bottom: -6px;
+  width: 150px;
+  height: 64px;
+  opacity: 0.16;
+  background: linear-gradient(135deg, transparent 49%, var(--gold) 50%, transparent 53%),
+    linear-gradient(45deg, transparent 49%, var(--gold) 50%, transparent 53%);
+  background-size: 50px 64px;
+  pointer-events: none;
+}
+.budget-range:hover {
+  background:
+    radial-gradient(18rem 9rem at 100% 0%, rgba(201, 172, 121, 0.4), transparent 70%),
+    linear-gradient(145deg, var(--navy) 0%, color-mix(in srgb, var(--navy) 70%, #2a5a78) 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(7, 27, 43, 0.26);
+}
+.budget-range.selected {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 172, 121, 0.25), 0 16px 36px rgba(7, 27, 43, 0.26);
+}
+.budget-range-amount {
+  font: 700 clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem) / 1.05 var(--serif);
+  color: var(--gold);
+  letter-spacing: -0.01em;
+}
+.budget-range-amount small {
+  font: 800 0.75rem var(--sans);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-inline-start: 4px;
+}
+.budget-range-label {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+.budget-range.is-empty .budget-range-amount {
+  color: color-mix(in srgb, var(--gold) 70%, #fff);
+}
+.budget-range-count {
+  position: relative;
+  z-index: 1;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font: 800 1.125rem var(--sans);
+}
+.budget-range.selected .budget-range-amount,
+.budget-range.selected .budget-range-label {
+  color: inherit;
+}
+.budget-range.selected .budget-range-amount {
+  color: var(--gold);
+}
+.budget-range.selected .budget-range-count {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+@media (max-width: 640px) {
+  .budget-ranges,
+  .catalog-ranges .budget-ranges {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .budget-range,
+  .budget-range:last-child,
+  .catalog-ranges .budget-range:nth-child(-n + 2) {
+    min-height: 0;
+    padding: 20px;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .header-contact {
