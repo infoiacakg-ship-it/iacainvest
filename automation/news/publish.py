@@ -5,8 +5,8 @@
   python3 automation/news/publish.py find-image "query" [n]    # licensed photos on Wikimedia Commons
   python3 automation/news/publish.py publish story.json        # optimize photos and publish in all languages
 
-The site key is NOT in this repository: the session's network proxy adds the `x-news-key` header
-to requests to iacainvest.com (environment network secret).
+Publishing needs the site key in the environment variable IACA_NEWS_KEY (never in this repository).
+The daily task only prepares drafts (branch `news-drafts`); publishing happens after the owner approves.
 """
 import base64, html, io, json, re, sys, urllib.parse, urllib.request
 
@@ -18,7 +18,9 @@ OK_LICENSES = re.compile(r"^(cc0|public domain|pd|cc by(-sa)? ?[1-4]\.0|cc by(-s
 
 
 def http(url, data=None, headers=None, method=None, timeout=60):
-    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})}, method=method)
+    import os
+    extra = {"x-news-key": os.environ["IACA_NEWS_KEY"]} if url.startswith(SITE + "/api/") and os.environ.get("IACA_NEWS_KEY") else {}
+    req = urllib.request.Request(url, data=data, headers={**UA, **extra, **(headers or {})}, method=method)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, r.read()
 
@@ -94,9 +96,20 @@ def publish(path):
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "list":
-        _, body = http(SITE + "/api/integrations/news")
-        for n in json.loads(body)["news"]:
-            print(n["createdAt"][:10], n["newsKey"], "|", n["title"], "|", " ".join(n.get("sources") or []))
+        # Without the key: read the public news pages (titles) and the drafts branch (keys) for duplicate checks.
+        import os, subprocess
+        if os.environ.get("IACA_NEWS_KEY"):
+            _, body = http(SITE + "/api/integrations/news")
+            for n in json.loads(body)["news"]:
+                print(n["createdAt"][:10], n["newsKey"], "|", n["title"], "|", " ".join(n.get("sources") or []))
+        else:
+            _, page = http(SITE + "/ru/media")
+            for t in re.findall(r'<h2><a href="/ru/media/[^"]+">([^<]+)</a>', page.decode()):
+                print("site |", html.unescape(t))
+        subprocess.run(["git", "fetch", "-q", "origin", "news-drafts"], check=False)
+        out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/news-drafts", "drafts/"], capture_output=True, text=True).stdout
+        for line in out.split():
+            print("draft |", line)
     elif cmd == "find-image":
         print(json.dumps(find_image(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 8), ensure_ascii=False, indent=1))
     elif cmd == "publish":
