@@ -3260,7 +3260,6 @@ a.contact-channel:hover .contact-channel-value {
 /* ---------- Director card: offset gold frame + gold bar caption (owner's variant 1) ---------- */
 .director-figure:not(.no-portrait) {
   position: relative;
-  padding: 0 14px 0 0;
 }
 .director-figure:not(.no-portrait) .director-portrait {
   position: relative;
@@ -3268,21 +3267,8 @@ a.contact-channel:hover .contact-channel-value {
   border-radius: 18px;
   box-shadow: 0 20px 44px rgba(7, 27, 43, 0.22);
 }
-.director-figure:not(.no-portrait)::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 14px;
-  left: 14px;
-  right: 0;
-  aspect-ratio: 4 / 5;
-  width: calc(100% - 14px);
-  border: 1.5px solid var(--gold);
-  border-radius: 20px;
-  pointer-events: none;
-}
 .director-figure:not(.no-portrait) figcaption {
-  margin-top: 30px;
+  margin-top: 22px;
   padding: 0 0 0 14px;
   border-left: 3px solid var(--gold);
 }
