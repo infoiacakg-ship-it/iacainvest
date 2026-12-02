@@ -3456,28 +3456,42 @@ a.contact-channel:hover .contact-channel-value {
     padding-left: 10px;
   }
 }
-/* ---------- WhatsApp: green pill with text (owner's variant 1) ---------- */
+/* ---------- WhatsApp: green circle + navy "we're online" label (owner's variant 4) ---------- */
 .whatsapp-quick-access,
 .whatsapp-quick-access:hover {
   width: auto;
   height: auto;
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   gap: 10px;
-  padding: 10px 20px 10px 13px;
-  border-radius: 999px;
-  border: 2px solid #fff;
-  color: #fff;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
   text-decoration: none;
 }
 .whatsapp-quick-access::before {
-  border-radius: 999px;
+  display: none;
 }
 .whatsapp-quick-access svg,
 .whatsapp-quick-access:hover svg {
-  width: 26px;
-  height: 26px;
+  box-sizing: content-box;
   flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 13px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: linear-gradient(145deg, #2fe06f, #128c7e);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(18, 140, 126, 0.38), 0 2px 6px rgba(7, 27, 43, 0.18);
+  transition: transform 0.2s ease;
+}
+.whatsapp-quick-access:hover svg {
+  transform: translateY(-2px) scale(1.05);
 }
 .whatsapp-quick-access .whatsapp-quick-label,
 .whatsapp-quick-access:hover .whatsapp-quick-label,
@@ -3487,14 +3501,15 @@ a.contact-channel:hover .contact-channel-value {
   height: auto;
   clip: auto;
   overflow: visible;
-  padding: 0;
-  background: none;
-  box-shadow: none;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(7, 27, 43, 0.25);
   opacity: 1;
   transform: none;
   white-space: nowrap;
-  color: #fff;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.1;
 }
@@ -3503,11 +3518,16 @@ a.contact-channel:hover .contact-channel-value {
   .whatsapp-quick-access:hover {
     width: auto;
     height: auto;
-    padding: 9px 16px 9px 11px;
     inset-inline-end: 14px;
     bottom: 14px;
   }
+  .whatsapp-quick-access svg {
+    width: 28px;
+    height: 28px;
+    padding: 12px;
+  }
   .whatsapp-quick-access .whatsapp-quick-label {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    padding: 8px 13px;
   }
 }

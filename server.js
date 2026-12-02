@@ -355,7 +355,7 @@ async function page(request, env) {
   const seo = { crumbs: [], project: null, image: "", items: [], meta: null };
   t.intakeEnabled = !!(env.BUCKET && env.INTAKE_ENABLED === "true" && (env.ADMIN_USER_IDS || (await cmsOwner(env))));
   t.publicContacts = settings.contacts;
-  const whatsappQuickLink = route === "admin" ? "" : whatsappQuickAccess(settings, t);
+  const whatsappQuickLink = route === "admin" ? "" : whatsappQuickAccess(settings, t, lang);
   let body = "",
     title = t.footerText,
     type = route === "entrepreneurs" ? "entrepreneur" : route === "investors" ? "investor" : "contact";
