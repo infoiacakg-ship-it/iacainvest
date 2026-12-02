@@ -16,7 +16,7 @@ r=await post({...card,title:'МГЭС на реке (обновлено)'});asse
 rec=JSON.parse(env.BUCKET.data.get('projects/'+id));rec.published=true;env.BUCKET.data.set('projects/'+id,JSON.stringify(rec));
 await post({...card,summary:'Новая версия'});rec=JSON.parse(env.BUCKET.data.get('projects/'+id));assert.equal(rec.published,true);assert.equal(rec.summary,'Новая версия');
 const html=await (await app.fetch(new Request(origin+'/ru/projects/'+id),env)).text();assert.ok(html.includes('МГЭС на реке'));assert.ok(!html.includes('drive.google.com/file/d/abc'));
-assert.ok(html.includes('Идентификационный номер проекта:</span> IACA-001'),'project ID shown on the project page');
+assert.ok(html.includes('Идентификационный номер проекта:</span><span class="project-number-id">IACA-001</span>'),'project ID shown on the project page');
 const list=await (await app.fetch(new Request(origin+'/ru/projects'),env)).text();assert.ok(list.includes('<span class="project-number">№ IACA-001</span>'),'project ID shown on the catalog card');
 assert.equal((await post({...card,iacaId:'IACA-01'})).status,400);
 r=await post({...card,iacaId:'IACA-002',title:'Проект без суммы',amountUSD:0});assert.equal(r.status,201);const tbd=(await r.json()).id;

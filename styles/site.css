@@ -3122,3 +3122,29 @@ a.contact-channel:hover .contact-channel-value {
   .project-figures { grid-template-columns: 1fr 1fr; }
   .project-figure strong { font-size: 1.0625rem; }
 }
+/* Project ID badge in the page head: rounded pill in site colours */
+.project-head .project-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 14px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  opacity: 1;
+}
+.project-head .project-number-label {
+  font-weight: 500;
+}
+.project-head .project-number-id {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
