@@ -469,7 +469,7 @@ async function page(request, env) {
     title = t.privacyTitle;
     body =
       intro(t.privacy, title, "") +
-      `<section class="section"><div class="wrap narrow prose">${richText(t.intakeEnabled ? t.privacyText : t.privacyContactModeText)}<h2>${esc(t.privacyOperatorTitle)}</h2><p>${esc(t.legalText)}</p>${cmsContactPanel(settings, t, "cards")}</div></section>`;
+      `<section class="section"><div class="wrap narrow prose">${richText(t.intakeEnabled ? t.privacyText : t.privacyContactModeText)}<h2>${esc((ANALYTICS_PRIVACY[lang] || ANALYTICS_PRIVACY.en)[0])}</h2><p>${esc((ANALYTICS_PRIVACY[lang] || ANALYTICS_PRIVACY.en)[1])}</p><h2>${esc(t.privacyOperatorTitle)}</h2><p>${esc(t.legalText)}</p>${cmsContactPanel(settings, t, "cards")}</div></section>`;
   } else if (route === "admin") {
     title = "IACA Administration";
     body = (await isAdmin(request, env))
@@ -532,6 +532,7 @@ async function page(request, env) {
     (noindex ? "" : alternates.map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${esc(href)}">`).join("") + (xDefault ? `<link rel="alternate" hreflang="x-default" href="${esc(xDefault)}">` : "")) +
     `<link rel="apple-touch-icon" href="/favicon.png"><meta property="og:site_name" content="IACA — Investment Alliance of Central Asia"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDescription)}"><meta property="og:type" content="${projectDetail ? "article" : "website"}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(ogImage)}"><meta property="og:locale" content="${{ ru: "ru_RU", ky: "ky_KG", en: "en_US", zh: "zh_CN", tr: "tr_TR", ar: "ar_AR" }[lang]}"><meta name="twitter:card" content="${seo.image ? "summary_large_image" : "summary"}">` +
     (noindex ? '<meta name="robots" content="noindex,nofollow">' : "") +
+    (route === "admin" ? "" : analyticsHead(nonce)) +
     (status === 404 || route === "admin"
       ? ""
       : seoStructuredData({ origin: u.origin, lang, route, canonical, title: pageTitle, description: pageDescription, crumbs: seo.crumbs, project: seo.project, image: seo.image, items: seo.items, settings }).replace("__NONCE_PLACEHOLDER__", nonce));
@@ -670,8 +671,8 @@ async function api(request, env, u) {
 function siteCSP(nonce) {
   return (
     "default-src 'self'; script-src " +
-    (nonce ? "'self' 'nonce-" + nonce + "'" : "'none'") +
-    "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+    (nonce ? "'self' 'nonce-" + nonce + "' https://www.googletagmanager.com" : "'none'") +
+    "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
   );
 }
 function secureResponse(response, request) {

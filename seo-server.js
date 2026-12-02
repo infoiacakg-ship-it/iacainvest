@@ -171,3 +171,16 @@ function seoLanding(kind, lang, label, n) {
   const L = (SEO_LANDING[lang] || SEO_LANDING.en)[kind];
   return { title: seoFill(L[0], { label, n }), description: seoClip(seoFill(L[1], { label, n })), heading: seoFill(L[2], { label, n }) };
 }
+// Visitor statistics (Google tag / Google Analytics 4). Public pages only, never in the admin panel.
+const ANALYTICS_TAG = "GTM-TT5SSP2S";
+function analyticsHead(nonce) {
+  return `<script async nonce="${nonce}" src="https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_TAG}"></script><script nonce="${nonce}">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>`;
+}
+const ANALYTICS_PRIVACY = {
+  ru: ["Статистика посещений", "Сайт использует Google Analytics (Google LLC), чтобы понимать, какие страницы и проекты интересны посетителям. Google получает технические данные о посещении (просмотренные страницы, тип устройства и браузера, примерное местоположение) и может использовать файлы cookie. Отключить сбор статистики можно в настройках браузера (блокировка cookie) или с помощью дополнения Google Analytics Opt-out."],
+  en: ["Visitor statistics", "This website uses Google Analytics (Google LLC) to understand which pages and projects interest visitors. Google receives technical data about the visit (pages viewed, device and browser type, approximate location) and may use cookies. You can turn off statistics in your browser settings (block cookies) or with the Google Analytics Opt-out add-on."],
+  zh: ["访问统计", "本网站使用 Google Analytics（Google LLC）了解访问者关注哪些页面和项目。Google 会收到访问的技术数据（浏览的页面、设备和浏览器类型、大致位置），并可能使用 Cookie。您可以在浏览器设置中（屏蔽 Cookie）或通过 Google Analytics Opt-out 插件关闭统计。"],
+  tr: ["Ziyaret istatistikleri", "Bu web sitesi, ziyaretçilerin hangi sayfalarla ve projelerle ilgilendiğini anlamak için Google Analytics (Google LLC) kullanır. Google, ziyarete ilişkin teknik veriler (görüntülenen sayfalar, cihaz ve tarayıcı türü, yaklaşık konum) alır ve çerezler kullanabilir. İstatistikleri tarayıcı ayarlarından (çerezleri engelleyerek) veya Google Analytics Opt-out eklentisiyle kapatabilirsiniz."],
+  ky: ["Келүүлөрдүн статистикасы", "Сайт келүүчүлөрдү кайсы барактар жана долбоорлор кызыктырарын түшүнүү үчүн Google Analytics (Google LLC) колдонот. Google келүү тууралуу техникалык маалыматтарды (каралган барактар, түзмөк жана браузердин түрү, болжолдуу жайгашкан жер) алат жана cookie файлдарын колдонушу мүмкүн. Статистиканы браузердин жөндөөлөрүнөн (cookie бөгөттөө) же Google Analytics Opt-out кошумчасы аркылуу өчүрсөңүз болот."],
+  ar: ["إحصاءات الزيارات", "يستخدم هذا الموقع Google Analytics (شركة Google LLC) لمعرفة الصفحات والمشاريع التي تهم الزوار. تتلقى Google بيانات تقنية عن الزيارة (الصفحات التي تمت مشاهدتها، ونوع الجهاز والمتصفح، والموقع التقريبي) وقد تستخدم ملفات تعريف الارتباط. يمكنك إيقاف الإحصاءات من إعدادات المتصفح (حظر ملفات تعريف الارتباط) أو عبر إضافة Google Analytics Opt-out."],
+};
