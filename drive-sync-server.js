@@ -2,6 +2,30 @@
 // The Apps Script in integrations/google-drive posts one project card per processed document.
 // Cards are stored as unpublished projects ("Ожидает публикации"); an administrator publishes them.
 const driveSyncLimits = { title: 300, summary: 600, body: 20000, initiatorName: 300, locality: 300, location: 1000, documentUrl: 500 };
+// Photos from the passport travel with the card (base64), at most 6 images of up to 3 MB each.
+const driveSyncMaxImages = 6,
+  driveSyncMaxImageBytes = 3 * 1024 * 1024,
+  driveSyncMaxBody = 60000 + driveSyncMaxImages * Math.ceil((driveSyncMaxImageBytes * 4) / 3) + 4096;
+function driveSyncImages(x) {
+  if (x.images === undefined) return { images: null, error: false };
+  if (!Array.isArray(x.images) || x.images.length > driveSyncMaxImages) return { images: null, error: true };
+  const images = [];
+  for (const item of x.images) {
+    const name = typeof item?.name === "string" ? item.name.replace(/[^\p{L}\p{N}._ -]/gu, "").trim().slice(0, 120) : "";
+    const ext = (name.split(".").pop() || "").toLowerCase();
+    if (!name || !["jpg", "jpeg", "png", "webp"].includes(ext) || typeof item.data !== "string") return { images: null, error: true };
+    let bytes;
+    try {
+      bytes = Uint8Array.from(atob(item.data), (c) => c.charCodeAt(0));
+    } catch {
+      return { images: null, error: true };
+    }
+    if (!bytes.length || bytes.length > driveSyncMaxImageBytes || !mediaMagic(bytes, ext)) return { images: null, error: true };
+    const alt = typeof item.alt === "string" ? item.alt.trim().slice(0, 300) : "";
+    images.push({ name, type: mediaTypes[ext], bytes, alt });
+  }
+  return { images, error: false };
+}
 function driveSyncAuthorized(request, env) {
   const secret = String(env.DRIVE_SYNC_SECRET || "");
   const header = request.headers.get("authorization") || "";
@@ -55,11 +79,13 @@ async function driveSyncAPI(request, env) {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   let x;
   try {
-    x = JSON.parse(new TextDecoder().decode(await mediaLimitedBody(request, 60000)));
+    x = JSON.parse(new TextDecoder().decode(await mediaLimitedBody(request, driveSyncMaxBody)));
   } catch {
     return json({ error: "Invalid JSON" }, 400);
   }
   const { card, errors } = driveSyncCard(x || {});
+  const photos = driveSyncImages(x || {});
+  if (photos.error) errors.push("images");
   if (errors.length) return json({ error: "Invalid fields", fields: [...new Set(errors)] }, 400);
   const existing = (await list(env, "projects")).find((p) => p.iacaId === card.iacaId);
   const now = new Date().toISOString();
@@ -85,6 +111,16 @@ async function driveSyncAPI(request, env) {
     revision: crypto.randomUUID(),
     updatedAt: now,
   };
+  if (photos.images) {
+    // The passport photos replace the card's media (same storage as photos uploaded in the admin panel).
+    record.media = [];
+    for (const img of photos.images) {
+      const asset = { id: crypto.randomUUID(), name: img.name, type: img.type, size: img.bytes.length, createdAt: now };
+      await env.BUCKET.put("uploads-data/" + asset.id, img.bytes, { httpMetadata: { contentType: img.type } });
+      await env.BUCKET.put("uploads-meta/" + asset.id + ".json", JSON.stringify(asset));
+      record.media.push({ id: asset.id, name: asset.name, type: asset.type, size: asset.size, alt: img.alt || record.title });
+    }
+  }
   // Never publish automatically: new cards wait for an administrator; updates keep the current state.
   if (!existing) record.reviewStatus = "pending";
   await env.BUCKET.put("projects/" + record.id, JSON.stringify(record));

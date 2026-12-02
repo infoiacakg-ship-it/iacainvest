@@ -1,6 +1,6 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';
 const code=fs.readFileSync(new URL('../dist/server/index.js',import.meta.url),'utf8'),{default:app}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
-class Bucket{data=new Map();async get(k){const o=this.data.get(k);return o?{json:async()=>JSON.parse(o)}:null}async put(k,v){this.data.set(k,v);return {etag:'1'}}async delete(k){this.data.delete(k)}async list({prefix}){return {objects:[...this.data.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}
+class Bucket{data=new Map();async get(k){const o=this.data.get(k);return o?{json:async()=>JSON.parse(o),body:new Response(o).body}:null}async put(k,v){this.data.set(k,v);return {etag:'1'}}async delete(k){this.data.delete(k)}async list({prefix}){return {objects:[...this.data.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}
 const secret='s'.repeat(40),env={BUCKET:new Bucket(),DRIVE_SYNC_SECRET:secret,ADMIN_USER_IDS:'owner'},origin='https://example.test';
 const post=(data,auth='Bearer '+secret)=>app.fetch(new Request(origin+'/api/integrations/drive/projects',{method:'POST',headers:{'content-type':'application/json',...(auth?{authorization:auth}:{})},body:JSON.stringify(data)}),env);
 const card={iacaId:'IACA-001',title:'МГЭС на реке',summary:'Малая ГЭС 20 МВт.',body:'О проекте\nМалая ГЭС.',initiatorName:'ОАО «Чакан ГЭС»',initiatorType:'state',industry:'Энергетика и возобновляемые источники энергии',regionId:'osh-region',locality:'Папанское водохранилище',amountUSD:26000000,documentUrl:'https://drive.google.com/file/d/abc/view'};
@@ -31,5 +31,13 @@ assert.ok(fullPage.includes('850 000 тыс. сом')&&fullPage.includes('6 - 7 
 assert.ok(!fullPage.includes('<dt>Тип инициатора</dt>'),'unknown initiator type is not shown');assert.ok(tbdPage.includes('<dt>Тип инициатора</dt>'),'known initiator type is shown');
 assert.equal((await post({...card,iacaId:'IACA-004',financials:[{label:'',value:'x'}]})).status,400);
 assert.equal((await post({...card,iacaId:'IACA-004',initiatorType:'alien'})).status,400);
-const st=await (await app.fetch(new Request(origin+'/api/integrations/drive/projects',{headers:{authorization:'Bearer '+secret}}),env)).json();assert.deepEqual(st.projects.map(x=>[x.iacaId,x.published]).sort(),[['IACA-001',true],['IACA-002',true],['IACA-003',true]]);assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects'),env)).status,401);
-console.log('PASS: Drive integration requires the shared secret, validates cards, creates pending (unpublished) projects, updates by IACA ID without duplicates, keeps the published state and never exposes the Drive document link publicly; the IACA project ID (IACA-001) is shown on the catalog card and the project page.');
+const jpeg=Buffer.from([255,216,255,224,0,16,74,70,73,70,0,1,1,0,0,1,0,1,0,0,255,217]).toString('base64');
+r=await post({...card,iacaId:'IACA-005',title:'Проект с фото',images:[{name:'IACA-005 фото 1.jpg',data:jpeg,alt:'Фото объекта'}]});assert.equal(r.status,201);const ph=(await r.json()).id;
+rec=JSON.parse(env.BUCKET.data.get('projects/'+ph));assert.equal(rec.media.length,1);assert.equal(rec.media[0].type,'image/jpeg');assert.equal(rec.published,false);
+rec.published=true;env.BUCKET.data.set('projects/'+ph,JSON.stringify(rec));
+const phPage=await (await app.fetch(new Request(origin+'/ru/projects/'+ph),env)).text();const src='/_media/projects/'+ph+'/'+rec.media[0].id;assert.ok(phPage.includes(src),'photo shown on the project page');
+const img=await app.fetch(new Request(origin+src),env);assert.equal(img.status,200);assert.equal(img.headers.get('content-type'),'image/jpeg');
+assert.equal((await post({...card,iacaId:'IACA-006',images:[{name:'x.jpg',data:Buffer.from('not an image').toString('base64')}]})).status,400);
+assert.equal((await post({...card,iacaId:'IACA-006',images:[{name:'x.exe',data:jpeg}]})).status,400);
+const st=await (await app.fetch(new Request(origin+'/api/integrations/drive/projects',{headers:{authorization:'Bearer '+secret}}),env)).json();assert.deepEqual(st.projects.map(x=>[x.iacaId,x.published]).sort(),[['IACA-001',true],['IACA-002',true],['IACA-003',true],['IACA-005',true]]);assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects'),env)).status,401);
+console.log('PASS: Drive integration requires the shared secret, validates cards, creates pending (unpublished) projects, updates by IACA ID without duplicates, keeps the published state and never exposes the Drive document link publicly; the IACA project ID (IACA-001) is shown on the catalog card and the project page; passport photos are stored as project media.');
