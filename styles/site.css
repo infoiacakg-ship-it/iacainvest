@@ -3122,29 +3122,41 @@ a.contact-channel:hover .contact-channel-value {
   .project-figures { grid-template-columns: 1fr 1fr; }
   .project-figure strong { font-size: 1.0625rem; }
 }
-/* Project ID badge in the page head: rounded pill in site colours */
+/* Project ID badge in the page head: small caption + large gold number with a gold bar */
 .project-head .project-number {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 6px 0 14px;
-  padding: 6px 6px 6px 16px;
-  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.875rem;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 18px;
+  padding: 12px 22px 12px 18px;
+  border: 0;
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  background: rgba(201, 172, 121, 0.12);
   opacity: 1;
 }
 .project-head .project-number-label {
-  font-weight: 500;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
 }
 .project-head .project-number-id {
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font: 700 clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem)/1 var(--serif);
+  letter-spacing: 0.03em;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
+}
+/* Catalog cards: the same style in compact form */
+.project-card-meta .project-number,
+.project-card:hover .project-card-meta .project-number {
+  padding: 5px 12px 5px 10px;
+  border-radius: 10px;
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 14%, #fff);
+  background-image: none;
+  color: color-mix(in srgb, var(--gold) 55%, #3a2a0c);
+  font: 700 1rem/1.2 var(--serif);
+  letter-spacing: 0.03em;
 }
