@@ -2155,6 +2155,7 @@ a.contact-channel:hover .contact-channel-value {
 .project-card {
   padding: 20px;
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
 .project-card .project-cover,
 .project-main-column > .project-cover,
@@ -2833,5 +2834,71 @@ a.contact-channel:hover .contact-channel-value {
     bottom: 14px;
     width: 48px;
     height: 48px;
+  }
+}
+
+/* ---------- Motion: gentle reveal of cards and project sections ---------- */
+@keyframes iaca-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-card,
+  .rich-card,
+  .project-block:not(.project-block-cards),
+  .project-facts,
+  .project-head .project-number,
+  .project-head h1 {
+    animation: iaca-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .project-list .project-card:nth-child(2) { animation-delay: 0.06s; }
+  .project-list .project-card:nth-child(3) { animation-delay: 0.12s; }
+  .project-list .project-card:nth-child(4) { animation-delay: 0.18s; }
+  .project-list .project-card:nth-child(n + 5) { animation-delay: 0.24s; }
+  .project-head h1 { animation-delay: 0.08s; }
+  /* Where the browser supports it, sections appear as they scroll into view. */
+  @supports (animation-timeline: view()) {
+    .project-card,
+    .rich-card,
+    .project-block:not(.project-block-cards) {
+      animation-delay: 0s;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+  .project-card,
+  .rich-card,
+  .project-block:not(.project-block-cards) {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 10px rgba(7, 27, 43, 0.06), 0 18px 40px rgba(7, 27, 43, 0.1);
+    border-color: var(--line-strong);
+  }
+  .rich-card:hover,
+  .project-block:not(.project-block-cards):hover {
+    border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  }
+  .project-card .project-cover {
+    transition: transform 0.5s ease;
+  }
+  .project-card:hover .project-cover {
+    transform: scale(1.03);
+  }
+  .project-card-meta .project-number {
+    background-image: linear-gradient(110deg, var(--navy) 40%, color-mix(in srgb, var(--gold) 35%, var(--navy)) 50%, var(--navy) 60%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    transition: background-position 0.8s ease;
+  }
+  .project-card:hover .project-card-meta .project-number {
+    background-position: 0 0;
   }
 }
