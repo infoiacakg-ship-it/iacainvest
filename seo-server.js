@@ -134,6 +134,8 @@ function seoStructuredData({ origin, lang, route, canonical, title, description,
     url: origin + "/" + lang,
     logo: origin + "/logo-emblem.png",
     areaServed: [{ "@type": "Country", name: "Kyrgyzstan" }, { "@type": "Place", name: "Central Asia" }],
+    // Same address as the verified Google Business Profile (consistent name/address helps local search).
+    address: { "@type": "PostalAddress", streetAddress: "130/2 Anarbek Bakaev St.", addressLocality: "Bishkek", postalCode: "720044", addressCountry: "KG" },
     ...(settings.contacts?.email ? { email: settings.contacts.email } : {}),
     ...(settings.contacts?.phone ? { telephone: settings.contacts.phone } : {}),
   };
