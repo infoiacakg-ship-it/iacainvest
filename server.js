@@ -91,6 +91,7 @@ const intro = (label, title, text) =>
 function empty(t, lang) {
   return `<div class="empty"><div><h3>${esc(t.empty)}</h3><p>${esc(t.emptyText)}</p></div><a class="text-link" href="/${lang}/entrepreneurs">${esc(t.submit)}</a></div>`;
 }
+const recordCache = new Map();
 async function list(env, kind) {
   if (!env.BUCKET) return [];
   let cursor,
@@ -100,11 +101,16 @@ async function list(env, kind) {
     objects.push(...result.objects);
     cursor = result.truncated ? result.cursor : undefined;
   } while (cursor);
+  // Isolate-level cache: R2 list() returns each object's etag, so only new or changed records are read again.
   return (
     await Promise.all(
       objects.map(async (o) => {
-        const record = await env.BUCKET.get(o.key);
-        return record ? rebrandContent(await record.json()) : null;
+        const hit = o.etag && recordCache.get(o.key);
+        if (hit && hit.etag === o.etag) return hit.record;
+        const object = await env.BUCKET.get(o.key);
+        const record = object ? rebrandContent(await object.json()) : null;
+        if (record && o.etag) recordCache.set(o.key, { etag: o.etag, record });
+        return record;
       }),
     )
   )
