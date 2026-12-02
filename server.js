@@ -184,7 +184,7 @@ const OPEN_FOR_INVESTMENT = { ru: "Открыт для инвестиций", en
 const PASSPORT_ILLUSTRATION = { ru: "Иллюстрация из паспорта проекта", en: "Illustration from the project passport", zh: "项目护照中的插图", tr: "Proje pasaportundan görsel", ar: "صورة من جواز المشروع", ky: "Долбоордун паспортунан сүрөт" };
 // Icons for the project page section cards (by the section headings used in project passports).
 const PROJECT_SECTION_ICONS = { "Цель проекта": "target", "Анализ рынка": "chart", "Юнит-экономика": "calc", "Структура финансирования": "coins", "План реализации": "steps", "Ожидаемый социальный эффект": "people" };
-const PROJECT_HIDDEN_SECTIONS = new Set(["Юнит-экономика", "План реализации"]);
+const PROJECT_HIDDEN_SECTIONS = new Set(["Юнит-экономика", "План реализации", "Анализ рынка", "Структура финансирования", "Ожидаемый социальный эффект"]);
 const projectCards = (html) => html.replace(/<div class="rich-card"><h3>([^<]*)<\/h3>[\s\S]*?(?=<div class="rich-card">|$)/g, (m, title) => (PROJECT_HIDDEN_SECTIONS.has(title.trim()) ? "" : m)).replace(/<div class="rich-card"><h3>([^<]*)<\/h3>/g, (m, title) => (PROJECT_SECTION_ICONS[title] ? `<div class="rich-card" data-icon="${PROJECT_SECTION_ICONS[title]}"><h3>${title}</h3>` : m));
 const PROJECT_ID_LABEL = { ru: "Идентификационный номер проекта", en: "Project ID number", zh: "项目识别编号", tr: "Proje kimlik numarası", ar: "رقم تعريف المشروع", ky: "Долбоордун идентификациялык номери" };
 function projectPage(record, t, lang, settings, requestType = "") {
