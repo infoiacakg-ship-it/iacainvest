@@ -186,3 +186,18 @@ const ANALYTICS_PRIVACY = {
   ky: ["Келүүлөрдүн статистикасы", "Сайт келүүчүлөрдү кайсы барактар жана долбоорлор кызыктырарын түшүнүү үчүн Google Analytics (Google LLC) колдонот. Google келүү тууралуу техникалык маалыматтарды (каралган барактар, түзмөк жана браузердин түрү, болжолдуу жайгашкан жер) алат жана cookie файлдарын колдонушу мүмкүн. Статистиканы браузердин жөндөөлөрүнөн (cookie бөгөттөө) же Google Analytics Opt-out кошумчасы аркылуу өчүрсөңүз болот."],
   ar: ["إحصاءات الزيارات", "يستخدم هذا الموقع Google Analytics (شركة Google LLC) لمعرفة الصفحات والمشاريع التي تهم الزوار. تتلقى Google بيانات تقنية عن الزيارة (الصفحات التي تمت مشاهدتها، ونوع الجهاز والمتصفح، والموقع التقريبي) وقد تستخدم ملفات تعريف الارتباط. يمكنك إيقاف الإحصاءات من إعدادات المتصفح (حظر ملفات تعريف الارتباط) أو عبر إضافة Google Analytics Opt-out."],
 };
+
+// News pages: words used around a single news item.
+const SEO_NEWS = {
+  ru: { suffix: "Новости IACA", readMore: "Читать полностью", back: "Все новости и аналитика", crumb: "Новости и аналитика" },
+  en: { suffix: "IACA News", readMore: "Read more", back: "All news and insights", crumb: "News and insights" },
+  zh: { suffix: "IACA 新闻", readMore: "阅读全文", back: "全部新闻与分析", crumb: "新闻与分析" },
+  tr: { suffix: "IACA Haberleri", readMore: "Devamını oku", back: "Tüm haberler ve analizler", crumb: "Haberler ve analizler" },
+  ky: { suffix: "IACA жаңылыктары", readMore: "Толук окуу", back: "Бардык жаңылыктар жана талдоолор", crumb: "Жаңылыктар жана талдоолор" },
+  ar: { suffix: "أخبار IACA", readMore: "اقرأ المزيد", back: "جميع الأخبار والتحليلات", crumb: "الأخبار والتحليلات" },
+};
+const seoDate = (iso, lang) => {
+  const d = new Date(iso || "");
+  if (isNaN(d)) return "";
+  try { return new Intl.DateTimeFormat({ ru: "ru-RU", ky: "ky-KG", en: "en-GB", zh: "zh-CN", tr: "tr-TR", ar: "ar" }[lang] || "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch { return d.toISOString().slice(0, 10); }
+};

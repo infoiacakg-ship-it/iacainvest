@@ -316,7 +316,7 @@ function newsPreview(news, t, lang) {
   return `<div class="news-list">${news
     .map(
       (x) =>
-        `<article class="news-item"><div class="news-meta">${esc(x.sector === "analytics" ? t.analytics : t.news)}</div><h3><a href="/${lang}/media#news-${esc(x.id)}">${esc(x.title)}</a></h3><p>${esc(excerpt(x.body, 180))}</p></article>`,
+        `<article class="news-item"><div class="news-meta">${esc(x.sector === "analytics" ? t.analytics : t.news)}</div><h3><a href="/${lang}/media/${encodeURIComponent(x.id)}">${esc(x.title)}</a></h3><p>${esc(excerpt(x.body, 180))}</p></article>`,
     )
     .join("")}</div>`;
 }
@@ -460,11 +460,52 @@ async function page(request, env) {
     body =
       intro(t.budgetTitle, title, t.projectsText) +
       `<section class="section catalog"><div class="wrap"><div class="catalog-controls"><div class="catalog-ranges"><h2 class="control-title">${esc(t.budgetTitle)}</h2>${budgetNavigation(sectorRows, t, lang, selected, sector, q, { region, initiator })}<p class="small-note">${esc(t.currencyNote)}</p></div><form class="project-filters" id="project-filters" method="get" action="${base}/projects"><h2 class="control-title">${esc(t.search)}</h2>${selected ? `<input type="hidden" name="budget" value="${selected}">` : ""}<div class="field"><label for="sector-filter">${esc(t.sectorLabel)}</label><select id="sector-filter" name="sector"><option value="">${esc(t.allSectors)}</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === sector ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div><div class="field"><label for="region-filter">${esc(t.projectRegion)}</label><select id="region-filter" name="region"><option value="">${esc(t.allRegions)}</option>${projectRegions.map(([id, labels]) => `<option value="${id}" ${id === region ? "selected" : ""}>${esc(labels[lang] || labels.en)}</option>`).join("")}</select></div><div class="field"><label for="search">${esc(t.search)}</label><input id="search" name="q" type="search" maxlength="160" value="${esc(q)}"></div><div class="filter-actions"><button class="btn primary" type="submit">${esc(t.applyFilters)}</button>${selected || sector || q || region || initiator ? `<a class="text-link" href="${base}/projects">${esc(t.resetFilters)}</a>` : ""}</div></form></div><div class="catalog-results"><h2 class="results-title">${esc(selected ? t.budgetFolders[budgetKeys.indexOf(selected)] : t.allProjects)} <span>${filtered.length}</span></h2>${filtered.length ? projects(filtered, t, lang, settings) : selected || sector || q || region || initiator ? `<div class="empty"><p>${esc(t.emptyFilters)}</p></div>` : empty(t, lang)}<p id="noresults" class="empty" hidden>${esc(t.noResults)}</p></div></div></section>`;
+  } else if (route === "media" && parts[2]) {
+    const N = SEO_NEWS[lang] || SEO_NEWS.en;
+    const item = news.find((x) => x.id === parts[2]);
+    if (!item || parts.length !== 3) notFound();
+    else {
+      title = item.title;
+      const image = item.media?.find((m) => m.type.startsWith("image/")),
+        rest = { ...item, media: (item.media || []).filter((m) => m !== image) },
+        date = seoDate(item.createdAt, lang);
+      body =
+        `<section class="page-head"><div class="wrap"><a class="back-link" href="${base}/media">${esc(N.back)}</a><div class="eyebrow">${esc(item.sector === "analytics" ? t.analytics : t.news)}${date ? ` · <time datetime="${esc(String(item.createdAt).slice(0, 10))}">${esc(date)}</time>` : ""}</div><h1>${esc(item.title)}</h1></div></section>` +
+        `<section class="section"><div class="wrap"><article class="news-article news-single"><div class="news-article-body prose">${richText(item.body)}${mediaGallery(rest, "news", t)}</div>${image ? `<figure class="news-article-figure"><img src="/_media/news/${esc(item.id)}/${esc(image.id)}" alt="${esc(image.alt || item.title)}" fetchpriority="high" decoding="async"></figure>` : ""}</article></div></section>`;
+      seo.image = image ? `${u.origin}/_media/news/${item.id}/${image.id}` : "";
+      seo.meta = { title: seoClip(item.title, 70) + " | " + N.suffix, description: seoClip(item.summary || excerpt(item.body, 400), 158) };
+      seo.path = base + "/media/" + item.id;
+      seo.alternates = [[lang, u.origin + seo.path]];
+      seo.crumbs = [home, { name: N.crumb, url: u.origin + base + "/media" }, { name: item.title, url: u.origin + seo.path }];
+      seo.project = {
+        "@type": item.sector === "analytics" ? "Article" : "NewsArticle",
+        headline: seoClip(item.title, 110),
+        description: seo.meta.description,
+        datePublished: item.createdAt,
+        dateModified: item.updatedAt || item.createdAt,
+        inLanguage: lang,
+        ...(seo.image ? { image: [seo.image] } : {}),
+        author: { "@id": u.origin + "/#organization" },
+        publisher: { "@id": u.origin + "/#organization" },
+      };
+    }
   } else if (route === "media") {
+    const N = SEO_NEWS[lang] || SEO_NEWS.en;
     title = t.mediaTitle;
     body =
       intro(t.news + " · " + t.analytics, title, t.mediaText) +
-      `<section class="section"><div class="wrap">${news.length ? `<div class="article-list">${news.map((x) => { const image = x.media?.find((m) => m.type.startsWith("image/")), rest = { ...x, media: (x.media || []).filter((m) => m !== image) }; return `<article class="news-article" id="news-${esc(x.id)}"><header class="news-article-head"><div class="news-meta">${esc(x.sector === "analytics" ? t.analytics : t.news)}</div><h2>${esc(x.title)}</h2></header><div class="news-article-body prose">${richText(x.body)}${mediaGallery(rest, "news", t)}</div>${image ? `<figure class="news-article-figure"><img src="/_media/news/${esc(x.id)}/${esc(image.id)}" alt="${esc(image.alt || x.title)}" loading="lazy" decoding="async"></figure>` : ""}</article>`; }).join("")}</div>` : `<div class="empty"><p>${esc(t.noNews)}</p></div>`}</div></section>`;
+      `<section class="section"><div class="wrap">${
+        news.length
+          ? `<div class="article-list">${news
+              .map((x) => {
+                const image = x.media?.find((m) => m.type.startsWith("image/")),
+                  url = `${base}/media/${encodeURIComponent(x.id)}`,
+                  date = seoDate(x.createdAt, lang);
+                return `<article class="news-article" id="news-${esc(x.id)}"><header class="news-article-head"><div class="news-meta">${esc(x.sector === "analytics" ? t.analytics : t.news)}${date ? ` · <time datetime="${esc(String(x.createdAt).slice(0, 10))}">${esc(date)}</time>` : ""}</div><h2><a href="${url}">${esc(x.title)}</a></h2></header><div class="news-article-body prose"><p>${esc(excerpt(x.summary || x.body, 320))}</p><p><a class="text-link" href="${url}">${esc(N.readMore)}</a></p></div>${image ? `<figure class="news-article-figure"><a href="${url}"><img src="/_media/news/${esc(x.id)}/${esc(image.id)}" alt="${esc(image.alt || x.title)}" loading="lazy" decoding="async"></a></figure>` : ""}</article>`;
+              })
+              .join("")}</div>`
+          : `<div class="empty"><p>${esc(t.noNews)}</p></div>`
+      }</div></section>`;
   } else if (route === "privacy") {
     title = t.privacyTitle;
     body =

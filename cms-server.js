@@ -47,6 +47,7 @@ async function cmsSitemap(env,u){
   const out=[];
   for(const p of ['','investors','entrepreneurs','projects','services','media','contacts']){const alts=langs.map(l=>[l,u.origin+'/'+l+(p?'/'+p:'')]);alts.push(['x-default',u.origin+'/en'+(p?'/'+p:'')]);for(const[,h]of alts.slice(0,langs.length))out.push(entry(h,alts,p==='projects'?latest:''))}
   for(const p of custom)out.push(entry(u.origin+'/'+p.lang+'/'+p.slug,[],p.updatedAt));
+  for(const n of (await list(env,'news')).filter(n=>n.published!==false&&langs.includes(n.lang)))out.push(entry(u.origin+'/'+n.lang+'/media/'+n.id,[],n.updatedAt||n.createdAt));
   // Sector and region landing pages of the catalog (only those with published projects).
   const settings=await cmsSettings(env);const land=new Map();
   for(const p of pub){const keys=[['sector',projectSector(p,settings).id],['region',projectRegionId(p)]];for(const [k,v] of keys){if(!v||String(v).startsWith('legacy:'))continue;const id=k+'='+v;if(!land.has(id))land.set(id,new Set());land.get(id).add(p.lang)}}
