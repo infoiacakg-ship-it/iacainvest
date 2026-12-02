@@ -216,7 +216,18 @@ function iacaNextId(rows) {
   });
   max += 1;
   props.setProperty("LAST_ID_NUMBER", String(max));
-  return "IACA-" + ("000" + max).slice(-Math.max(4, String(max).length));
+  return "IACA-" + ("00" + max).slice(-Math.max(3, String(max).length));
+}
+/** Project number already written in the file name by the owner ("IACA-001 — …"), if it is still free. */
+function iacaIdFromName(name, rows) {
+  var m = String(name).match(/^(IACA-\d{3,6})(?!\d)/);
+  if (!m) return "";
+  var taken = rows.some(function (r) { return r["Идентификатор"] === m[1]; });
+  if (taken) return "";
+  var props = iacaProps();
+  var n = Number(m[1].slice(5));
+  if (n > (Number(props.getProperty("LAST_ID_NUMBER")) || 0)) props.setProperty("LAST_ID_NUMBER", String(n));
+  return m[1];
 }
 
 /* ---------- main loop ---------- */
@@ -300,11 +311,13 @@ function iacaProcessFile(file, ctx) {
   }
   var text = iacaExtractText(file);
   var a = iacaAnalyze(text, cfg.rates);
+  var ownId = (String(file.getName()).match(/^(IACA-\d{3,6})(?!\d)/) || [])[1] || "";
   var match = iacaFindSameProject(rows, a);
+  if (match && ownId && match["Идентификатор"] !== ownId) match = null; // different numbers = different projects
   if (match) return iacaNewVersion(match, file, a, md5, ctx);
   var row = {
     "№": rows.length + 1,
-    "Идентификатор": iacaNextId(rows),
+    "Идентификатор": iacaIdFromName(file.getName(), rows) || iacaNextId(rows),
     "Название проекта": a.title,
     "Инициатор": a.initiatorName,
     "Тип инициатора": a.initiatorCategory,
@@ -383,7 +396,7 @@ function iacaNewVersion(row, file, a, md5, ctx) {
 /** Final step: rename, move to originals, a copy in each of the 4 filter sections, registry row, site card, log. */
 function iacaComplete(row, file, ctx) {
   var id = row["Идентификатор"];
-  file.setName(id + " — " + iacaSafe(row["Название проекта"]) + iacaExt(file.getName()));
+  if (String(file.getName()).indexOf(id + " ") !== 0) file.setName(id + " — " + iacaSafe(row["Название проекта"]) + iacaExt(file.getName()));
   file.moveTo(iacaFolder("originals"));
   row["Категория по сумме"] = iacaAmountCategory(Number(row["Сумма инвестиций (USD)"]) || 0);
   iacaCopies(row, file);

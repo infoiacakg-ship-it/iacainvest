@@ -20,7 +20,7 @@ function driveSyncCard(x) {
     if (value.length > driveSyncLimits[key]) errors.push(key);
     return value;
   };
-  if (!/^IACA-\d{4,6}$/.test(String(x.iacaId || ""))) errors.push("iacaId");
+  if (!/^IACA-\d{3,6}$/.test(String(x.iacaId || ""))) errors.push("iacaId");
   const card = {
     iacaId: String(x.iacaId || ""),
     title: text("title", true),
