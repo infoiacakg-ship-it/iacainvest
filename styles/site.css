@@ -3316,3 +3316,17 @@ a.contact-channel:hover .contact-channel-value {
 .facts-link:hover {
   color: var(--gold);
 }
+/* Honeypot field: hidden without moving it off-screen (an off-screen offset widened RTL pages) */
+.hp {
+  position: absolute !important;
+  left: auto !important;
+  right: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+.hp input {
+  width: 1px !important;
+}
