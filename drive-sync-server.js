@@ -1,7 +1,7 @@
 // Google Drive project database → site integration.
 // The Apps Script in integrations/google-drive posts one project card per processed document.
 // Cards are stored as unpublished projects ("Ожидает публикации"); an administrator publishes them.
-const driveSyncLimits = { title: 300, summary: 600, body: 20000, initiatorName: 300, locality: 300, documentUrl: 500 };
+const driveSyncLimits = { title: 300, summary: 600, body: 20000, initiatorName: 300, locality: 300, location: 1000, documentUrl: 500 };
 function driveSyncAuthorized(request, env) {
   const secret = String(env.DRIVE_SYNC_SECRET || "");
   const header = request.headers.get("authorization") || "";
@@ -28,6 +28,8 @@ function driveSyncCard(x) {
     body: text("body"),
     initiatorName: text("initiatorName"),
     locality: text("locality"),
+    location: text("location"),
+    financials: Array.isArray(x.financials) ? x.financials : [],
     documentUrl: text("documentUrl"),
     industry: typeof x.industry === "string" ? x.industry : "",
     initiatorType: projectInitiatorTypes.some(([id]) => id === x.initiatorType) ? x.initiatorType : "",
@@ -35,7 +37,10 @@ function driveSyncCard(x) {
     amountUSD: Number(x.amountUSD) || 0,
   };
   if (!Object.hasOwn(projectIndustrySectors, card.industry)) errors.push("industry");
-  if (!card.initiatorType) errors.push("initiatorType");
+  // An initiator type that the passport does not state stays empty (not shown on the site).
+  if (x.initiatorType && !card.initiatorType) errors.push("initiatorType");
+  if (card.financials.length > 12 || card.financials.some((r) => !r || typeof r.label !== "string" || typeof r.value !== "string" || !r.label.trim() || !r.value.trim() || r.label.length > 100 || r.value.length > 500)) errors.push("financials");
+  card.financials = errors.includes("financials") ? [] : card.financials.map((r) => ({ label: r.label.trim(), value: r.value.trim() }));
   if (!(card.amountUSD >= 0 && card.amountUSD <= 1e12)) errors.push("amountUSD");
   if (card.documentUrl && !/^https:\/\/(drive|docs)\.google\.com\//.test(card.documentUrl)) errors.push("documentUrl");
   return { card, errors };
@@ -71,7 +76,9 @@ async function driveSyncAPI(request, env) {
     initiatorType: card.initiatorType,
     initiatorName: card.initiatorName,
     regionId: card.regionId,
-    region: card.locality,
+    region: card.location || card.locality,
+    location: card.location,
+    financials: card.financials,
     locality: card.locality,
     amountUSD: card.amountUSD,
     sourceDocumentUrl: card.documentUrl,
