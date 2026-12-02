@@ -782,13 +782,18 @@ export default {
 
 // Other leaders of the alliance, shown next to the CEO (smaller cards). Data: R2 cms/team.json { members: [{ id, photo, name:{lang}, role:{lang} }] }.
 function teamCards(members, lang) {
-  const list = (members || []).filter((m) => m && mediaUUID(m.photo) && (m.name?.[lang] || m.name?.ru));
+  const list = (members || []).filter((m) => m && (m.name?.[lang] || m.name?.ru));
   if (!list.length) return "";
   return `<ul class="team-list">${list
     .map((m) => {
       const name = m.name[lang] || m.name.en || m.name.ru,
         role = m.role?.[lang] || m.role?.en || m.role?.ru || "";
-      return `<li class="team-member"><span class="team-photo"><img src="/_media/team/${m.photo}" alt="${esc(name + (role ? " — " + role : ""))}" width="320" height="400" loading="lazy" decoding="async"></span><span class="team-text"><span class="team-name">${esc(name)}</span><span class="team-role">${esc(role)}</span></span></li>`;
+      // Without a photo: initials on a navy tile (replaced as soon as a photo is added).
+      const initials = (m.name.ru || name).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+      const photo = mediaUUID(m.photo)
+        ? `<img src="/_media/team/${m.photo}" alt="${esc(name + (role ? " — " + role : ""))}" width="320" height="400" loading="lazy" decoding="async">`
+        : `<span class="team-initials" aria-hidden="true">${esc(initials)}</span>`;
+      return `<li class="team-member"><span class="team-photo">${photo}</span><span class="team-text"><span class="team-name">${esc(name)}</span><span class="team-role">${esc(role)}</span></span></li>`;
     })
     .join("")}</ul>`;
 }
