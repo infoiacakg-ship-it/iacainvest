@@ -115,17 +115,44 @@ async function list(env, kind) {
     }
   }
   // Isolate-level cache: R2 list() returns each object's etag, so only new or changed records are read again.
-  const loaded = await Promise.all(
-      objects.map(async (o) => {
-        const hit = o.etag && recordCache.get(o.key);
-        if (hit && hit.etag === o.etag) return hit.record;
-        const object = await env.BUCKET.get(o.key);
-        const record = object ? rebrandContent(await object.json()) : null;
-        if (record && o.etag) recordCache.set(o.key, { etag: o.etag, record });
-        return record;
-      }),
+  const known = new Map();
+  for (const o of objects) {
+    const hit = o.etag && recordCache.get(o.key);
+    if (hit && hit.etag === o.etag) known.set(o.key, hit.record);
+  }
+  // A cold isolate first reads one snapshot of all records (one storage read instead of one per record:
+  // Cloudflare limits a request to about 1000 storage operations).
+  const snapshotKey = "cache/snapshot-" + kind + ".json";
+  if (known.size < objects.length && objects.every((o) => o.etag)) {
+    const snap = await env.BUCKET.get(snapshotKey).catch(() => null);
+    const items = snap ? (await snap.json().catch(() => ({}))).items || {} : {};
+    for (const o of objects) {
+      const it = items[o.key];
+      if (!known.has(o.key) && it && it.etag === o.etag) {
+        known.set(o.key, it.record);
+        recordCache.set(o.key, { etag: o.etag, record: it.record });
+      }
+    }
+  }
+  const missing = objects.filter((o) => !known.has(o.key));
+  const batch = missing.slice(0, 300); // the rest is picked up by the next requests
+  await Promise.all(
+    batch.map(async (o) => {
+      const object = await env.BUCKET.get(o.key);
+      const record = object ? rebrandContent(await object.json()) : null;
+      if (record) {
+        known.set(o.key, record);
+        if (o.etag) recordCache.set(o.key, { etag: o.etag, record });
+      }
+    }),
   );
-  if (shared) await shared.put(cacheKey, new Response(JSON.stringify(loaded), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } })).catch(() => {});
+  if (batch.length && objects.every((o) => o.etag) && env.BUCKET.put)
+    await env.BUCKET.put(
+      snapshotKey,
+      JSON.stringify({ v: 1, items: Object.fromEntries(objects.filter((o) => known.has(o.key)).map((o) => [o.key, { etag: o.etag, record: known.get(o.key) }])) }),
+    ).catch(() => {});
+  const loaded = objects.map((o) => known.get(o.key) || null);
+  if (shared && missing.length <= batch.length) await shared.put(cacheKey, new Response(JSON.stringify(loaded), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } })).catch(() => {});
   return loaded.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 function localized(x, lang) {
