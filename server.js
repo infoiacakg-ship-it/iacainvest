@@ -199,7 +199,7 @@ function projects(rows, t, lang, settings) {
     .map((x) => {
       const url = "/" + lang + "/projects/" + encodeURIComponent(x.id),
         sector = projectSector(x, settings).label;
-      return `<article class="project-card" data-search="${esc(x.title + " " + x.body + " " + sector + " " + projectNumber(x))}">${mediaCover(x, "projects")}<div class="project-card-body"><div class="project-card-meta">${projectNumber(x) ? `<span class="project-number">${esc(projectNumber(x))}</span>` : ""}<span class="project-sector">${esc(sector || "IACA")}</span>${budgetOf(x.amountUSD) ? `<span class="investment-amount">${money(lang, x.amountUSD)}</span>` : `<span class="investment-amount investment-amount-tbd">${esc(AMOUNT_TBD[lang] || AMOUNT_TBD.en)}</span>`}</div><h3><a href="${url}">${esc(x.title)}</a></h3><p class="project-summary">${esc(x.summary || excerpt(x.body))}</p><a class="text-link" href="${url}">${esc(t.projectDetails)}</a></div></article>`;
+      return `<article class="project-card" data-search="${esc(x.title + " " + (x.summary || "") + " " + sector + " " + projectNumber(x))}">${mediaCover(x, "projects")}<div class="project-card-body"><div class="project-card-meta">${projectNumber(x) ? `<span class="project-number">${esc(projectNumber(x))}</span>` : ""}<span class="project-sector">${esc(sector || "IACA")}</span>${budgetOf(x.amountUSD) ? `<span class="investment-amount">${money(lang, x.amountUSD)}</span>` : `<span class="investment-amount investment-amount-tbd">${esc(AMOUNT_TBD[lang] || AMOUNT_TBD.en)}</span>`}</div><h3><a href="${url}">${esc(x.title)}</a></h3><p class="project-summary">${esc(x.summary || excerpt(x.body))}</p><a class="text-link" href="${url}">${esc(t.projectDetails)}</a></div></article>`;
     })
     .join("")}</div>`;
 }
@@ -209,11 +209,11 @@ const AMOUNT_TBD = { ru: "Сумма уточняется", en: "Amount to be co
 const OPEN_FOR_INVESTMENT = { ru: "Открыт для инвестиций", en: "Open for investment", zh: "开放投资", tr: "Yatırıma açık", ar: "متاح للاستثمار", ky: "Инвестиция үчүн ачык" };
 const PASSPORT_ILLUSTRATION = { ru: "Иллюстрация из паспорта проекта", en: "Illustration from the project passport", zh: "项目护照中的插图", tr: "Proje pasaportundan görsel", ar: "صورة من جواز المشروع", ky: "Долбоордун паспортунан сүрөт" };
 // Icons for the project page section cards (by the section headings used in project passports).
-const PROJECT_SECTION_ICONS = { "Цель проекта": "target", "Анализ рынка": "chart", "Юнит-экономика": "calc", "Структура финансирования": "coins", "План реализации": "steps", "Ожидаемый социальный эффект": "people" };
+const PROJECT_SECTION_ICONS = { "Project goal": "target", "Долбоордун максаты": "target", "项目目标": "target", "Projenin amacı": "target", "هدف المشروع": "target", "Цель проекта": "target", "Анализ рынка": "chart", "Юнит-экономика": "calc", "Структура финансирования": "coins", "План реализации": "steps", "Ожидаемый социальный эффект": "people" };
 const PROJECT_HIDDEN_SECTIONS = new Set(["Юнит-экономика", "План реализации", "Анализ рынка", "Структура финансирования", "Ожидаемый социальный эффект"]);
 const projectCards = (html) => html.replace(/<div class="rich-card"><h3>([^<]*)<\/h3>[\s\S]*?(?=<div class="rich-card">|$)/g, (m, title) => (PROJECT_HIDDEN_SECTIONS.has(title.trim()) ? "" : m)).replace(/<div class="rich-card"><h3>([^<]*)<\/h3>/g, (m, title) => (PROJECT_SECTION_ICONS[title] ? `<div class="rich-card" data-icon="${PROJECT_SECTION_ICONS[title]}"><h3>${title}</h3>` : m));
 const PROJECT_ID_LABEL = { ru: "Идентификационный номер проекта", en: "Project ID number", zh: "项目识别编号", tr: "Proje kimlik numarası", ar: "رقم تعريف المشروع", ky: "Долбоордун идентификациялык номери" };
-function projectPage(record, t, lang, settings, requestType = "") {
+function projectPage(record, t, lang, settings, requestType = "", related = []) {
   const amount = money(lang, record.amountUSD),
     firstImage = record.media?.find((m) => m.type.startsWith("image/")),
     imageCount = (record.media || []).filter((m) => m.type.startsWith("image/")).length,
@@ -222,7 +222,7 @@ function projectPage(record, t, lang, settings, requestType = "") {
     pairs = (rows) => rows.map((row) => `<div><dt>${esc(row.label)}</dt><dd>${esc(row.value)}</dd></div>`).join("");
   return (
     `<section class="page-head project-head"><div class="wrap"><a class="back-link" href="/${lang}/projects">${esc(t.backToProjects)}</a><div class="eyebrow">${esc(sector)}</div>${projectNumber(record) ? `<div class="project-number"><span class="project-number-label">${esc(PROJECT_ID_LABEL[lang] || PROJECT_ID_LABEL.en)}</span><span class="project-number-id">${esc(record.iacaId)}</span></div>` : ""}<h1>${esc(record.title)}</h1>${record.summary ? `<p class="lead">${esc(record.summary)}</p>` : ""}</div></section>` +
-    `<section class="section project-detail-section"><div class="wrap project-detail-layout"><div class="project-main-column">${firstImage ? `<figure class="project-hero-media">${mediaCover(record, "projects")}<span class="project-hero-badge">${esc(OPEN_FOR_INVESTMENT[lang] || OPEN_FOR_INVESTMENT.en)}</span>${imageCount > 1 ? `<span class="project-hero-count">1 / ${imageCount}</span>` : ""}<figcaption>${esc(PASSPORT_ILLUSTRATION[lang] || PASSPORT_ILLUSTRATION.en)}</figcaption></figure>` : ""}<article class="project-block project-block-cards prose"><h2 data-icon="doc">${esc(t.projectDescription)}</h2>${projectCards(richText(record.body, { pairs: true, cards: true }))}</article>${record.financials?.length ? `<section class="project-block" data-icon="coins"><h2>${esc(t.projectFinancials)}</h2><div class="project-figures">${record.financials.map((row) => `<div class="project-figure"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>`).join("")}</div></section>` : ""}${record.participation ? `<section class="project-block prose" data-icon="people"><h2>${esc(t.projectParticipation)}</h2>${richText(record.participation)}</section>` : ""}${record.parameters?.length ? `<section class="project-block" data-icon="list"><h2>${esc(t.projectParameters)}</h2><dl class="text-pairs">${pairs(record.parameters)}</dl></section>` : ""}${publicPlace(record, lang) ? `<section class="project-block project-location prose" data-icon="pin"><h2>${esc(t.projectLocation)}</h2><p>${esc(publicPlace(record, lang))}</p></section>` : ""}${media ? `<section class="project-block" data-icon="image"><h2>${esc(t.projectMaterials)}</h2>${media}</section>` : ""}</div><aside class="project-sidebar"><div class="project-side-card"><dl class="project-facts"><div><dt>${esc(t.investmentLabel)}</dt>${Number(record.amountUSD) > 0 ? `<dd class="project-facts-amount">${amount}</dd>` : `<dd>${esc(AMOUNT_TBD[lang] || AMOUNT_TBD.en)}</dd>`}</div>${publicPlace(record, lang) ? `<div><dt>${esc(t.projectRegion)}</dt><dd>${esc(publicPlace(record, lang))}</dd></div>` : ""}<div><dt>${esc(t.sectorLabel)}</dt><dd>${esc(sector)}</dd></div>${record.stage ? `<div><dt>${esc(t.projectStage)}</dt><dd>${esc(t.projectStages[record.stage] || record.stage)}</dd></div>` : ""}</dl><div class="project-side-actions">${button("#project-enquiry", t.projectDiscuss)}${button("?request=presentation#project-enquiry", t.presentationRequest, "secondary")}</div></div><div class="project-partner"><strong>${esc(t.projectCoordination)}</strong><p>${esc(t.projectEnquiryText)}</p><a class="project-partner-link" href="#project-enquiry">${esc(t.projectDiscuss)}<span aria-hidden="true">→</span></a></div></aside></div></section><section class="section section-alt project-enquiry" id="project-enquiry"><div class="wrap form-layout"><div class="form-intro"><h2>${esc(t.projectEnquiryTitle)}</h2><p>${esc(t.projectEnquiryText)}</p><p class="small-note">${esc(t.formDesc)}</p></div>${form(t, lang, "investor", requestType === "presentation" ? t.presentationRequest : "", record)}</div></section>`
+    `<section class="section project-detail-section"><div class="wrap project-detail-layout"><div class="project-main-column">${firstImage ? `<figure class="project-hero-media">${mediaCover(record, "projects").replace('loading="lazy"', 'fetchpriority="high"')}<span class="project-hero-badge">${esc(OPEN_FOR_INVESTMENT[lang] || OPEN_FOR_INVESTMENT.en)}</span>${imageCount > 1 ? `<span class="project-hero-count">1 / ${imageCount}</span>` : ""}<figcaption>${esc(PASSPORT_ILLUSTRATION[lang] || PASSPORT_ILLUSTRATION.en)}</figcaption></figure>` : ""}<article class="project-block project-block-cards prose"><h2 data-icon="doc">${esc(t.projectDescription)}</h2>${projectCards(richText(record.body, { pairs: true, cards: true }))}</article>${record.financials?.length ? `<section class="project-block" data-icon="coins"><h2>${esc(t.projectFinancials)}</h2><div class="project-figures">${record.financials.map((row) => `<div class="project-figure"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>`).join("")}</div></section>` : ""}${record.participation ? `<section class="project-block prose" data-icon="people"><h2>${esc(t.projectParticipation)}</h2>${richText(record.participation)}</section>` : ""}${record.parameters?.length ? `<section class="project-block" data-icon="list"><h2>${esc(t.projectParameters)}</h2><dl class="text-pairs">${pairs(record.parameters)}</dl></section>` : ""}${publicPlace(record, lang) ? `<section class="project-block project-location prose" data-icon="pin"><h2>${esc(t.projectLocation)}</h2><p>${esc(publicPlace(record, lang))}</p></section>` : ""}${media ? `<section class="project-block" data-icon="image"><h2>${esc(t.projectMaterials)}</h2>${media}</section>` : ""}</div><aside class="project-sidebar"><div class="project-side-card"><dl class="project-facts"><div><dt>${esc(t.investmentLabel)}</dt>${Number(record.amountUSD) > 0 ? `<dd class="project-facts-amount">${amount}</dd>` : `<dd>${esc(AMOUNT_TBD[lang] || AMOUNT_TBD.en)}</dd>`}</div>${publicPlace(record, lang) ? `<div><dt>${esc(t.projectRegion)}</dt><dd>${esc(publicPlace(record, lang))}</dd></div>` : ""}<div><dt>${esc(t.sectorLabel)}</dt><dd>${esc(sector)}</dd></div>${record.stage ? `<div><dt>${esc(t.projectStage)}</dt><dd>${esc(t.projectStages[record.stage] || record.stage)}</dd></div>` : ""}</dl><div class="project-side-actions">${button("#project-enquiry", t.projectDiscuss)}${button("?request=presentation#project-enquiry", t.presentationRequest, "secondary")}</div></div><div class="project-partner"><strong>${esc(t.projectCoordination)}</strong><p>${esc(t.projectEnquiryText)}</p><a class="project-partner-link" href="#project-enquiry">${esc(t.projectDiscuss)}<span aria-hidden="true">→</span></a></div></aside></div></section>${related.length ? `<section class="section project-related"><div class="wrap"><h2>${esc(((SEO_TEXT[lang] || SEO_TEXT.en).related).replace("{sector}", projectSector(record, settings).label))}</h2>${projects(related, t, lang, settings)}</div></section>` : ""}<section class="section section-alt project-enquiry" id="project-enquiry"><div class="wrap form-layout"><div class="form-intro"><h2>${esc(t.projectEnquiryTitle)}</h2><p>${esc(t.projectEnquiryText)}</p><p class="small-note">${esc(t.formDesc)}</p></div>${form(t, lang, "investor", requestType === "presentation" ? t.presentationRequest : "", record)}</div></section>`
   );
 }
 function services(t, lang) {
@@ -314,19 +314,37 @@ async function page(request, env) {
     parts = u.pathname.split("/").filter(Boolean),
     lang = langs.includes(parts[0]) ? parts[0] : "ru",
     route = parts[1] || "",
-    t = await cmsLocale(env, lang),
-    settings = await cmsSettings(env),
     base = "/" + lang;
+  // Independent storage reads run in parallel (faster first byte).
+  const [t, settings, allProjects, allPages, allNews] = await Promise.all([
+    cmsLocale(env, lang),
+    cmsSettings(env),
+    list(env, "projects"),
+    list(env, "pages"),
+    list(env, "news"),
+  ]);
+  let status = parts.length && !langs.includes(parts[0]) ? 404 : 200;
+  const seo = { crumbs: [], project: null, image: "", items: [], meta: null };
   t.intakeEnabled = !!(env.BUCKET && env.INTAKE_ENABLED === "true" && (env.ADMIN_USER_IDS || (await cmsOwner(env))));
   t.publicContacts = settings.contacts;
   const whatsappQuickLink = route === "admin" ? "" : whatsappQuickAccess(settings, t);
   let body = "",
     title = t.footerText,
     type = route === "entrepreneurs" ? "entrepreneur" : route === "investors" ? "investor" : "contact";
-  const pr = (await list(env, "projects")).filter((x) => localized(x, lang) && x.published !== false);
-  const customPages = (await list(env, "pages")).filter((x) => localized(x, lang) && x.published !== false);
-  const news = (await list(env, "news")).filter((x) => localized(x, lang) && x.published !== false);
-  if (!route) {
+  const pr = allProjects.filter((x) => localized(x, lang) && x.published !== false);
+  const customPages = allPages.filter((x) => localized(x, lang) && x.published !== false);
+  const news = allNews.filter((x) => localized(x, lang) && x.published !== false);
+  const S = SEO_TEXT[lang] || SEO_TEXT.en;
+  const home = { name: S.home_crumb, url: u.origin + base };
+  const notFound = () => {
+    status = 404;
+    title = S.notFound[0];
+    body =
+      intro("404", S.notFound[0], S.notFound[1]) +
+      `<section class="section"><div class="wrap"><p><a class="btn primary" href="${base}">${esc(S.notFound[2])}</a> <a class="btn secondary" href="${base}/projects">${esc(S.notFound[3])}</a></p></div></section>`;
+  };
+  if (status === 404) notFound();
+  else if (!route) {
     title = "IACA — " + t.footerText;
     body = homepage(t, lang, pr, news, settings);
   } else if (["investors", "entrepreneurs", "contacts"].includes(route)) {
@@ -349,11 +367,35 @@ async function page(request, env) {
       intro(t.nav[4], t.servicesTitle, t.servicesIntro) +
       `<section class="section"><div class="wrap">${services(t, lang)}</div></section>`;
   } else if (route === "projects" && parts[2]) {
-    const record = pr.find((p) => p.id === parts[2]);
-    if (!record || parts.length !== 3) return new Response("Not found", { status: 404 });
-    title = record.title;
-    type = "investor";
-    body = projectPage(record, t, lang, settings, u.searchParams.get("request"));
+    // The same project in another language shares the IACA number: /en/projects/<ru id> opens the English card.
+    const linked = allProjects.find((p) => p.id === parts[2]);
+    const record = pr.find((p) => p.id === parts[2]) || (linked?.iacaId ? pr.find((p) => p.iacaId === linked.iacaId) : undefined);
+    if (!record || parts.length !== 3) notFound();
+    else {
+      title = record.title;
+      type = "investor";
+      const related = pr.filter((p) => p.id !== record.id && projectSector(p, settings).id === projectSector(record, settings).id).slice(0, 3);
+      body = projectPage(record, t, lang, settings, u.searchParams.get("request"), related);
+      const sector = projectSector(record, settings).label,
+        place = publicPlace(record, lang),
+        amount = Number(record.amountUSD) > 0 ? money(lang, record.amountUSD) : "";
+      seo.meta = seoProjectMeta(record, lang, { sector, place, amount });
+      const cover = record.media?.find((m) => m.type.startsWith("image/"));
+      seo.image = cover ? `${u.origin}/_media/projects/${record.id}/${cover.id}` : "";
+      seo.crumbs = [home, { name: S.projects_crumb, url: u.origin + base + "/projects" }, { name: record.title, url: u.origin + base + "/projects/" + record.id }];
+      seo.path = base + "/projects/" + record.id;
+      seo.alternates = allProjects
+        .filter((p) => p.published !== false && (p.id === record.id || (record.iacaId && p.iacaId === record.iacaId)) && langs.includes(p.lang))
+        .map((p) => [p.lang, u.origin + "/" + p.lang + "/projects/" + p.id]);
+      seo.project = {
+        "@type": "Thing",
+        name: record.title,
+        description: seo.meta.description,
+        ...(record.iacaId ? { identifier: record.iacaId } : {}),
+        ...(seo.image ? { image: seo.image } : {}),
+        ...(place ? { location: place } : {}),
+      };
+    }
   } else if (route === "projects") {
     title = t.projectsTitle;
     const selected = budgetKeys.includes(u.searchParams.get("budget")) ? u.searchParams.get("budget") : "";
@@ -376,6 +418,7 @@ async function page(request, env) {
             .toLocaleLowerCase()
             .includes(q.toLocaleLowerCase())),
     );
+    seo.items = filtered.map((p) => ({ url: u.origin + base + "/projects/" + p.id, name: p.title }));
     body =
       intro(t.budgetTitle, title, t.projectsText) +
       `<section class="section catalog"><div class="wrap"><div class="catalog-controls"><div class="catalog-ranges"><h2 class="control-title">${esc(t.budgetTitle)}</h2>${budgetNavigation(sectorRows, t, lang, selected, sector, q, { region, initiator })}<p class="small-note">${esc(t.currencyNote)}</p></div><form class="project-filters" id="project-filters" method="get" action="${base}/projects"><h2 class="control-title">${esc(t.search)}</h2>${selected ? `<input type="hidden" name="budget" value="${selected}">` : ""}<div class="field"><label for="sector-filter">${esc(t.sectorLabel)}</label><select id="sector-filter" name="sector"><option value="">${esc(t.allSectors)}</option>${options.map((o) => `<option value="${esc(o.id)}" ${o.id === sector ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div><div class="field"><label for="region-filter">${esc(t.projectRegion)}</label><select id="region-filter" name="region"><option value="">${esc(t.allRegions)}</option>${projectRegions.map(([id, labels]) => `<option value="${id}" ${id === region ? "selected" : ""}>${esc(labels[lang] || labels.en)}</option>`).join("")}</select></div><div class="field"><label for="search">${esc(t.search)}</label><input id="search" name="q" type="search" maxlength="160" value="${esc(q)}"></div><div class="filter-actions"><button class="btn primary" type="submit">${esc(t.applyFilters)}</button>${selected || sector || q || region || initiator ? `<a class="text-link" href="${base}/projects">${esc(t.resetFilters)}</a>` : ""}</div></form></div><div class="catalog-results"><h2 class="results-title">${esc(selected ? t.budgetFolders[budgetKeys.indexOf(selected)] : t.allProjects)} <span>${filtered.length}</span></h2>${filtered.length ? projects(filtered, t, lang, settings) : selected || sector || q || region || initiator ? `<div class="empty"><p>${esc(t.emptyFilters)}</p></div>` : empty(t, lang)}<p id="noresults" class="empty" hidden>${esc(t.noResults)}</p></div></div></section>`;
@@ -400,7 +443,7 @@ async function page(request, env) {
     body =
       intro("IACA", record.title, "") +
       `<section class="section"><article class="wrap narrow prose">${richText(record.body)}${mediaGallery(record, "pages", t)}</article></section>`;
-  } else return new Response("Not found", { status: 404 });
+  } else notFound();
   const query = new URLSearchParams();
   for (const key of ["budget", "service", "project", "sector", "region", "initiator", "q"]) {
     const value = u.searchParams.get(key);
@@ -434,19 +477,29 @@ async function page(request, env) {
   const footer = `<footer class="site-footer${whatsappQuickLink ? " footer-has-whatsapp" : ""}"><div class="wrap"><div class="footer-grid"><div class="footer-brand">${logo.replace("LANG", lang).replace("logo-text-navy.png", "logo-text-white.png")}<p>${esc(t.footerText)}</p><p class="footer-legal">${esc(t.legalText)}</p></div><nav class="footer-col" aria-label="${esc(t.navigationLabel)}"><ul>${footerNav}<li><a href="${base}/contacts">${esc(t.contactsTitle)}</a></li></ul></nav><div class="footer-col"><h2 class="footer-title">${esc(t.contactsTitle)}</h2>${cmsContactPanel(settings, t)}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} IACA</span><p>${esc(t.disclaimer)}</p><div class="footer-links"><a href="${base}/privacy">${esc(t.privacy)}</a><a href="${base}/admin">${esc(t.admin)}</a></div></div></div></footer>`;
   const nonce = authRandom(16);
   const projectDetail = route === "projects" && parts[2];
-  const canonical =
-    u.origin + base + (route ? "/" + route : "") + (projectDetail ? "/" + encodeURIComponent(parts[2]) : "");
-  const seo = `<link rel="canonical" href="${canonical}">${langs
-    .filter((l) => !projectDetail || l === lang)
-    .map(
-      (l) =>
-        `<link rel="alternate" hreflang="${l}" href="${u.origin}/${l}${route ? "/" + route : ""}${projectDetail ? "/" + encodeURIComponent(parts[2]) : ""}">`,
-    )
-    .join(
-      "",
-    )}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(t.intro)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}">${route === "admin" ? '<meta name="robots" content="noindex,nofollow">' : ""}<script type="application/ld+json" nonce="${nonce}">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Investment Alliance of Central Asia", alternateName: "IACA", url: u.origin, areaServed: [{ "@type": "Country", name: "Kyrgyzstan" }] }).replace(/</g, "\\u003c")}</script>`;
+  if (!seo.meta && status !== 404) {
+    const known = ["", "projects", "investors", "entrepreneurs", "services", "media", "contacts", "privacy"];
+    if (known.includes(route) && !projectDetail) seo.meta = seoPageMeta(route || "home", lang, { n: pr.length });
+    if (route && !projectDetail) seo.crumbs = [home, { name: title, url: u.origin + base + "/" + route }];
+  }
+  const pageTitle = seo.meta?.title || title,
+    pageDescription = seo.meta?.description || t.intro;
+  const canonical = u.origin + (seo.path || base + (route ? "/" + route : "") + (projectDetail ? "/" + encodeURIComponent(parts[2]) : ""));
+  const alternates = seo.alternates || langs.map((l) => [l, u.origin + "/" + l + (route ? "/" + route : "")]);
+  const xDefault = (alternates.find(([l]) => l === "en") || alternates.find(([l]) => l === "ru") || [])[1];
+  const ogImage = seo.image || u.origin + "/favicon.png";
+  const noindex = route === "admin" || status === 404;
+  const seoHead =
+    `<link rel="canonical" href="${esc(canonical)}">` +
+    (noindex ? "" : alternates.map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${esc(href)}">`).join("") + (xDefault ? `<link rel="alternate" hreflang="x-default" href="${esc(xDefault)}">` : "")) +
+    `<link rel="apple-touch-icon" href="/favicon.png"><meta property="og:site_name" content="IACA — Investment Alliance of Central Asia"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDescription)}"><meta property="og:type" content="${projectDetail ? "article" : "website"}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(ogImage)}"><meta property="og:locale" content="${{ ru: "ru_RU", ky: "ky_KG", en: "en_US", zh: "zh_CN", tr: "tr_TR", ar: "ar_AR" }[lang]}"><meta name="twitter:card" content="${seo.image ? "summary_large_image" : "summary"}">` +
+    (noindex ? '<meta name="robots" content="noindex,nofollow">' : "") +
+    (status === 404 || route === "admin"
+      ? ""
+      : seoStructuredData({ origin: u.origin, lang, route, canonical, title: pageTitle, description: pageDescription, crumbs: seo.crumbs, project: seo.project, image: seo.image, items: seo.items, settings }).replace("__NONCE_PLACEHOLDER__", nonce));
   const initial = JSON.stringify({
-    t,
+    // Public pages need only the few form messages; the admin panel gets the full dictionary.
+    t: route === "admin" ? t : Object.fromEntries(["contactHint", "preferredHint", "tooManyRequests", "sent", "failed"].map((k) => [k, t[k]])),
     lang,
     type,
     suffix,
@@ -456,18 +509,19 @@ async function page(request, env) {
     NONCE: nonce,
     LANG: lang,
     DIR: lang === "ar" ? "rtl" : "ltr",
-    TITLE: esc(title),
-    DESC: esc(t.intro),
+    TITLE: esc(pageTitle),
+    DESC: esc(pageDescription),
     SEO:
-      seo +
+      seoHead +
       `<style>:root{--navy:${settings.theme.navy};--gold:${settings.theme.gold};--paper:${settings.theme.paper}}</style>`,
     BODY: header + "<main>" + body + "</main>" + cta + footer + whatsappQuickLink,
     INITIAL: initial,
-    SCRIPT: CLIENT,
+    SCRIPT: route === "admin" ? CLIENT : CLIENT_PUBLIC,
   };
   return new Response(
     TEMPLATE.replace(/__(LANG|DIR|TITLE|DESC|SEO|BODY|INITIAL|SCRIPT|NONCE)__/g, (_match, key) => tokens[key]),
     {
+      status,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "no-store",

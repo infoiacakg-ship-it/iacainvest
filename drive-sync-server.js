@@ -59,10 +59,12 @@ function driveSyncCard(x) {
     initiatorType: projectInitiatorTypes.some(([id]) => id === x.initiatorType) ? x.initiatorType : "",
     regionId: projectRegions.some(([id]) => id === x.regionId) ? x.regionId : "",
     amountUSD: Number(x.amountUSD) || 0,
+    lang: ["ru", "ky", "en", "zh", "tr", "ar"].includes(x.lang) ? x.lang : "ru",
   };
   if (!Object.hasOwn(projectIndustrySectors, card.industry)) errors.push("industry");
   // An initiator type that the passport does not state stays empty (not shown on the site).
   if (x.initiatorType && !card.initiatorType) errors.push("initiatorType");
+  if (x.lang !== undefined && x.lang !== card.lang) errors.push("lang");
   if (card.financials.length > 12 || card.financials.some((r) => !r || typeof r.label !== "string" || typeof r.value !== "string" || !r.label.trim() || !r.value.trim() || r.label.length > 100 || r.value.length > 500)) errors.push("financials");
   card.financials = errors.includes("financials") ? [] : card.financials.map((r) => ({ label: r.label.trim(), value: r.value.trim() }));
   if (!(card.amountUSD >= 0 && card.amountUSD <= 1e12)) errors.push("amountUSD");
@@ -74,7 +76,7 @@ async function driveSyncAPI(request, env) {
   if (!driveSyncAuthorized(request, env)) return json({ error: "Unauthorized" }, 401);
   if (request.method === "GET") {
     const rows = (await list(env, "projects")).filter((p) => p.iacaId);
-    return json({ projects: rows.map((p) => ({ iacaId: p.iacaId, id: p.id, published: p.published !== false, reviewStatus: p.reviewStatus || "" })) });
+    return json({ projects: rows.map((p) => ({ iacaId: p.iacaId, lang: p.lang || "ru", id: p.id, published: p.published !== false, reviewStatus: p.reviewStatus || "" })) });
   }
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   let x;
@@ -87,10 +89,13 @@ async function driveSyncAPI(request, env) {
   const photos = driveSyncImages(x || {});
   if (photos.error) errors.push("images");
   if (errors.length) return json({ error: "Invalid fields", fields: [...new Set(errors)] }, 400);
-  const existing = (await list(env, "projects")).find((p) => p.iacaId === card.iacaId);
+  const all = await list(env, "projects");
+  const existing = all.find((p) => p.iacaId === card.iacaId && (p.lang || "ru") === card.lang);
+  // A translation reuses the photos of the Russian card with the same IACA number.
+  const original = card.lang === "ru" ? null : all.find((p) => p.iacaId === card.iacaId && (p.lang || "ru") === "ru");
   const now = new Date().toISOString();
   const record = {
-    ...(existing || { id: crypto.randomUUID(), media: [], createdAt: now, published: false, lang: "ru", stage: "", financials: [], parameters: [], participation: "", location: "" }),
+    ...(existing || { id: crypto.randomUUID(), media: original ? original.media || [] : [], createdAt: now, published: false, lang: card.lang, stage: "", financials: [], parameters: [], participation: "", location: "" }),
     iacaId: card.iacaId,
     source: "google-drive",
     title: card.title,

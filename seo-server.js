@@ -1,0 +1,159 @@
+// SEO: page titles/descriptions per language, project-page metadata, structured data (schema.org) and helpers.
+// Texts are written for people first; they name the topics the site really covers (no keyword stuffing).
+const SEO_TEXT = {
+  ru: {
+    home: ["Инвестиции в Кыргызстане и Центральной Азии — IACA", "IACA — Инвестиционный альянс Центральной Азии. Инвестиционные проекты Кыргызстана, привлечение инвестиций и сопровождение инвесторов: каталог проектов, оценка, переговоры."],
+    projects: ["Инвестиционные проекты Кыргызстана — каталог | IACA", "Каталог инвестиционных проектов Кыргызстана: {n} проектов в энергетике, АПК, туризме, промышленности и логистике. Фильтры по отрасли, региону и объёму инвестиций."],
+    investors: ["Инвестиции в Кыргызстан: возможности для инвесторов | IACA", "Инвестиционные возможности Кыргызстана для иностранных инвесторов: отрасли, проекты, подготовка сделок и сопровождение переговоров. Местный партнёр — IACA."],
+    entrepreneurs: ["Привлечение инвестиций в проекты Кыргызстана | IACA", "Подготовка бизнес-проектов Кыргызстана к привлечению инвестиций: паспорт проекта, финансовая модель, презентация, поиск инвестора и переговоры."],
+    services: ["Сопровождение инвесторов в Кыргызстане — услуги | IACA", "Услуги IACA: сопровождение инвесторов и инвестиционных проектов в Кыргызстане и Центральной Азии — анализ, документы, переговоры, сопровождение этапов."],
+    media: ["Новости и аналитика: инвестиции в Центральной Азии | IACA", "Новости и аналитика IACA об инвестициях в Кыргызстане и Центральной Азии: проекты, отрасли, инвестиционный климат."],
+    contacts: ["Контакты — IACA, Инвестиционный альянс Центральной Азии", "Свяжитесь с IACA: обсудить инвестиционный проект в Кыргызстане, запросить презентацию проекта или консультацию по инвестициям."],
+    privacy: ["Политика конфиденциальности | IACA", "Как IACA обрабатывает и защищает персональные данные, отправленные через сайт iacainvest.com."],
+    project: ["{title} — инвестиционный проект, {place} | IACA", "{title} — инвестиционный проект в Кыргызстане. Отрасль: {sector}. Регион: {place}. Объём инвестиций: {amount}. № {id}. {summary}"],
+    projectShort: "{title} — инвестпроект | IACA",
+    home_crumb: "Главная", projects_crumb: "Инвестиционные проекты", related: "Другие проекты отрасли «{sector}»", tbd: "сумма уточняется",
+    notFound: ["Страница не найдена", "Такой страницы нет. Возможно, адрес изменился или проект снят с публикации.", "На главную", "Все инвестиционные проекты"],
+    country: "Кыргызстан",
+  },
+  en: {
+    home: ["Investment in Kyrgyzstan & Central Asia — IACA", "IACA, the Investment Alliance of Central Asia: investment projects in Kyrgyzstan, capital raising and investor support — a project catalog, assessment and negotiations."],
+    projects: ["Investment Projects in Kyrgyzstan — Catalog | IACA", "Catalog of {n} investment projects in Kyrgyzstan: energy, agribusiness, tourism, industry and logistics. Filter by sector, region and investment size."],
+    investors: ["Invest in Kyrgyzstan: Investment Opportunities | IACA", "Investment opportunities in Kyrgyzstan for foreign investors: sectors, projects, deal preparation and support in negotiations. Your local partner — IACA."],
+    entrepreneurs: ["Raise Investment for Projects in Kyrgyzstan | IACA", "Preparing business projects in Kyrgyzstan to attract investment: project passport, financial model, presentation, investor search and negotiations."],
+    services: ["Investor Support Services in Kyrgyzstan | IACA", "IACA services: support for investors and investment projects in Kyrgyzstan and Central Asia — analysis, documents, negotiations and project stages."],
+    media: ["News & Insights: Investing in Central Asia | IACA", "IACA news and insights on investment in Kyrgyzstan and Central Asia: projects, sectors and the investment climate."],
+    contacts: ["Contact IACA — Investment Alliance of Central Asia", "Contact IACA to discuss an investment project in Kyrgyzstan, request a project presentation or get advice on investing."],
+    privacy: ["Privacy Policy | IACA", "How IACA processes and protects personal data submitted through iacainvest.com."],
+    project: ["{title} — Investment Project in {place} | IACA", "{title}: investment opportunity in Kyrgyzstan. Sector: {sector}. Region: {place}. Investment: {amount}. ID {id}. {summary}"],
+    projectShort: "{title} — Investment Project | IACA",
+    home_crumb: "Home", projects_crumb: "Investment projects", related: "More {sector} projects", tbd: "to be confirmed",
+    notFound: ["Page not found", "This page does not exist. The address may have changed or the project is no longer published.", "Home page", "All investment projects"],
+    country: "Kyrgyzstan",
+  },
+  zh: {
+    home: ["吉尔吉斯斯坦及中亚投资 — IACA 中亚投资联盟", "IACA 中亚投资联盟：吉尔吉斯斯坦投资项目、项目融资与投资者服务——项目目录、项目评估与商务谈判支持。"],
+    projects: ["吉尔吉斯斯坦投资项目目录 | IACA", "吉尔吉斯斯坦 {n} 个投资项目：能源、农业、旅游、工业与物流。可按行业、地区和投资规模筛选。"],
+    investors: ["投资吉尔吉斯斯坦：投资机会 | IACA", "面向外国投资者的吉尔吉斯斯坦投资机会：重点行业、投资项目、交易准备与谈判支持。IACA 是您的本地合作伙伴。"],
+    entrepreneurs: ["吉尔吉斯斯坦项目招商引资 | IACA", "帮助吉尔吉斯斯坦企业项目吸引投资：项目简介、财务模型、项目推介、寻找投资者与谈判。"],
+    services: ["吉尔吉斯斯坦投资者服务 | IACA", "IACA 服务：为吉尔吉斯斯坦及中亚的投资者和投资项目提供支持——分析、文件准备、谈判与项目推进。"],
+    media: ["中亚投资新闻与分析 | IACA", "IACA 关于吉尔吉斯斯坦及中亚投资的新闻与分析：项目、行业与投资环境。"],
+    contacts: ["联系 IACA 中亚投资联盟", "联系 IACA：洽谈吉尔吉斯斯坦投资项目、索取项目介绍或咨询投资事宜。"],
+    privacy: ["隐私政策 | IACA", "IACA 如何处理和保护通过 iacainvest.com 提交的个人数据。"],
+    project: ["{title} — 吉尔吉斯斯坦投资项目（{place}）| IACA", "{title}：吉尔吉斯斯坦投资项目。行业：{sector}。地区：{place}。投资额：{amount}。编号 {id}。{summary}"],
+    projectShort: "{title} — 吉尔吉斯斯坦投资项目 | IACA",
+    home_crumb: "首页", projects_crumb: "投资项目", related: "{sector} 行业的其他项目", tbd: "金额待定",
+    notFound: ["页面未找到", "该页面不存在。地址可能已更改，或项目已不再发布。", "返回首页", "全部投资项目"],
+    country: "吉尔吉斯斯坦",
+  },
+  tr: {
+    home: ["Kırgızistan ve Orta Asya'da Yatırım — IACA", "IACA, Orta Asya Yatırım İttifakı: Kırgızistan'da yatırım projeleri, yatırım çekme ve yatırımcı desteği — proje kataloğu, değerlendirme ve müzakereler."],
+    projects: ["Kırgızistan Yatırım Projeleri Kataloğu | IACA", "Kırgızistan'da {n} yatırım projesi: enerji, tarım, turizm, sanayi ve lojistik. Sektöre, bölgeye ve yatırım tutarına göre filtreleyin."],
+    investors: ["Kırgızistan'a Yatırım: Yatırım Fırsatları | IACA", "Yabancı yatırımcılar için Kırgızistan'daki yatırım fırsatları: sektörler, projeler, anlaşma hazırlığı ve müzakere desteği. Yerel ortağınız IACA."],
+    entrepreneurs: ["Kırgızistan'daki Projelere Yatırım Çekme | IACA", "Kırgızistan'daki iş projelerini yatırıma hazırlama: proje pasaportu, finansal model, sunum, yatırımcı arayışı ve müzakereler."],
+    services: ["Kırgızistan'da Yatırımcı Destek Hizmetleri | IACA", "IACA hizmetleri: Kırgızistan ve Orta Asya'daki yatırımcılara ve yatırım projelerine destek — analiz, belgeler, müzakereler ve proje aşamaları."],
+    media: ["Orta Asya'da Yatırım: Haberler ve Analizler | IACA", "Kırgızistan ve Orta Asya'daki yatırımlar hakkında IACA haberleri ve analizleri: projeler, sektörler ve yatırım ortamı."],
+    contacts: ["İletişim — IACA Orta Asya Yatırım İttifakı", "Kırgızistan'daki bir yatırım projesini görüşmek, proje sunumu istemek veya yatırım danışmanlığı almak için IACA ile iletişime geçin."],
+    privacy: ["Gizlilik Politikası | IACA", "IACA'nın iacainvest.com üzerinden gönderilen kişisel verileri nasıl işlediği ve koruduğu."],
+    project: ["{title} — {place} Yatırım Projesi | IACA", "{title}: Kırgızistan'da yatırım fırsatı. Sektör: {sector}. Bölge: {place}. Yatırım: {amount}. No {id}. {summary}"],
+    projectShort: "{title} — Yatırım Projesi | IACA",
+    home_crumb: "Ana sayfa", projects_crumb: "Yatırım projeleri", related: "{sector} sektöründeki diğer projeler", tbd: "netleştiriliyor",
+    notFound: ["Sayfa bulunamadı", "Bu sayfa mevcut değil. Adres değişmiş veya proje artık yayında olmayabilir.", "Ana sayfa", "Tüm yatırım projeleri"],
+    country: "Kırgızistan",
+  },
+  ky: {
+    home: ["Кыргызстандагы жана Борбордук Азиядагы инвестициялар — IACA", "IACA — Борбордук Азиянын инвестициялык альянсы. Кыргызстандын инвестициялык долбоорлору, инвестиция тартуу жана инвесторлорду коштоо."],
+    projects: ["Кыргызстандын инвестициялык долбоорлору — каталог | IACA", "Кыргызстандын {n} инвестициялык долбоору: энергетика, айыл чарба, туризм, өнөр жай жана логистика. Тармак, аймак жана инвестиция көлөмү боюнча чыпкалар."],
+    investors: ["Кыргызстанга инвестиция: мүмкүнчүлүктөр | IACA", "Чет элдик инвесторлор үчүн Кыргызстандын инвестициялык мүмкүнчүлүктөрү: тармактар, долбоорлор, бүтүмдөрдү даярдоо жана сүйлөшүүлөр."],
+    entrepreneurs: ["Долбоорлорго инвестиция тартуу — Кыргызстан | IACA", "Кыргызстандагы бизнес-долбоорлорду инвестиция тартууга даярдоо: долбоордун паспорту, каржылык модель, презентация жана инвестор издөө."],
+    services: ["Кыргызстанда инвесторлорду коштоо кызматтары | IACA", "IACA кызматтары: Кыргызстандагы жана Борбордук Азиядагы инвесторлорду жана инвестициялык долбоорлорду коштоо."],
+    media: ["Борбордук Азиядагы инвестициялар: жаңылыктар | IACA", "Кыргызстандагы жана Борбордук Азиядагы инвестициялар боюнча IACAнын жаңылыктары жана талдоолору."],
+    contacts: ["Байланыш — IACA, Борбордук Азиянын инвестициялык альянсы", "Кыргызстандагы инвестициялык долбоорду талкуулоо же презентация суроо үчүн IACA менен байланышыңыз."],
+    privacy: ["Купуялык саясаты | IACA", "IACA iacainvest.com аркылуу жөнөтүлгөн жеке маалыматтарды кантип иштетет жана коргойт."],
+    project: ["{title} — инвестициялык долбоор, {place} | IACA", "{title} — Кыргызстандагы инвестициялык долбоор. Тармак: {sector}. Аймак: {place}. Инвестиция көлөмү: {amount}. № {id}. {summary}"],
+    projectShort: "{title} — инвестициялык долбоор | IACA",
+    home_crumb: "Башкы бет", projects_crumb: "Инвестициялык долбоорлор", related: "«{sector}» тармагындагы башка долбоорлор", tbd: "такталууда",
+    notFound: ["Барак табылган жок", "Мындай барак жок. Дарек өзгөргөн же долбоор жарыяланбай калган болушу мүмкүн.", "Башкы бетке", "Бардык инвестициялык долбоорлор"],
+    country: "Кыргызстан",
+  },
+  ar: {
+    home: ["الاستثمار في قيرغيزستان وآسيا الوسطى — IACA", "IACA، تحالف الاستثمار في آسيا الوسطى: مشاريع استثمارية في قيرغيزستان، جذب الاستثمارات ودعم المستثمرين — دليل المشاريع والتقييم والمفاوضات."],
+    projects: ["دليل المشاريع الاستثمارية في قيرغيزستان | IACA", "{n} مشروعًا استثماريًا في قيرغيزستان: الطاقة والزراعة والسياحة والصناعة والخدمات اللوجستية. تصفية حسب القطاع والمنطقة وحجم الاستثمار."],
+    investors: ["الاستثمار في قيرغيزستان: فرص للمستثمرين | IACA", "فرص الاستثمار في قيرغيزستان للمستثمرين الأجانب: القطاعات والمشاريع وإعداد الصفقات ودعم المفاوضات. شريكك المحلي IACA."],
+    entrepreneurs: ["جذب الاستثمارات لمشاريع قيرغيزستان | IACA", "إعداد مشاريع الأعمال في قيرغيزستان لجذب الاستثمار: جواز المشروع، النموذج المالي، العرض التقديمي، البحث عن مستثمر والمفاوضات."],
+    services: ["خدمات دعم المستثمرين في قيرغيزستان | IACA", "خدمات IACA: دعم المستثمرين والمشاريع الاستثمارية في قيرغيزستان وآسيا الوسطى — التحليل والوثائق والمفاوضات ومراحل المشروع."],
+    media: ["أخبار وتحليلات الاستثمار في آسيا الوسطى | IACA", "أخبار وتحليلات IACA حول الاستثمار في قيرغيزستان وآسيا الوسطى: المشاريع والقطاعات ومناخ الاستثمار."],
+    contacts: ["اتصل بـ IACA — تحالف الاستثمار في آسيا الوسطى", "تواصل مع IACA لمناقشة مشروع استثماري في قيرغيزستان أو طلب عرض تقديمي أو استشارة استثمارية."],
+    privacy: ["سياسة الخصوصية | IACA", "كيف تعالج IACA البيانات الشخصية المرسلة عبر iacainvest.com وتحميها."],
+    project: ["{title} — مشروع استثماري في {place} | IACA", "{title}: فرصة استثمارية في قيرغيزستان. القطاع: {sector}. المنطقة: {place}. حجم الاستثمار: {amount}. الرقم {id}. {summary}"],
+    projectShort: "{title} — مشروع استثماري | IACA",
+    home_crumb: "الرئيسية", projects_crumb: "المشاريع الاستثمارية", related: "مشاريع أخرى في قطاع {sector}", tbd: "قيد التحديد",
+    notFound: ["الصفحة غير موجودة", "هذه الصفحة غير موجودة. ربما تغيّر العنوان أو لم يعد المشروع منشورًا.", "الصفحة الرئيسية", "جميع المشاريع الاستثمارية"],
+    country: "قيرغيزستان",
+  },
+};
+const seoFill = (tpl, values) => tpl.replace(/\{(\w+)\}/g, (_m, k) => String(values[k] ?? ""));
+// Cut at a word boundary so search snippets never end mid-word.
+function seoClip(text, max = 160) {
+  const s = String(text || "").replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const i = cut.lastIndexOf(" ");
+  return (i > max * 0.6 ? cut.slice(0, i) : cut).replace(/[\s,.;:—-]+$/, "") + "…";
+}
+function seoPageMeta(route, lang, extra = {}) {
+  const L = SEO_TEXT[lang] || SEO_TEXT.en;
+  const pair = L[route || "home"];
+  if (!pair) return null;
+  return { title: seoFill(pair[0], extra), description: seoClip(seoFill(pair[1], extra)) };
+}
+function seoProjectMeta(record, lang, { sector, place, amount }) {
+  const L = SEO_TEXT[lang] || SEO_TEXT.en;
+  const values = { title: record.title, sector, place: place || L.country, amount: amount || L.tbd, id: record.iacaId || "", summary: record.summary || "" };
+  let title = seoFill(L.project[0], values);
+  if (title.length > 75) title = seoFill(L.projectShort, values);
+  const description = seoClip(seoFill(L.project[1], values).replace(/\s*№\s*\.|\s*No\s*\.|ID\s*\./g, ""), 165);
+  return { title, description };
+}
+const seoJson = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
+function seoStructuredData({ origin, lang, route, canonical, title, description, crumbs = [], project = null, image = "", items = [], settings = {} }) {
+  const org = {
+    "@type": "Organization",
+    "@id": origin + "/#organization",
+    name: "Investment Alliance of Central Asia",
+    alternateName: ["IACA", "Инвестиционный альянс Центральной Азии"],
+    url: origin + "/" + lang,
+    logo: origin + "/logo-emblem.png",
+    areaServed: [{ "@type": "Country", name: "Kyrgyzstan" }, { "@type": "Place", name: "Central Asia" }],
+    ...(settings.contacts?.email ? { email: settings.contacts.email } : {}),
+    ...(settings.contacts?.phone ? { telephone: settings.contacts.phone } : {}),
+  };
+  const graph = [
+    org,
+    {
+      "@type": "WebSite",
+      "@id": origin + "/#website",
+      url: origin + "/" + lang,
+      name: "IACA — Investment Alliance of Central Asia",
+      inLanguage: lang,
+      publisher: { "@id": origin + "/#organization" },
+      potentialAction: { "@type": "SearchAction", target: origin + "/" + lang + "/projects?q={search_term_string}", "query-input": "required name=search_term_string" },
+    },
+    {
+      "@type": "WebPage",
+      "@id": canonical + "#webpage",
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { "@id": origin + "/#website" },
+      ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image } } : {}),
+      ...(project ? { about: project, mainEntity: project } : {}),
+    },
+  ];
+  if (crumbs.length > 1)
+    graph.push({ "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) });
+  if (items.length)
+    graph.push({ "@type": "ItemList", name: title, numberOfItems: items.length, itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.url, name: it.name })) });
+  return `<script type="application/ld+json" nonce="__NONCE_PLACEHOLDER__">${seoJson({ "@context": "https://schema.org", "@graph": graph })}</script>`;
+}

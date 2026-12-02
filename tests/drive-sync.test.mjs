@@ -27,7 +27,7 @@ assert.ok(!tbdPage.includes('ОАО «Чакан ГЭС»')&&!tbdList.includes('
 r=await post({...card,iacaId:'IACA-003',title:'Индустриальный парк',initiatorType:'',location:'Чуйская область, Жайылский район',financials:[{label:'Общая стоимость',value:'850 000 тыс. сом'},{label:'Срок окупаемости',value:'6 - 7 лет'}]});assert.equal(r.status,201);const full=(await r.json()).id;
 rec=JSON.parse(env.BUCKET.data.get('projects/'+full));assert.equal(rec.published,false);assert.equal(rec.initiatorType,'');assert.equal(rec.financials.length,2);rec.published=true;env.BUCKET.data.set('projects/'+full,JSON.stringify(rec));
 const fullPage=await (await app.fetch(new Request(origin+'/ru/projects/'+full),env)).text();
-assert.ok(fullPage.includes('850 000 тыс. сом')&&fullPage.includes('6 - 7 лет'),'financial figures shown');assert.ok(fullPage.includes('Чуйская область')&&!fullPage.includes('Жайылский район'),'only region shown, no district');
+assert.ok(fullPage.includes('850 000 тыс. сом')&&fullPage.includes('6 - 7 лет'),'financial figures shown');assert.ok(/project-location[^>]*><h2>[^<]*<\/h2><p>Ошская область<\/p>/.test(fullPage)&&!fullPage.includes('Жайылский район'),'only region shown, no district');
 assert.ok(!fullPage.includes('<dt>Тип инициатора</dt>'),'unknown initiator type is not shown');assert.ok(!tbdPage.includes('<dt>Тип инициатора</dt>'),'initiator type is never shown publicly (owner decision)');
 assert.equal((await post({...card,iacaId:'IACA-004',financials:[{label:'',value:'x'}]})).status,400);
 assert.equal((await post({...card,iacaId:'IACA-004',initiatorType:'alien'})).status,400);
