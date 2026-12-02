@@ -1187,9 +1187,49 @@ main {
   background: var(--paper);
 }
 .project-block + .project-block {
-  margin-top: 48px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+/* Every section of a project page sits in its own rounded card. */
+.rich-card,
+.project-block:not(.project-block-cards) {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(18px, 3vw, 28px);
+}
+.rich-card + .rich-card {
+  margin-top: 16px;
+}
+.rich-card > h3:first-child {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+.rich-card > :last-child {
+  margin-bottom: 0;
+}
+.rich-card .text-pairs {
+  margin-bottom: 0;
+}
+.rich-card > h3 + .text-pairs,
+.project-block:not(.project-block-cards) > h2 + .text-pairs {
+  margin-top: 0;
+  border-top: 0;
+}
+.rich-card .text-pairs > div:last-child,
+.project-block:not(.project-block-cards) .text-pairs > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.project-block:not(.project-block-cards) > h2 {
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 .project-block > h2 {
   font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
