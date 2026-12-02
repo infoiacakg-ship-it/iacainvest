@@ -43,6 +43,7 @@ function File(id) {
 function Folder(id) {
   return {
     getId: () => id, getName: () => files.get(id).name,
+    getFolders: () => iter(children(id).filter((c) => c.mime === 'folder').map((c) => Folder(c.id))),
     getFoldersByName: (n) => iter(children(id).filter((c) => c.mime === 'folder' && c.name === n).map((c) => Folder(c.id))),
     createFolder: (n) => Folder(addFile(n, 'folder', id)),
     getFiles: () => iter(children(id).filter((c) => c.mime !== 'folder').map((c) => File(c.id))),
@@ -121,13 +122,18 @@ const ctx = vm.createContext({
     if ((opt.method || 'get') === 'post') { payloads.push(JSON.parse(opt.payload)); return { getResponseCode: () => 201, getContentText: () => '{"ok":true,"published":false}' }; }
     return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ projects: payloads.map((p) => ({ iacaId: p.iacaId, published: p.iacaId === 'IACA-0001' })) }) };
   } },
-  ScriptApp: { getProjectTriggers: () => triggers, deleteTrigger() {}, newTrigger: (fn) => { const b = { timeBased: () => b, everyMinutes: () => b, everyDays: () => b, atHour: () => b, create: () => triggers.push(fn) }; return b; } },
+  ScriptApp: { getProjectTriggers: () => triggers.slice(), deleteTrigger: (t) => triggers.splice(triggers.indexOf(t), 1), newTrigger: (fn) => { const b = { timeBased: () => b, everyMinutes: () => b, everyDays: () => b, atHour: () => b, create: () => triggers.push({ fn, getHandlerFunction: () => fn }) }; return b; } },
 });
 vm.runInContext(read('../integrations/google-drive/Classifier.js') + '\n' + read('../integrations/google-drive/Main.js'), ctx);
 props.set('ROOT_FOLDER_ID', ROOT);
 ctx.setup();
-assert.deepEqual([...triggers].sort(), ['iacaBackup', 'iacaRun']);
+assert.deepEqual(triggers.map((t) => t.fn).sort(), ['iacaBackup', 'iacaRun']);
 assert.ok(props.get('SITE_SECRET').length >= 64);
+const countIndustryFolders = (section) => children([...files.values()].find((f) => f.parent === ROOT && f.name === section).id).reduce((n, cat) => n + children(cat.id).filter((f) => f.mime === 'folder').length, 0);
+assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам'].map(countIndustryFolders), [100, 120, 220]);
+ctx.setup();
+assert.equal(triggers.length, 2);
+assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам'].map(countIndustryFolders), [100, 120, 220]);
 const folderId = (path) => path.split('/').reduce((parent, name) => [...files.values()].find((f) => f.parent === parent && f.name === name && f.mime === 'folder' && !f.trashed)?.id, ROOT);
 const namesIn = (path) => children(folderId(path)).map((f) => f.name);
 const inbox = folderId('00. Входящие — новые проекты');
@@ -140,7 +146,7 @@ addFile('Chatkal.pdf', 'application/pdf', inbox, fixtures.resort);
 addFile('hpp (1).pdf', 'application/pdf', inbox, fixtures.hpp);
 ctx.iacaRun();
 assert.deepEqual(namesIn('01. Оригиналы инвестиционных проектов'), ['IACA-0001 — Проект строительства МГЭС на участке, расположенном на реке Ак-Буура.pdf']);
-for (const path of ['02. По инициатору/Государственные проекты/Энергетика', '03. По сумме инвестиций/Свыше 10 000 000 USD/Энергетика', '04. По регионам/Ошская область/Энергетика']) {
+for (const path of ['02. По инициатору/Государственные проекты/Энергетика и возобновляемые источники энергии', '03. По сумме инвестиций/Свыше 10 000 000 USD/Энергетика и возобновляемые источники энергии', '04. По регионам/Ошская область/Энергетика и возобновляемые источники энергии']) {
   const sc = children(folderId(path));
   assert.equal(sc.length, 1, path);
   assert.equal(files.get(sc[0].target).name.startsWith('IACA-0001'), true);
@@ -151,7 +157,7 @@ assert.match(rowOf('IACA-0002')['Причина проверки'], /иници�
 assert.match(rowOf('IACA-0002')['Примечание'], /EUR/);
 assert.equal(namesIn('06. Дубликаты').length, 1);
 assert.equal(rowOf('IACA-0001')['Статус проекта'], 'Обработан');
-assert.equal(rowOf('IACA-0001')['Отрасль'], 'Энергетика');
+assert.equal(rowOf('IACA-0001')['Отрасль'], 'Энергетика и возобновляемые источники энергии');
 assert.equal(rowOf('IACA-0001')['Сумма инвестиций (USD)'], 26000000);
 assert.equal(children(inbox).length, 0);
 assert.equal(payloads.length, 1);
@@ -180,7 +186,7 @@ addFile('hpp-обновлённый.pdf', 'application/pdf', inbox, fixtures.hpp
 ctx.iacaRun();
 assert.equal(rowOf('IACA-0001')['Версия'], 2);
 assert.equal(registry().length - 1, 3);
-assert.equal(children(folderId('02. По инициатору/Государственные проекты/Энергетика')).length, 1);
+assert.equal(children(folderId('02. По инициатору/Государственные проекты/Энергетика и возобновляемые источники энергии')).length, 1);
 assert.ok(files.get(rowOf('IACA-0001')['ID файла']).content.includes('Обновлено'));
 assert.ok(namesIn('07. Архив проектов').some((n) => n.startsWith('IACA-0001 — входящий файл версии 2')));
 

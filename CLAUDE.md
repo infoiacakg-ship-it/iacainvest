@@ -35,5 +35,5 @@
   реестр «IACA — Единый реестр проектов» (1F6haVLzDKMm-RMj2rocPZ6PEROftPHmoqWlRpdAu5sU). Владелец заполняет с нуля.
   Автоматика — Apps Script из integrations/google-drive (см. README там); сайт принимает карточки на
   /api/integrations/drive/projects (секрет DRIVE_SYNC_SECRET), они приходят неопубликованными («Ожидает публикации»).
-- Сектора сайта = 16 отраслей базы (добавлены food, trade, health, education, infrastructure, ecology, finance);
+- Сектора сайта = 20 отраслей базы (добавлены food, trade, health, education, infrastructure, ecology, finance, textile, materials, telecom, sport);
   типы инициатора + ppp, other. Три старых проекта на сайте не трогать.

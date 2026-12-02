@@ -61,6 +61,8 @@ function setup() {
   if (!props.getProperty("NOTIFY_EMAIL")) props.setProperty("NOTIFY_EMAIL", cfg.notifyEmail);
   Object.keys(IACA_FOLDERS).forEach(function (k) { iacaFolder(k); });
   iacaServiceFolder();
+  var folders = iacaCreateAllFolders(Date.now());
+  Logger.log("Отраслевые папки: создано " + folders.created + ", уже было " + folders.existing + (folders.complete ? "." : " — остальные будут созданы при следующих запусках."));
   var sheet = iacaRegistrySheet();
   iacaLogSheet();
   iacaApplySheetRules(sheet);
@@ -94,6 +96,31 @@ function iacaFolder(key) {
 }
 function iacaServiceFolder() {
   return iacaChild(iacaFolder("site"), "_служебные файлы");
+}
+var IACA_INDUSTRY_NAMES = IACA_INDUSTRIES.map(function (i) { return i[0]; }).concat([IACA_OTHER_INDUSTRY]);
+var IACA_SECTION_CATEGORIES = {
+  byInitiator: ["Государственные проекты", "Муниципальные проекты", "Частные проекты", "Государственно-частное партнёрство (ГЧП)", "Другие проекты"],
+  byAmount: IACA_AMOUNT_CATEGORIES.map(function (c) { return c[1]; }).concat([IACA_AMOUNT_UNKNOWN]),
+  byRegion: IACA_REGION_NAMES,
+};
+/** Creates every category × industry folder that is still missing (idempotent, resumable). */
+function iacaCreateAllFolders(started) {
+  var stats = { created: 0, existing: 0, complete: true };
+  Object.keys(IACA_SECTION_CATEGORIES).forEach(function (section) {
+    IACA_SECTION_CATEGORIES[section].forEach(function (category) {
+      if (Date.now() - started > IACA_MAX_RUN_MS) { stats.complete = false; return; }
+      var cat = iacaChild(iacaFolder(section), category);
+      var present = {};
+      var it = cat.getFolders();
+      while (it.hasNext()) present[it.next().getName()] = true;
+      IACA_INDUSTRY_NAMES.forEach(function (industry) {
+        if (present[industry]) stats.existing++;
+        else { cat.createFolder(industry); stats.created++; }
+      });
+    });
+  });
+  iacaProps().setProperty("FOLDERS_COMPLETE", stats.complete ? "1" : "0");
+  return stats;
 }
 function iacaPath(sectionKey, category, industry) {
   return iacaChild(iacaChild(iacaFolder(sectionKey), category), industry);
@@ -144,7 +171,7 @@ function iacaApplySheetRules(sheet) {
     sheet.getRange(2, IACA_COLUMNS.indexOf(col) + 1, rows, 1).setDataValidation(rule);
   };
   list("Тип инициатора", Object.keys(IACA_INITIATOR_CATEGORIES).map(function (k) { return IACA_INITIATOR_CATEGORIES[k]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
-  list("Отрасль", IACA_INDUSTRIES.map(function (i) { return i[0]; }).concat([IACA_OTHER_INDUSTRY]));
+  list("Отрасль", IACA_INDUSTRY_NAMES);
   list("Регион", IACA_REGION_NAMES);
   list("Категория по сумме", IACA_AMOUNT_CATEGORIES.map(function (c) { return c[1]; }).concat([IACA_AMOUNT_UNKNOWN]));
   list("Статус проекта", Object.keys(IACA_STATUS).map(function (k) { return IACA_STATUS[k]; }));
@@ -198,6 +225,7 @@ function iacaRun() {
   if (!lock.tryLock(1000)) return;
   var ctx = { started: Date.now(), done: [], review: [], duplicates: [], versions: [], errors: [], changed: false };
   try {
+    if (iacaProps().getProperty("FOLDERS_COMPLETE") !== "1") iacaCreateAllFolders(ctx.started);
     iacaProcessInbox(ctx);
     iacaProcessRegistryEdits(ctx);
     iacaSyncSiteStatuses(ctx);
