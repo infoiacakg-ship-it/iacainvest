@@ -13,10 +13,11 @@ var IACA_FOLDERS = {
   byInitiator: "02. По инициатору",
   byAmount: "03. По сумме инвестиций",
   byRegion: "04. По регионам",
-  review: "05. Требуют проверки",
-  duplicates: "06. Дубликаты",
-  archive: "07. Архив проектов",
-  site: "08. Данные для сайта",
+  byIndustry: "05. По отраслям",
+  review: "06. Требуют проверки",
+  duplicates: "07. Дубликаты",
+  archive: "08. Архив проектов",
+  site: "09. Данные для сайта",
 };
 var IACA_REGISTRY_NAME = "IACA — Единый реестр проектов";
 var IACA_COLUMNS = [
@@ -62,7 +63,7 @@ function setup() {
   Object.keys(IACA_FOLDERS).forEach(function (k) { iacaFolder(k); });
   iacaServiceFolder();
   var folders = iacaCreateAllFolders(Date.now());
-  Logger.log("Отраслевые папки: создано " + folders.created + ", уже было " + folders.existing + (folders.complete ? "." : " — остальные будут созданы при следующих запусках."));
+  Logger.log("Папки категорий: создано " + folders.created + ", уже было " + folders.existing + ".");
   var sheet = iacaRegistrySheet();
   iacaLogSheet();
   iacaApplySheetRules(sheet);
@@ -102,28 +103,27 @@ var IACA_SECTION_CATEGORIES = {
   byInitiator: ["Государственные проекты", "Муниципальные проекты", "Частные проекты", "Государственно-частное партнёрство (ГЧП)", "Другие проекты"],
   byAmount: IACA_AMOUNT_CATEGORIES.map(function (c) { return c[1]; }).concat([IACA_AMOUNT_UNKNOWN]),
   byRegion: IACA_REGION_NAMES,
+  byIndustry: IACA_INDUSTRY_NAMES,
 };
-/** Creates every category × industry folder that is still missing (idempotent, resumable). */
+/** Creates every category folder of the four filter sections that is still missing (idempotent). */
 function iacaCreateAllFolders(started) {
   var stats = { created: 0, existing: 0, complete: true };
   Object.keys(IACA_SECTION_CATEGORIES).forEach(function (section) {
+    var parent = iacaFolder(section);
+    var present = {};
+    var it = parent.getFolders();
+    while (it.hasNext()) present[it.next().getName()] = true;
     IACA_SECTION_CATEGORIES[section].forEach(function (category) {
       if (Date.now() - started > IACA_MAX_RUN_MS) { stats.complete = false; return; }
-      var cat = iacaChild(iacaFolder(section), category);
-      var present = {};
-      var it = cat.getFolders();
-      while (it.hasNext()) present[it.next().getName()] = true;
-      IACA_INDUSTRY_NAMES.forEach(function (industry) {
-        if (present[industry]) stats.existing++;
-        else { cat.createFolder(industry); stats.created++; }
-      });
+      if (present[category]) stats.existing++;
+      else { parent.createFolder(category); stats.created++; }
     });
   });
   iacaProps().setProperty("FOLDERS_COMPLETE", stats.complete ? "1" : "0");
   return stats;
 }
-function iacaPath(sectionKey, category, industry) {
-  return iacaChild(iacaChild(iacaFolder(sectionKey), category), industry);
+function iacaPath(sectionKey, category) {
+  return iacaChild(iacaFolder(sectionKey), category);
 }
 
 /* ---------- registry & log ---------- */
@@ -294,7 +294,7 @@ function iacaProcessFile(file, ctx) {
   if (same) {
     file.setName("Дубликат " + same["Идентификатор"] + " — " + file.getName());
     file.moveTo(iacaFolder("duplicates"));
-    iacaLog("Дубликат", file.getName(), same["Идентификатор"], "Перемещён в «06. Дубликаты»", "Совпадает контрольная сумма файла");
+    iacaLog("Дубликат", file.getName(), same["Идентификатор"], "Перемещён в «07. Дубликаты»", "Совпадает контрольная сумма файла");
     ctx.duplicates.push(file.getName());
     return;
   }
@@ -331,7 +331,7 @@ function iacaProcessFile(file, ctx) {
     row["Статус публикации на сайте"] = IACA_SITE_STATUS.off;
     row["Дата обновления"] = new Date();
     iacaSaveRow(row);
-    iacaLog("Требует проверки", file.getName(), row["Идентификатор"], "Перемещён в «05. Требуют проверки»", a.missing.join(", "));
+    iacaLog("Требует проверки", file.getName(), row["Идентификатор"], "Перемещён в «06. Требуют проверки»", a.missing.join(", "));
     ctx.review.push(row["Идентификатор"] + " — " + (a.title || file.getName()) + " (" + a.missing.join(", ") + ")");
     ctx.changed = true;
     return;
@@ -380,17 +380,17 @@ function iacaNewVersion(row, file, a, md5, ctx) {
   iacaComplete(row, original, ctx);
 }
 
-/** Final step: rename, move to originals, shortcuts, registry row, site card, log. */
+/** Final step: rename, move to originals, a copy in each of the 4 filter sections, registry row, site card, log. */
 function iacaComplete(row, file, ctx) {
   var id = row["Идентификатор"];
   file.setName(id + " — " + iacaSafe(row["Название проекта"]) + iacaExt(file.getName()));
   file.moveTo(iacaFolder("originals"));
-  iacaShortcuts(row, file.getId());
+  row["Категория по сумме"] = iacaAmountCategory(Number(row["Сумма инвестиций (USD)"]) || 0);
+  iacaCopies(row, file);
   row["ID файла"] = file.getId();
   row["Ссылка на оригинал"] = file.getUrl();
   row["Статус проекта"] = IACA_STATUS.done;
   row["Причина проверки"] = "";
-  row["Категория по сумме"] = iacaAmountCategory(Number(row["Сумма инвестиций (USD)"]) || 0);
   row["Дата обновления"] = new Date();
   row["Статус публикации на сайте"] = iacaPushToSite(row);
   iacaSaveRow(row);
@@ -399,20 +399,20 @@ function iacaComplete(row, file, ctx) {
   ctx.changed = true;
 }
 
-function iacaShortcuts(row, targetId) {
+/** Puts a full copy of the original into its category folder in each filter section (4 copies). */
+function iacaCopies(row, file) {
   var id = row["Идентификатор"];
-  var key = "shortcuts_" + id;
-  JSON.parse(iacaProps().getProperty(key) || "[]").forEach(function (sid) {
-    try { DriveApp.getFileById(sid).setTrashed(true); } catch (e) {}
+  var key = "copies_" + id;
+  JSON.parse(iacaProps().getProperty(key) || "[]").forEach(function (cid) {
+    try { DriveApp.getFileById(cid).setTrashed(true); } catch (e) {}
   });
-  var industry = row["Отрасль"] || IACA_OTHER_INDUSTRY;
-  var name = id + " — " + iacaSafe(row["Название проекта"]);
   var created = [
-    iacaPath("byInitiator", row["Тип инициатора"] || IACA_INITIATOR_CATEGORIES.other, industry),
-    iacaPath("byAmount", row["Категория по сумме"] || IACA_AMOUNT_UNKNOWN, industry),
-    iacaPath("byRegion", row["Регион"] || "Регион не указан", industry),
+    iacaPath("byInitiator", row["Тип инициатора"] || IACA_INITIATOR_CATEGORIES.other),
+    iacaPath("byAmount", row["Категория по сумме"] || IACA_AMOUNT_UNKNOWN),
+    iacaPath("byRegion", row["Регион"] || "Регион не указан"),
+    iacaPath("byIndustry", row["Отрасль"] || IACA_OTHER_INDUSTRY),
   ].map(function (folder) {
-    return Drive.Files.create({ name: name, mimeType: "application/vnd.google-apps.shortcut", shortcutDetails: { targetId: targetId }, parents: [folder.getId()] }).id;
+    return file.makeCopy(file.getName(), folder).getId();
   });
   iacaProps().setProperty(key, JSON.stringify(created));
 }
@@ -570,7 +570,7 @@ function iacaSyncSiteStatuses(ctx) {
   });
 }
 
-/** Structured data for the site and other systems: JSON + CSV in "08. Данные для сайта". */
+/** Structured data for the site and other systems: JSON + CSV in "09. Данные для сайта". */
 function iacaWriteSiteData() {
   var rows = iacaRows().filter(function (r) { return r["Статус проекта"] === IACA_STATUS.done; });
   var projects = rows.map(function (r) {
@@ -627,7 +627,7 @@ function iacaNotify(ctx) {
   if (ctx.done.length) parts.push("Обработаны и отправлены на сайт (ожидают публикации):\n• " + ctx.done.join("\n• "));
   if (ctx.versions.length) parts.push("Загружены новые версии:\n• " + ctx.versions.join("\n• "));
   if (ctx.review.length) parts.push("Требуют проверки (заполните реестр):\n• " + ctx.review.join("\n• "));
-  if (ctx.duplicates.length) parts.push("Дубликаты перемещены в «06. Дубликаты»:\n• " + ctx.duplicates.join("\n• "));
+  if (ctx.duplicates.length) parts.push("Дубликаты перемещены в «07. Дубликаты»:\n• " + ctx.duplicates.join("\n• "));
   if (ctx.errors.length) parts.push("Ошибки:\n• " + ctx.errors.join("\n• "));
   if (!parts.length) return;
   var url = iacaSpreadsheet().getUrl();

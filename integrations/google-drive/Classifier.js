@@ -2,7 +2,7 @@
  * IACA project document classifier.
  * Pure JavaScript: runs both in Google Apps Script (as Classifier.gs) and in Node tests.
  * It only reports what is written in the document; anything it cannot find is listed in `missing`
- * so the file goes to "05. Требуют проверки" instead of being guessed.
+ * so the file goes to "06. Требуют проверки" instead of being guessed.
  */
 var IACA_INDUSTRIES = [
   ["Сельское хозяйство и животноводство", ["сельск", "агро", "фермер", "теплиц", "животновод", "скотовод", "птицефабр", "птицевод", "посев", "урожа", "садоводств", "орошени", "ирригац", "пастбищ", "поголов"]],

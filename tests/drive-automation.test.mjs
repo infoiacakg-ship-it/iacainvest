@@ -129,11 +129,15 @@ props.set('ROOT_FOLDER_ID', ROOT);
 ctx.setup();
 assert.deepEqual(triggers.map((t) => t.fn).sort(), ['iacaBackup', 'iacaRun']);
 assert.ok(props.get('SITE_SECRET').length >= 64);
-const countIndustryFolders = (section) => children([...files.values()].find((f) => f.parent === ROOT && f.name === section).id).reduce((n, cat) => n + children(cat.id).filter((f) => f.mime === 'folder').length, 0);
-assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам'].map(countIndustryFolders), [100, 120, 220]);
+const sectionCats = (section) => children([...files.values()].find((f) => f.parent === ROOT && f.name === section).id).filter((f) => f.mime === 'folder');
+const countIndustryFolders = (section) => sectionCats(section).length;
+const nestedFolders = (section) => sectionCats(section).reduce((n, cat) => n + children(cat.id).filter((f) => f.mime === 'folder').length, 0);
+assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам', '05. По отраслям'].map(countIndustryFolders), [5, 6, 11, 20]);
+assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам', '05. По отраслям'].map(nestedFolders), [0, 0, 0, 0]);
 ctx.setup();
 assert.equal(triggers.length, 2);
-assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам'].map(countIndustryFolders), [100, 120, 220]);
+assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам', '05. По отраслям'].map(countIndustryFolders), [5, 6, 11, 20]);
+assert.deepEqual(['02. По инициатору', '03. По сумме инвестиций', '04. По регионам', '05. По отраслям'].map(nestedFolders), [0, 0, 0, 0]);
 const folderId = (path) => path.split('/').reduce((parent, name) => [...files.values()].find((f) => f.parent === parent && f.name === name && f.mime === 'folder' && !f.trashed)?.id, ROOT);
 const namesIn = (path) => children(folderId(path)).map((f) => f.name);
 const inbox = folderId('00. Входящие — новые проекты');
@@ -146,16 +150,18 @@ addFile('Chatkal.pdf', 'application/pdf', inbox, fixtures.resort);
 addFile('hpp (1).pdf', 'application/pdf', inbox, fixtures.hpp);
 ctx.iacaRun();
 assert.deepEqual(namesIn('01. Оригиналы инвестиционных проектов'), ['IACA-0001 — Проект строительства МГЭС на участке, расположенном на реке Ак-Буура.pdf']);
-for (const path of ['02. По инициатору/Государственные проекты/Энергетика и возобновляемые источники энергии', '03. По сумме инвестиций/Свыше 10 000 000 USD/Энергетика и возобновляемые источники энергии', '04. По регионам/Ошская область/Энергетика и возобновляемые источники энергии']) {
-  const sc = children(folderId(path));
-  assert.equal(sc.length, 1, path);
-  assert.equal(files.get(sc[0].target).name.startsWith('IACA-0001'), true);
+for (const path of ['02. По инициатору/Государственные проекты', '03. По сумме инвестиций/Свыше 10 000 000 USD', '04. По регионам/Ошская область', '05. По отраслям/Энергетика и возобновляемые источники энергии']) {
+  const copies = children(folderId(path));
+  assert.equal(copies.length, 1, path);
+  assert.equal(copies[0].mime, 'application/pdf', path);
+  assert.equal(copies[0].name, 'IACA-0001 — Проект строительства МГЭС на участке, расположенном на реке Ак-Буура.pdf', path);
+  assert.equal(copies[0].content, fixtures.hpp, path);
 }
-assert.equal(namesIn('05. Требуют проверки')[0], 'IACA-0002 — Чаткал резорт Chatkal Resort (на проверке).pdf');
+assert.equal(namesIn('06. Требуют проверки')[0], 'IACA-0002 — Чаткал резорт Chatkal Resort (на проверке).pdf');
 assert.equal(rowOf('IACA-0002')['Статус проекта'], 'Требует проверки');
 assert.match(rowOf('IACA-0002')['Причина проверки'], /инициатор/);
 assert.match(rowOf('IACA-0002')['Примечание'], /EUR/);
-assert.equal(namesIn('06. Дубликаты').length, 1);
+assert.equal(namesIn('07. Дубликаты').length, 1);
 assert.equal(rowOf('IACA-0001')['Статус проекта'], 'Обработан');
 assert.equal(rowOf('IACA-0001')['Отрасль'], 'Энергетика и возобновляемые источники энергии');
 assert.equal(rowOf('IACA-0001')['Сумма инвестиций (USD)'], 26000000);
@@ -174,28 +180,33 @@ addFile('archive.zip', 'application/zip', inbox, JSON.stringify([{ name: 'docs/r
 ctx.iacaRun();
 ctx.iacaRun();
 assert.equal(rowOf('IACA-0002')['Статус проекта'], 'Обработан');
-assert.equal(children(folderId('04. По регионам/Джалал-Абадская область/Туризм и гостиничный бизнес')).length, 1);
+assert.equal(children(folderId('04. По регионам/Джалал-Абадская область')).length, 1);
+assert.equal(children(folderId('05. По отраслям/Туризм и гостиничный бизнес')).length, 1);
 assert.equal(rowOf('IACA-0003')['Регион'], 'Межрегиональные проекты');
 assert.equal(rowOf('IACA-0003')['Отрасль'], 'Транспорт и логистика');
-assert.equal(children(folderId('04. По регионам/Межрегиональные проекты/Транспорт и логистика')).length, 1);
+assert.equal(children(folderId('04. По регионам/Межрегиональные проекты')).length, 1);
+assert.equal(children(folderId('05. По отраслям/Транспорт и логистика')).length, 1);
 assert.equal(rowOf('IACA-0001')['Статус публикации на сайте'], 'Опубликован');
-assert.ok(namesIn('07. Архив проектов').includes('archive.zip'));
+assert.ok(namesIn('08. Архив проектов').includes('archive.zip'));
 
 // Run 3: a revised passport of IACA-0001 keeps the ID and version history, no new project.
 addFile('hpp-обновлённый.pdf', 'application/pdf', inbox, fixtures.hpp + '\nОбновлено: декабрь 2026.');
 ctx.iacaRun();
 assert.equal(rowOf('IACA-0001')['Версия'], 2);
 assert.equal(registry().length - 1, 3);
-assert.equal(children(folderId('02. По инициатору/Государственные проекты/Энергетика и возобновляемые источники энергии')).length, 1);
+const stateCopies = children(folderId('02. По инициатору/Государственные проекты')).filter((f) => f.name.startsWith('IACA-0001'));
+assert.equal(stateCopies.length, 1);
+assert.ok(stateCopies[0].content.includes('Обновлено'));
+assert.equal(children(folderId('05. По отраслям/Энергетика и возобновляемые источники энергии')).length, 1);
 assert.ok(files.get(rowOf('IACA-0001')['ID файла']).content.includes('Обновлено'));
-assert.ok(namesIn('07. Архив проектов').some((n) => n.startsWith('IACA-0001 — входящий файл версии 2')));
+assert.ok(namesIn('08. Архив проектов').some((n) => n.startsWith('IACA-0001 — входящий файл версии 2')));
 
 // Site data export and backup.
-const json = JSON.parse(children(folderId('08. Данные для сайта')).find((f) => f.name === 'iaca-projects.json').content);
+const json = JSON.parse(children(folderId('09. Данные для сайта')).find((f) => f.name === 'iaca-projects.json').content);
 assert.deepEqual(json.projects.map((p) => p.iacaId), ['IACA-0001', 'IACA-0002', 'IACA-0003']);
 assert.equal(new Set(json.projects.map((p) => p.iacaId)).size, 3);
 ctx.iacaBackup();
-assert.equal(namesIn('07. Архив проектов/Резервные копии реестра').length, 2);
+assert.equal(namesIn('08. Архив проектов/Резервные копии реестра').length, 2);
 
 // Replay the cards against the real site worker.
 const code = read('../dist/server/index.js');
@@ -210,4 +221,4 @@ const stored = [...env.BUCKET.data.values()].map((v) => JSON.parse(v));
 assert.equal(stored.length, 3);
 assert.ok(stored.every((p) => p.published === false && p.reviewStatus === 'pending'));
 assert.deepEqual(stored.map((p) => p.sectorId).sort(), ['energy', 'logistics', 'tourism']);
-console.log('PASS: Drive automation — classification, originals, 3 shortcut trees, review queue and staff completion, checksum duplicates, ZIP unpacking, new versions with the same ID, registry, log, notifications, site export, backup and pending site cards.');
+console.log('PASS: Drive automation — classification, originals, 4 full copies (initiator, amount, region, industry), review queue and staff completion, checksum duplicates, ZIP unpacking, new versions with the same ID, registry, log, notifications, site export, backup and pending site cards.');
