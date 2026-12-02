@@ -3286,3 +3286,10 @@ a.contact-channel:hover .contact-channel-value {
   padding: 0 0 0 14px;
   border-left: 3px solid var(--gold);
 }
+/* Process step numerals: solid site navy instead of gold (owner's choice) */
+.step-number {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--navy);
+}
