@@ -3,3 +3,4 @@ worker.mjs
 dist/
 *.tar.gz
 .env*
+__pycache__/
