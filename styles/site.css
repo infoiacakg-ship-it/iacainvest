@@ -3180,3 +3180,80 @@ a.contact-channel:hover .contact-channel-value {
   -webkit-text-fill-color: currentColor;
   color: var(--navy) !important;
 }
+/* ---------- WhatsApp button: larger, brand green, white ring, soft pulse ---------- */
+.whatsapp-quick-access {
+  width: 62px;
+  height: 62px;
+  inset-inline-end: 22px;
+  bottom: 22px;
+  background: linear-gradient(145deg, #2fe06f, #128c7e);
+  border: 3px solid #fff;
+  box-shadow: 0 10px 26px rgba(18, 140, 126, 0.38), 0 2px 6px rgba(7, 27, 43, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.whatsapp-quick-access svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+}
+.whatsapp-quick-access:hover {
+  background: linear-gradient(145deg, #2fe06f, #0f7a6e);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 14px 32px rgba(18, 140, 126, 0.45), 0 2px 6px rgba(7, 27, 43, 0.18);
+}
+.whatsapp-quick-access::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-quick-access::before {
+    animation: wa-pulse 2.6s ease-out infinite;
+  }
+}
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
+}
+@media (hover: hover) and (min-width: 721px) {
+  .whatsapp-quick-access .whatsapp-quick-label {
+    width: auto;
+    height: auto;
+    clip: auto;
+    overflow: visible;
+    inset-inline-end: calc(100% + 12px);
+    top: 50%;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(7, 27, 43, 0.22);
+    opacity: 0;
+    transform: translate(6px, -50%);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+  .whatsapp-quick-access:hover .whatsapp-quick-label,
+  .whatsapp-quick-access:focus-visible .whatsapp-quick-label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+@media (max-width: 720px) {
+  .whatsapp-quick-access {
+    width: 58px;
+    height: 58px;
+    inset-inline-end: 16px;
+    bottom: 16px;
+  }
+  .whatsapp-quick-access svg {
+    width: 30px;
+    height: 30px;
+  }
+}
