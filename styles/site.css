@@ -1069,10 +1069,53 @@ main {
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
+/* Catalog card: number, sector and amount as clear, prominent badges. */
+.project-card-meta {
+  align-items: center;
+  gap: 8px 10px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-bottom: 16px !important;
+}
 .project-card-meta .project-number {
-  color: var(--muted, var(--ink));
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
+}
+.project-card-meta .project-sector {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.project-card-meta .investment-amount {
+  margin-left: auto;
+  color: var(--navy) !important;
+  font: 800 1.375rem/1.1 var(--serif) !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.project-card-meta .investment-amount-tbd {
+  font: 700 0.9375rem/1.2 var(--sans) !important;
+  color: var(--muted) !important;
+}
+@media (max-width: 560px) {
+  .project-card-meta .investment-amount {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
 }
 .project-head .project-number {
   display: inline-block;

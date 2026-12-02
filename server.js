@@ -173,7 +173,7 @@ function projects(rows, t, lang, settings) {
     .map((x) => {
       const url = "/" + lang + "/projects/" + encodeURIComponent(x.id),
         sector = projectSector(x, settings).label;
-      return `<article class="project-card" data-search="${esc(x.title + " " + x.body + " " + sector + " " + projectNumber(x))}">${mediaCover(x, "projects")}<div class="project-card-body"><div class="project-card-meta"><span>${esc(sector || "IACA")}</span>${projectNumber(x) ? `<span class="project-number">${esc(projectNumber(x))}</span>` : ""}${budgetOf(x.amountUSD) ? `<span class="investment-amount">${money(lang, x.amountUSD)}</span>` : `<span class="investment-amount investment-amount-tbd">${esc(AMOUNT_TBD[lang] || AMOUNT_TBD.en)}</span>`}</div><h3><a href="${url}">${esc(x.title)}</a></h3><p class="project-summary">${esc(x.summary || excerpt(x.body))}</p><a class="text-link" href="${url}">${esc(t.projectDetails)}</a></div></article>`;
+      return `<article class="project-card" data-search="${esc(x.title + " " + x.body + " " + sector + " " + projectNumber(x))}">${mediaCover(x, "projects")}<div class="project-card-body"><div class="project-card-meta">${projectNumber(x) ? `<span class="project-number">${esc(projectNumber(x))}</span>` : ""}<span class="project-sector">${esc(sector || "IACA")}</span>${budgetOf(x.amountUSD) ? `<span class="investment-amount">${money(lang, x.amountUSD)}</span>` : `<span class="investment-amount investment-amount-tbd">${esc(AMOUNT_TBD[lang] || AMOUNT_TBD.en)}</span>`}</div><h3><a href="${url}">${esc(x.title)}</a></h3><p class="project-summary">${esc(x.summary || excerpt(x.body))}</p><a class="text-link" href="${url}">${esc(t.projectDetails)}</a></div></article>`;
     })
     .join("")}</div>`;
 }
