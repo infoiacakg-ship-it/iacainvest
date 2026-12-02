@@ -3356,3 +3356,58 @@ a.contact-channel:hover .contact-channel-value {
 .news-sources a:hover {
   color: var(--navy);
 }
+/* Leadership: CEO card + smaller cards of other leaders */
+.leadership {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.team-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.team-member {
+  display: flex;
+  flex-direction: column;
+}
+.team-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 3px solid var(--gold);
+}
+.team-photo {
+  display: block;
+  margin: 0 0 14px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #dfe3e1;
+  box-shadow: 0 12px 28px rgba(7, 27, 43, 0.16);
+}
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.team-name {
+  font: 700 1.0625rem/1.3 var(--serif);
+  color: var(--ink);
+}
+.team-role {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .team-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 280px;
+  }
+}

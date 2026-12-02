@@ -329,7 +329,7 @@ function homepage(t, lang, pr, news, settings) {
         `<a class="hero-path" href="${base}/${["entrepreneurs", "investors", "services"][i]}"><span class="hero-path-title">${esc(t.paths[i])}</span><span class="hero-path-text">${esc(t.pathText[i])}</span></a>`,
     )
     .join("")}</nav></div></section>
-<section class="section section-alt" id="about"><div class="wrap about-layout"><div class="about-copy"><div class="section-label">${esc(t.nav[0])}</div><h2>${cmsRich(t.aboutTitle)}</h2><p class="lead">${esc(t.aboutText)}</p><h3 class="list-title">${esc(t.investorLetter.sectorsTitle)}</h3><ul class="inline-list">${t.investorLetter.sectors.map((x) => `<li><a href="${base}/investors#investment-focus">${esc(x.title)}</a></li>`).join("")}</ul></div><figure class="director-figure ${portrait ? "" : "no-portrait"}">${portrait}<figcaption class="director-identity-caption"><span class="aside-label">${esc(t.directorLabel)}</span><strong>${esc(t.director)}</strong><span>${esc(t.role)}</span></figcaption></figure></div></section>
+<section class="section section-alt" id="about"><div class="wrap about-layout"><div class="about-copy"><div class="section-label">${esc(t.nav[0])}</div><h2>${cmsRich(t.aboutTitle)}</h2><p class="lead">${esc(t.aboutText)}</p><h3 class="list-title">${esc(t.investorLetter.sectorsTitle)}</h3><ul class="inline-list">${t.investorLetter.sectors.map((x) => `<li><a href="${base}/investors#investment-focus">${esc(x.title)}</a></li>`).join("")}</ul></div><div class="leadership"><figure class="director-figure ${portrait ? "" : "no-portrait"}">${portrait}<figcaption class="director-identity-caption"><span class="aside-label">${esc(t.directorLabel)}</span><strong>${esc(t.director)}</strong><span>${esc(t.role)}</span></figcaption></figure>${teamCards(settings.team, lang)}</div></div></section>
 <section class="section"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.budgetTitle)}</div><h2>${esc(t.projectsTitle)}</h2><p class="section-intro">${esc(t.projectsText)}</p></div><a class="text-link" href="${base}/projects">${esc(t.all)}</a></div>${budgetNavigation(pr, t, lang)}${pr.length ? projects(pr.slice(0, 3), t, lang, settings) : `<p class="small-note">${esc(t.emptyText)}</p>`}</div></section>
 <section class="section section-alt"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.nav[4])}</div><h2>${esc(t.servicesTitle)}</h2></div><a class="text-link" href="${base}/services">${esc(t.more)}</a></div><ol class="service-index">${t.services.map((x, i) => `<li><a href="${base}/services#service-${i + 1}"><span><strong>${esc(x)}</strong><span>${esc(t.serviceText?.[i] || "")}</span></span></a></li>`).join("")}</ol><p class="small-note">${esc(t.servicePrice)} ${esc(t.designLicenseNote)}</p></div></section>
 <section class="section"><div class="wrap"><div class="heading-row"><div><div class="section-label">${esc(t.process)}</div><h2>${esc(t.processTitle)}</h2><p class="section-intro">${esc(t.processIntro)}</p></div></div><ol class="steps">${t.steps.map((x, i) => `<li><span class="step-number" aria-hidden="true">${pad2(i + 1)}</span><h3>${esc(x)}</h3><p>${esc(t.stepText[i])}</p></li>`).join("")}</ol></div></section>
@@ -343,13 +343,15 @@ async function page(request, env) {
     route = parts[1] || "",
     base = "/" + lang;
   // Independent storage reads run in parallel (faster first byte).
-  const [t, settings, allProjects, allPages, allNews] = await Promise.all([
+  const [t, settings, allProjects, allPages, allNews, teamDoc] = await Promise.all([
     cmsLocale(env, lang),
     cmsSettings(env),
     list(env, "projects"),
     list(env, "pages"),
     list(env, "news"),
+    cmsRead(env, "team", { members: [] }),
   ]);
+  settings.team = Array.isArray(teamDoc.data?.members) ? teamDoc.data.members : [];
   let status = parts.length && !langs.includes(parts[0]) ? 404 : 200;
   const seo = { crumbs: [], project: null, image: "", items: [], meta: null };
   t.intakeEnabled = !!(env.BUCKET && env.INTAKE_ENABLED === "true" && (env.ADMIN_USER_IDS || (await cmsOwner(env))));
@@ -776,3 +778,16 @@ export default {
     return secureResponse(response, request);
   },
 };
+
+// Other leaders of the alliance, shown next to the CEO (smaller cards). Data: R2 cms/team.json { members: [{ id, photo, name:{lang}, role:{lang} }] }.
+function teamCards(members, lang) {
+  const list = (members || []).filter((m) => m && mediaUUID(m.photo) && (m.name?.[lang] || m.name?.ru));
+  if (!list.length) return "";
+  return `<ul class="team-list">${list
+    .map((m) => {
+      const name = m.name[lang] || m.name.en || m.name.ru,
+        role = m.role?.[lang] || m.role?.en || m.role?.ru || "";
+      return `<li class="team-member"><span class="team-photo"><img src="/_media/team/${m.photo}" alt="${esc(name + (role ? " — " + role : ""))}" width="320" height="400" loading="lazy" decoding="async"></span><span class="team-text"><span class="team-name">${esc(name)}</span><span class="team-role">${esc(role)}</span></span></li>`;
+    })
+    .join("")}</ul>`;
+}
