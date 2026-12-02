@@ -86,7 +86,7 @@ async function newsSyncAPI(request, env, u) {
       news: all
         .filter((n) => n.lang === "ru")
         .slice(0, 150)
-        .map((n) => ({ newsKey: n.newsKey || "", sources: (n.sources || (n.sourceUrl ? [{ name: n.sourceName, url: n.sourceUrl }] : [])).map((s) => s.url), title: n.title, createdAt: n.createdAt })),
+        .map((n) => ({ newsKey: n.newsKey || "", sources: (n.sources || (n.sourceUrl ? [{ name: n.sourceName, url: n.sourceUrl }] : [])).map((s) => s.url), title: n.title, createdAt: n.createdAt, photos: (n.media || []).map((m) => m.pageUrl).filter(Boolean) })),
     });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   let x;

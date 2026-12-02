@@ -12,7 +12,7 @@ import base64, html, io, json, re, sys, urllib.parse, urllib.request
 
 SITE = "https://iacainvest.com"
 LANGS = ["ru", "ky", "en", "zh", "tr", "ar"]
-UA = {"User-Agent": "IACA-news-bot/1.0 (+https://iacainvest.com)"}
+UA = {"User-Agent": "IACA-news/1.0 (https://iacainvest.com)"}
 # Licences that allow commercial reuse (attribution where required). No NC / ND.
 OK_LICENSES = re.compile(r"^(cc0|public domain|pd|cc by(-sa)? ?[1-4]\.0|cc by(-sa)? ?[1-4]\.0 [a-z]+|cc by(-sa)?)", re.I)
 
@@ -32,7 +32,7 @@ def strip_tags(s):
 def find_image(query, n=8):
     params = {
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": "6", "gsrlimit": str(n * 3),
-        "gsrsearch": f"{query} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1600",
+        "gsrsearch": f"{query} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1280",
     }
     _, body = http("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params))
     pages = (json.loads(body).get("query") or {}).get("pages") or {}
@@ -57,13 +57,20 @@ def find_image(query, n=8):
 
 
 def optimize(raw):
-    """Resize to max 1600 px wide, strip metadata, JPEG ~82 quality, under 1.4 MB."""
-    from PIL import Image
-    im = Image.open(io.BytesIO(raw))
-    im = im.convert("RGB")
+    """Center-crop to 16:9, resize to max 1600x900, strip metadata, JPEG under 1.4 MB."""
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+    w, h = im.size
+    if w / h > 16 / 9:
+        nw = round(h * 16 / 9)
+        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    elif w / h < 16 / 9:
+        nh = round(w * 9 / 16)
+        top = max(0, round((h - nh) * 0.4))
+        im = im.crop((0, top, w, top + nh))
     if im.width > 1600:
-        im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
-    for q in (82, 75, 68, 60):
+        im = im.resize((1600, 900), Image.LANCZOS)
+    for q in (86, 80, 74, 68):
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=q, optimize=True, progressive=True)
         if buf.tell() <= 1_400_000:
@@ -101,7 +108,7 @@ def main():
         if os.environ.get("IACA_NEWS_KEY"):
             _, body = http(SITE + "/api/integrations/news")
             for n in json.loads(body)["news"]:
-                print(n["createdAt"][:10], n["newsKey"], "|", n["title"], "|", " ".join(n.get("sources") or []))
+                print(n["createdAt"][:10], n["newsKey"], "|", n["title"], "|", " ".join(n.get("sources") or []), "| photos:", " ".join(n.get("photos") or []))
         else:
             _, page = http(SITE + "/ru/media")
             for t in re.findall(r'<h2><a href="/ru/media/[^"]+">([^<]+)</a>', page.decode()):

@@ -3531,3 +3531,7 @@ a.contact-channel:hover .contact-channel-value {
     padding: 8px 13px;
   }
 }
+/* ---------- News standard: horizontal 16:9 photos everywhere ---------- */
+.news-article-figure img {
+  aspect-ratio: 16 / 9;
+}
