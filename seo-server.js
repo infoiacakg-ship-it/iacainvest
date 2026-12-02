@@ -2,8 +2,8 @@
 // Texts are written for people first; they name the topics the site really covers (no keyword stuffing).
 const SEO_TEXT = {
   ru: {
-    home: ["Инвестиции в Кыргызстане и Центральной Азии — IACA", "IACA — Инвестиционный альянс Центральной Азии. Инвестиционные проекты Кыргызстана, привлечение инвестиций и сопровождение инвесторов: каталог проектов, оценка, переговоры."],
-    projects: ["Инвестиционные проекты Кыргызстана — каталог | IACA", "Каталог инвестиционных проектов Кыргызстана: {n} проектов в энергетике, АПК, туризме, промышленности и логистике. Фильтры по отрасли, региону и объёму инвестиций."],
+    home: ["Инвестиции в Кыргызстане и Центральной Азии — IACA", "IACA — Инвестиционный альянс Центральной Азии: инвестиционные проекты Кыргызстана, привлечение инвестиций и сопровождение инвесторов."],
+    projects: ["Инвестиционные проекты Кыргызстана — каталог | IACA", "Каталог инвестиционных проектов Кыргызстана: {n} проектов в энергетике, АПК, туризме, промышленности и логистике. Фильтры по отрасли, региону и сумме."],
     investors: ["Инвестиции в Кыргызстан: возможности для инвесторов | IACA", "Инвестиционные возможности Кыргызстана для иностранных инвесторов: отрасли, проекты, подготовка сделок и сопровождение переговоров. Местный партнёр — IACA."],
     entrepreneurs: ["Привлечение инвестиций в проекты Кыргызстана | IACA", "Подготовка бизнес-проектов Кыргызстана к привлечению инвестиций: паспорт проекта, финансовая модель, презентация, поиск инвестора и переговоры."],
     services: ["Сопровождение инвесторов в Кыргызстане — услуги | IACA", "Услуги IACA: сопровождение инвесторов и инвестиционных проектов в Кыргызстане и Центральной Азии — анализ, документы, переговоры, сопровождение этапов."],
@@ -17,7 +17,7 @@ const SEO_TEXT = {
     country: "Кыргызстан",
   },
   en: {
-    home: ["Investment in Kyrgyzstan & Central Asia — IACA", "IACA, the Investment Alliance of Central Asia: investment projects in Kyrgyzstan, capital raising and investor support — a project catalog, assessment and negotiations."],
+    home: ["Investment in Kyrgyzstan & Central Asia — IACA", "IACA, the Investment Alliance of Central Asia: investment projects in Kyrgyzstan, capital raising and investor support from first contact to the deal."],
     projects: ["Investment Projects in Kyrgyzstan — Catalog | IACA", "Catalog of {n} investment projects in Kyrgyzstan: energy, agribusiness, tourism, industry and logistics. Filter by sector, region and investment size."],
     investors: ["Invest in Kyrgyzstan: Investment Opportunities | IACA", "Investment opportunities in Kyrgyzstan for foreign investors: sectors, projects, deal preparation and support in negotiations. Your local partner — IACA."],
     entrepreneurs: ["Raise Investment for Projects in Kyrgyzstan | IACA", "Preparing business projects in Kyrgyzstan to attract investment: project passport, financial model, presentation, investor search and negotiations."],
