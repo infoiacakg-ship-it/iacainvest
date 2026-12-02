@@ -28,7 +28,7 @@ r=await post({...card,iacaId:'IACA-003',title:'Индустриальный па
 rec=JSON.parse(env.BUCKET.data.get('projects/'+full));assert.equal(rec.published,false);assert.equal(rec.initiatorType,'');assert.equal(rec.financials.length,2);rec.published=true;env.BUCKET.data.set('projects/'+full,JSON.stringify(rec));
 const fullPage=await (await app.fetch(new Request(origin+'/ru/projects/'+full),env)).text();
 assert.ok(fullPage.includes('850 000 тыс. сом')&&fullPage.includes('6 - 7 лет'),'financial figures shown');assert.ok(fullPage.includes('Чуйская область, Жайылский район'),'location shown');
-assert.ok(!fullPage.includes('<dt>Тип инициатора</dt>'),'unknown initiator type is not shown');assert.ok(tbdPage.includes('<dt>Тип инициатора</dt>'),'known initiator type is shown');
+assert.ok(!fullPage.includes('<dt>Тип инициатора</dt>'),'unknown initiator type is not shown');assert.ok(!tbdPage.includes('<dt>Тип инициатора</dt>'),'initiator type is never shown publicly (owner decision)');
 assert.equal((await post({...card,iacaId:'IACA-004',financials:[{label:'',value:'x'}]})).status,400);
 assert.equal((await post({...card,iacaId:'IACA-004',initiatorType:'alien'})).status,400);
 const jpeg=Buffer.from([255,216,255,224,0,16,74,70,73,70,0,1,1,0,0,1,0,1,0,0,255,217]).toString('base64');

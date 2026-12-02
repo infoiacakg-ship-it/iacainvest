@@ -13,13 +13,13 @@ assert.equal((await save({title:'Плохой',initiatorType:'bank'})).status,40
 const page=async q=>(await call('/ru/projects'+q)).text();
 let html=await page('');
 assert.equal((html.match(/<select id="region-filter"[\s\S]*?<\/select>/)[0].match(/<option value="[a-z-]+"/g)||[]).length,9);
-assert.equal((html.match(/<select id="initiator-filter"[\s\S]*?<\/select>/)[0].match(/<option value="[a-z]+"/g)||[]).length,6);
+assert.ok(!html.includes('id="initiator-filter"'),'initiator filter hidden (owner decision)');
 assert.ok(html.includes('id="sector-filter"'));
-for(const lang of ['ky','en','zh','tr','ar'])assert.ok((await (await call('/'+lang+'/projects')).text()).includes('id="initiator-filter"'));
+for(const lang of ['ky','en','zh','tr','ar'])assert.ok(!(await (await call('/'+lang+'/projects')).text()).includes('id="initiator-filter"'));
 html=await page('?region=naryn');assert.ok(html.includes('ГЭС в Нарыне'));assert.ok(!html.includes('Цех в Бишкеке'));
-html=await page('?initiator=company');assert.ok(html.includes('Цех в Бишкеке'));assert.ok(!html.includes('ГЭС в Нарыне'));
+html=await page('?initiator=company');assert.ok(html.includes('Цех в Бишкеке')&&html.includes('ГЭС в Нарыне'),'initiator param ignored');
 html=await page('?region=chui');assert.ok(html.includes('Старый проект'));assert.ok(!html.includes('ГЭС в Нарыне'));
-html=await page('?region=naryn&initiator=company');assert.ok(html.includes('По выбранным условиям проекты не найдены'));
+html=await page('?region=naryn&initiator=company');assert.ok(html.includes('ГЭС в Нарыне'));
 html=await page('?region=unknown');assert.ok(html.includes('ГЭС в Нарыне')&&html.includes('Цех в Бишкеке'));
 html=await page('?region=naryn');assert.ok(/href="\/en\/projects\?region=naryn"/.test(html));
 console.log('PASS: catalog keeps the sector filter and adds 9 regions and 4 initiator types in six languages; CMS validates both, legacy "Регион:" text is recognised, filters combine and survive language switching.');
