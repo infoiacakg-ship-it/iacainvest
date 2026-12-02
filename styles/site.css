@@ -3456,3 +3456,58 @@ a.contact-channel:hover .contact-channel-value {
     padding-left: 10px;
   }
 }
+/* ---------- WhatsApp: green pill with text (owner's variant 1) ---------- */
+.whatsapp-quick-access,
+.whatsapp-quick-access:hover {
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 13px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+}
+.whatsapp-quick-access::before {
+  border-radius: 999px;
+}
+.whatsapp-quick-access svg,
+.whatsapp-quick-access:hover svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.whatsapp-quick-access .whatsapp-quick-label,
+.whatsapp-quick-access:hover .whatsapp-quick-label,
+.whatsapp-quick-access:focus-visible .whatsapp-quick-label {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  overflow: visible;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  white-space: nowrap;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+@media (max-width: 720px) {
+  .whatsapp-quick-access,
+  .whatsapp-quick-access:hover {
+    width: auto;
+    height: auto;
+    padding: 9px 16px 9px 11px;
+    inset-inline-end: 14px;
+    bottom: 14px;
+  }
+  .whatsapp-quick-access .whatsapp-quick-label {
+    font-size: 0.875rem;
+  }
+}
