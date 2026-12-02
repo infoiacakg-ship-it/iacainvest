@@ -32,7 +32,7 @@
 - Осталось: Resend в админке → INTAKE_ENABLED=true → через неделю стабильной работы отключить старый сайт.
 - Владелец просит отчитываться о каждом действии; поправки присылает с телефона.
 - База проектов на Google Drive: «IACA — База инвестиционных проектов» (1H9GYvkxyqgAvRabh3Hd5OeEAc_Kg2-R5),
-  реестр «IACA — Единый реестр проектов» (1F6haVLzDKMm-RMj2rocPZ6PEROftPHmoqWlRpdAu5sU). Владелец заполняет с нуля.
+  реестр «IACA — Единый реестр проектов» (1CekzVdaK5AQoc--LEqWD761iS4LSpioz9zUmuObf7bU). Владелец заполняет с нуля.
   Автоматика — Apps Script из integrations/google-drive (см. README там); сайт принимает карточки на
   /api/integrations/drive/projects (секрет DRIVE_SYNC_SECRET), они приходят неопубликованными («Ожидает публикации»).
 - Сектора сайта = 20 отраслей базы (добавлены food, trade, health, education, infrastructure, ecology, finance, textile, materials, telecom, sport);
