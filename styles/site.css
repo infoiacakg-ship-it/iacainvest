@@ -3330,3 +3330,29 @@ a.contact-channel:hover .contact-channel-value {
 .hp input {
   width: 1px !important;
 }
+/* News: sources and photo credits at the very bottom, small and muted */
+.news-article-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.news-sources {
+  grid-column: 1 / -1;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #7a858d;
+}
+.news-sources p {
+  margin: 0 0 4px;
+}
+.news-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.news-sources a:hover {
+  color: var(--navy);
+}

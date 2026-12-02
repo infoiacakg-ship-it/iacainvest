@@ -1,0 +1,27 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const code=fs.readFileSync(new URL('../dist/server/index.js',import.meta.url),'utf8'),{default:app}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+class B{data=new Map();async get(k){const o=this.data.get(k);return o==null?null:{json:async()=>JSON.parse(o),text:async()=>String(o),body:new Response(o).body}}async put(k,v){this.data.set(k,v);return{etag:'1'}}async delete(k){this.data.delete(k)}async list({prefix}){return{objects:[...this.data.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}
+const drive='d'.repeat(40),key='k'.repeat(40),env={BUCKET:new B(),DRIVE_SYNC_SECRET:drive},o='https://x.test';
+const call=(path,method='GET',body,headers={})=>app.fetch(new Request(o+path,{method,headers:{'content-type':'application/json',...headers},body:body&&JSON.stringify(body)}),env);
+assert.equal((await call('/api/integrations/news','GET',undefined,{'x-news-key':key})).status,401,'no key configured yet');
+assert.equal((await call('/api/integrations/news/claim','POST',{}, {'x-news-key':key})).status,401,'claim needs the drive secret');
+assert.equal((await call('/api/integrations/news/claim','POST',{}, {'x-news-key':key,authorization:'Bearer '+drive})).status,200);
+assert.ok(![...env.BUCKET.data.values()].some(v=>String(v).includes(key)),'only a hash is stored');
+const long='Абзац новости. '.repeat(20);
+const items=Object.fromEntries(['ru','ky','en','zh','tr','ar'].map(l=>[l,{title:'Заголовок '+l,body:long,summary:'Кратко '+l,imageAlt:'Описание фото '+l}]));
+const jpeg=Buffer.from([0xff,0xd8,0xff,0xe0,0,0x10,0x4a,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xff,0xd9]).toString('base64');
+const news={newsKey:'kg-test-news-2026-12-02',sources:[{name:'Национальное агентство по инвестициям КР',url:'https://invest.gov.kg/ru/news/1'},{name:'Кабар',url:'https://kabar.kg/news/2'}],sector:'news',relatedProjects:['IACA-001'],items,images:[{ext:'jpg',data:jpeg,credit:'Иван Иванов / Wikimedia Commons',license:'CC BY-SA 4.0',pageUrl:'https://commons.wikimedia.org/wiki/File:X.jpg'}]};
+const H={'x-news-key':key};
+assert.equal((await call('/api/integrations/news','POST',{...news,items:{ru:items.ru}},H)).status,400,'all six languages are required');
+assert.equal((await call('/api/integrations/news','POST',{...news,sources:[{name:'X',url:'http://insecure'}]},H)).status,400);
+let r=await call('/api/integrations/news','POST',news,H);assert.equal(r.status,201);const {ids}=await r.json();assert.equal(Object.keys(ids).length,6);
+assert.equal((await call('/api/integrations/news','POST',{...news,newsKey:'another-key-123'},H)).status,409,'same source article is not published twice');
+assert.equal((await call('/api/integrations/news','POST',news,H)).status,409);
+const page=await (await call('/ru/media/'+ids.ru)).text();
+assert.ok(/<footer class="news-sources"><p>Источники: <a href="https:\/\/invest.gov.kg\/ru\/news\/1"[^>]*>Национальное агентство по инвестициям КР<\/a>, <a href="https:\/\/kabar.kg\/news\/2"/.test(page),'all sources with links at the bottom');
+assert.ok(page.includes('<p>Фото: Иван Иванов / Wikimedia Commons ('),'photo credit');assert.ok(page.includes('Иллюстративное фото'));
+assert.ok(page.includes('alt="Описание фото ru"'));
+for(const l of ['en','zh','ar'])assert.ok(page.includes(`hreflang="${l}" href="${o}/${l}/media/${ids[l]}"`),'language versions are linked');
+const en=await (await call('/en/media/'+ids.en)).text();assert.ok(en.includes('Sources: <a'));assert.ok(en.includes('Photo: Иван Иванов'));
+const list=await (await call('/api/integrations/news','GET',undefined,H)).json();assert.equal(list.news[0].newsKey,'kg-test-news-2026-12-02');
+console.log('PASS: news pipeline endpoint — hashed key set via the Drive secret, six languages required, duplicates refused, sources and photo credits at the bottom with links, language versions linked.');

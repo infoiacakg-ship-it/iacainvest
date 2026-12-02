@@ -189,15 +189,30 @@ const ANALYTICS_PRIVACY = {
 
 // News pages: words used around a single news item.
 const SEO_NEWS = {
-  ru: { suffix: "Новости IACA", readMore: "Читать полностью", back: "Все новости и аналитика", crumb: "Новости и аналитика" },
-  en: { suffix: "IACA News", readMore: "Read more", back: "All news and insights", crumb: "News and insights" },
-  zh: { suffix: "IACA 新闻", readMore: "阅读全文", back: "全部新闻与分析", crumb: "新闻与分析" },
-  tr: { suffix: "IACA Haberleri", readMore: "Devamını oku", back: "Tüm haberler ve analizler", crumb: "Haberler ve analizler" },
-  ky: { suffix: "IACA жаңылыктары", readMore: "Толук окуу", back: "Бардык жаңылыктар жана талдоолор", crumb: "Жаңылыктар жана талдоолор" },
-  ar: { suffix: "أخبار IACA", readMore: "اقرأ المزيد", back: "جميع الأخبار والتحليلات", crumb: "الأخبار والتحليلات" },
+  ru: { suffix: "Новости IACA", readMore: "Читать полностью", back: "Все новости и аналитика", crumb: "Новости и аналитика", source: "Источник", sources: "Источники", photo: "Фото", illustration: "Иллюстративное фото", related: "Проекты IACA по теме" },
+  en: { suffix: "IACA News", readMore: "Read more", back: "All news and insights", crumb: "News and insights", source: "Source", sources: "Sources", photo: "Photo", illustration: "Illustrative photo", related: "Related IACA projects" },
+  zh: { suffix: "IACA 新闻", readMore: "阅读全文", back: "全部新闻与分析", crumb: "新闻与分析", source: "来源", sources: "来源", photo: "图片", illustration: "示意图片", related: "相关 IACA 项目" },
+  tr: { suffix: "IACA Haberleri", readMore: "Devamını oku", back: "Tüm haberler ve analizler", crumb: "Haberler ve analizler", source: "Kaynak", sources: "Kaynaklar", photo: "Fotoğraf", illustration: "Temsili fotoğraf", related: "İlgili IACA projeleri" },
+  ky: { suffix: "IACA жаңылыктары", readMore: "Толук окуу", back: "Бардык жаңылыктар жана талдоолор", crumb: "Жаңылыктар жана талдоолор", source: "Булак", sources: "Булактар", photo: "Сүрөт", illustration: "Иллюстрациялык сүрөт", related: "Темага тиешелүү IACA долбоорлору" },
+  ar: { suffix: "أخبار IACA", readMore: "اقرأ المزيد", back: "جميع الأخبار والتحليلات", crumb: "الأخبار والتحليلات", source: "المصدر", sources: "المصادر", photo: "الصورة", illustration: "صورة توضيحية", related: "مشاريع IACA ذات الصلة" },
 };
 const seoDate = (iso, lang) => {
   const d = new Date(iso || "");
   if (isNaN(d)) return "";
   try { return new Intl.DateTimeFormat({ ru: "ru-RU", ky: "ky-KG", en: "en-GB", zh: "zh-CN", tr: "tr-TR", ar: "ar" }[lang] || "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch { return d.toISOString().slice(0, 10); }
 };
+
+// Bottom of every news item: all sources (with a direct link to the original) and photo credits, small and muted.
+function newsFooter(item, lang) {
+  const N = SEO_NEWS[lang] || SEO_NEWS.en;
+  const sources = (item.sources && item.sources.length ? item.sources : item.sourceUrl ? [{ name: item.sourceName, url: item.sourceUrl }] : []).filter((s) => s.url);
+  const photos = (item.media || []).filter((m) => m.credit);
+  const credit = (m) => esc(m.credit) + (m.license ? ` (${m.pageUrl ? `<a href="${esc(m.pageUrl)}" rel="noopener nofollow" target="_blank">${esc(m.license)}</a>` : esc(m.license)})` : "");
+  if (!sources.length && !photos.length) return "";
+  return (
+    `<footer class="news-sources">` +
+    (sources.length ? `<p>${esc(sources.length > 1 ? N.sources : N.source)}: ${sources.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name || s.url)}</a>`).join(", ")}</p>` : "") +
+    (photos.length ? `<p>${esc(N.photo)}: ${[...new Map(photos.map((m) => [m.credit + m.license, m])).values()].map(credit).join(", ")}</p>` : "") +
+    `</footer>`
+  );
+}

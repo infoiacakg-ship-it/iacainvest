@@ -471,11 +471,17 @@ async function page(request, env) {
         date = seoDate(item.createdAt, lang);
       body =
         `<section class="page-head"><div class="wrap"><a class="back-link" href="${base}/media">${esc(N.back)}</a><div class="eyebrow">${esc(item.sector === "analytics" ? t.analytics : t.news)}${date ? ` · <time datetime="${esc(String(item.createdAt).slice(0, 10))}">${esc(date)}</time>` : ""}</div><h1>${esc(item.title)}</h1></div></section>` +
-        `<section class="section"><div class="wrap"><article class="news-article news-single"><div class="news-article-body prose">${richText(item.body)}${mediaGallery(rest, "news", t)}</div>${image ? `<figure class="news-article-figure"><img src="/_media/news/${esc(item.id)}/${esc(image.id)}" alt="${esc(image.alt || item.title)}" fetchpriority="high" decoding="async"></figure>` : ""}</article></div></section>`;
+        `<section class="section"><div class="wrap"><article class="news-article news-single"><div class="news-article-body prose">${richText(item.body)}${mediaGallery(rest, "news", t)}</div>${image ? `<figure class="news-article-figure"><img src="/_media/news/${esc(item.id)}/${esc(image.id)}" alt="${esc(image.alt || item.title)}" fetchpriority="high" decoding="async">${image.caption || image.illustrative ? `<figcaption>${esc([image.caption, image.illustrative ? N.illustration : ""].filter(Boolean).join(" · "))}</figcaption>` : ""}</figure>` : ""}${newsFooter(item, lang)}</article></div></section>` +
+        (() => {
+          const rel = (item.relatedProjects || []).map((id) => pr.find((p) => p.iacaId === id)).filter(Boolean);
+          return rel.length ? `<section class="section project-related"><div class="wrap"><h2>${esc(N.related)}</h2>${projects(rel, t, lang, settings)}</div></section>` : "";
+        })();
       seo.image = image ? `${u.origin}/_media/news/${item.id}/${image.id}` : "";
       seo.meta = { title: seoClip(item.title, 70) + " | " + N.suffix, description: seoClip(item.summary || excerpt(item.body, 400), 158) };
       seo.path = base + "/media/" + item.id;
-      seo.alternates = [[lang, u.origin + seo.path]];
+      seo.alternates = item.newsKey
+        ? allNews.filter((n) => n.newsKey === item.newsKey && n.published !== false && langs.includes(n.lang)).map((n) => [n.lang, u.origin + "/" + n.lang + "/media/" + n.id])
+        : [[lang, u.origin + seo.path]];
       seo.crumbs = [home, { name: N.crumb, url: u.origin + base + "/media" }, { name: item.title, url: u.origin + seo.path }];
       seo.project = {
         "@type": item.sector === "analytics" ? "Article" : "NewsArticle",
@@ -613,6 +619,7 @@ async function page(request, env) {
 const json = (data, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 async function api(request, env, u) {
   if (u.pathname === "/api/integrations/drive/projects") return driveSyncAPI(request, env);
+  if (u.pathname === "/api/integrations/news" || u.pathname === "/api/integrations/news/claim") return newsSyncAPI(request, env, u);
   if (request.method !== "GET") {
     if (request.headers.get("origin") !== u.origin) return json({ error: "Forbidden origin" }, 403);
     if (
