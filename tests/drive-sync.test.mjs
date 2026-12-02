@@ -1,0 +1,20 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const code=fs.readFileSync(new URL('../dist/server/index.js',import.meta.url),'utf8'),{default:app}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+class Bucket{data=new Map();async get(k){const o=this.data.get(k);return o?{json:async()=>JSON.parse(o)}:null}async put(k,v){this.data.set(k,v);return {etag:'1'}}async delete(k){this.data.delete(k)}async list({prefix}){return {objects:[...this.data.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}
+const secret='s'.repeat(40),env={BUCKET:new Bucket(),DRIVE_SYNC_SECRET:secret,ADMIN_USER_IDS:'owner'},origin='https://example.test';
+const post=(data,auth='Bearer '+secret)=>app.fetch(new Request(origin+'/api/integrations/drive/projects',{method:'POST',headers:{'content-type':'application/json',...(auth?{authorization:auth}:{})},body:JSON.stringify(data)}),env);
+const card={iacaId:'IACA-0001',title:'МГЭС на реке',summary:'Малая ГЭС 20 МВт.',body:'О проекте\nМалая ГЭС.',initiatorName:'ОАО «Чакан ГЭС»',initiatorType:'state',industry:'Энергетика',regionId:'osh-region',locality:'Папанское водохранилище',amountUSD:26000000,documentUrl:'https://drive.google.com/file/d/abc/view'};
+assert.equal((await post(card,null)).status,401);
+assert.equal((await post(card,'Bearer '+'x'.repeat(40))).status,401);
+assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+secret}}),{BUCKET:env.BUCKET})).status,401);
+assert.equal((await post({...card,industry:'Космос'})).status,400);
+assert.equal((await post({...card,documentUrl:'https://evil.test/x'})).status,400);
+let r=await post(card);assert.equal(r.status,201);const {id}=await r.json();
+let rec=JSON.parse(env.BUCKET.data.get('projects/'+id));assert.equal(rec.published,false);assert.equal(rec.reviewStatus,'pending');assert.equal(rec.sectorId,'energy');assert.equal(rec.iacaId,'IACA-0001');
+assert.equal((await (await app.fetch(new Request(origin+'/ru/projects'),env)).text()).includes('МГЭС на реке'),false);
+r=await post({...card,title:'МГЭС на реке (обновлено)'});assert.equal(r.status,200);assert.equal((await r.json()).id,id);assert.equal([...env.BUCKET.data.keys()].filter(k=>k.startsWith('projects/')).length,1);
+rec=JSON.parse(env.BUCKET.data.get('projects/'+id));rec.published=true;env.BUCKET.data.set('projects/'+id,JSON.stringify(rec));
+await post({...card,summary:'Новая версия'});rec=JSON.parse(env.BUCKET.data.get('projects/'+id));assert.equal(rec.published,true);assert.equal(rec.summary,'Новая версия');
+const html=await (await app.fetch(new Request(origin+'/ru/projects/'+id),env)).text();assert.ok(html.includes('МГЭС на реке'));assert.ok(!html.includes('drive.google.com/file/d/abc'));
+const st=await (await app.fetch(new Request(origin+'/api/integrations/drive/projects',{headers:{authorization:'Bearer '+secret}}),env)).json();assert.deepEqual(st.projects.map(x=>[x.iacaId,x.published]),[['IACA-0001',true]]);assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects'),env)).status,401);
+console.log('PASS: Drive integration requires the shared secret, validates cards, creates pending (unpublished) projects, updates by IACA ID without duplicates, keeps the published state and never exposes the Drive document link publicly.');

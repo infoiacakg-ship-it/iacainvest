@@ -31,3 +31,9 @@
 - Тестовые проекты владелец удалил в админке (резервные копии в backups/). Новые проекты придут PDF в Google Drive «IACA — проекты для сайта» (17GVOkGX0OrThqFZf9WeluMh5_tPar8fj) → черновики → публикация после «публикуй».
 - Осталось: Resend в админке → INTAKE_ENABLED=true → через неделю стабильной работы отключить старый сайт.
 - Владелец просит отчитываться о каждом действии; поправки присылает с телефона.
+- База проектов на Google Drive: «IACA — База инвестиционных проектов» (1H9GYvkxyqgAvRabh3Hd5OeEAc_Kg2-R5),
+  реестр «IACA — Единый реестр проектов» (1F6haVLzDKMm-RMj2rocPZ6PEROftPHmoqWlRpdAu5sU). Владелец заполняет с нуля.
+  Автоматика — Apps Script из integrations/google-drive (см. README там); сайт принимает карточки на
+  /api/integrations/drive/projects (секрет DRIVE_SYNC_SECRET), они приходят неопубликованными («Ожидает публикации»).
+- Сектора сайта = 16 отраслей базы (добавлены food, trade, health, education, infrastructure, ecology, finance);
+  типы инициатора + ppp, other. Три старых проекта на сайте не трогать.

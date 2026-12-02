@@ -15,7 +15,28 @@ const projectInitiatorTypes = [
   ["municipal", { ru: "Орган местного самоуправления", ky: "Жергиликтүү өз алдынча башкаруу органы", en: "Local self-government body", zh: "地方自治机关", tr: "Yerel yönetim kurumu", ar: "هيئة حكم محلي" }],
   ["company", { ru: "Частная компания", ky: "Жеке компания", en: "Private company", zh: "私营公司", tr: "Özel şirket", ar: "شركة خاصة" }],
   ["entrepreneur", { ru: "Индивидуальный предприниматель", ky: "Жеке ишкер", en: "Individual entrepreneur", zh: "个体工商户", tr: "Bireysel girişimci", ar: "رائد أعمال فردي" }],
+  ["ppp", { ru: "Государственно-частное партнёрство", ky: "Мамлекеттик-жеке өнөктөштүк", en: "Public-private partnership", zh: "政府和社会资本合作", tr: "Kamu-özel ortaklığı", ar: "شراكة بين القطاعين العام والخاص" }],
+  ["other", { ru: "Другие инициаторы", ky: "Башка демилгечилер", en: "Other initiators", zh: "其他发起方", tr: "Diğer girişimciler", ar: "جهات مبادرة أخرى" }],
 ];
+// Drive database industry names (Russian, as used in Google Drive folders) → site sector ids.
+const projectIndustrySectors = {
+  "Сельское хозяйство": "agriculture",
+  "Пищевая промышленность": "food",
+  "Промышленность и производство": "industry",
+  "Строительство и недвижимость": "construction",
+  "Туризм и гостиничный бизнес": "tourism",
+  "Энергетика": "energy",
+  "Горнодобывающая промышленность": "mining",
+  "Транспорт и логистика": "logistics",
+  "Торговля и услуги": "trade",
+  "Информационные технологии": "technology",
+  "Здравоохранение": "health",
+  "Образование": "education",
+  "Инфраструктура": "infrastructure",
+  "Экология и переработка отходов": "ecology",
+  "Финансовый сектор": "finance",
+  "Другие отрасли": "other",
+};
 const classLabel = (list, id, lang) => {
   const item = list.find(([key]) => key === id);
   return item ? item[1][lang] || item[1].en : "";
