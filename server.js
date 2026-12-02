@@ -101,9 +101,21 @@ async function list(env, kind) {
     objects.push(...result.objects);
     cursor = result.truncated ? result.cursor : undefined;
   } while (cursor);
+  // Shared edge cache keyed by a fingerprint of every key+etag: a cold isolate gets all records in one read.
+  const shared = typeof caches !== "undefined" && objects.length && objects.every((o) => o.etag) ? caches.default : null;
+  let cacheKey;
+  if (shared) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(objects.map((o) => o.key + ":" + o.etag).join("|")));
+    cacheKey = new Request(`https://records-cache.iacainvest.invalid/${kind}/${[...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("")}`);
+    const cached = await shared.match(cacheKey).catch(() => null);
+    if (cached) {
+      const records = await cached.json();
+      objects.forEach((o, i) => records[i] && recordCache.set(o.key, { etag: o.etag, record: records[i] }));
+      return records.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    }
+  }
   // Isolate-level cache: R2 list() returns each object's etag, so only new or changed records are read again.
-  return (
-    await Promise.all(
+  const loaded = await Promise.all(
       objects.map(async (o) => {
         const hit = o.etag && recordCache.get(o.key);
         if (hit && hit.etag === o.etag) return hit.record;
@@ -112,10 +124,9 @@ async function list(env, kind) {
         if (record && o.etag) recordCache.set(o.key, { etag: o.etag, record });
         return record;
       }),
-    )
-  )
-    .filter(Boolean)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  );
+  if (shared) await shared.put(cacheKey, new Response(JSON.stringify(loaded), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } })).catch(() => {});
+  return loaded.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 function localized(x, lang) {
   return x.lang === lang;
