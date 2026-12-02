@@ -47,6 +47,10 @@ async function cmsSitemap(env,u){
   const out=[];
   for(const p of ['','investors','entrepreneurs','projects','services','media','contacts']){const alts=langs.map(l=>[l,u.origin+'/'+l+(p?'/'+p:'')]);alts.push(['x-default',u.origin+'/en'+(p?'/'+p:'')]);for(const[,h]of alts.slice(0,langs.length))out.push(entry(h,alts,p==='projects'?latest:''))}
   for(const p of custom)out.push(entry(u.origin+'/'+p.lang+'/'+p.slug,[],p.updatedAt));
+  // Sector and region landing pages of the catalog (only those with published projects).
+  const settings=await cmsSettings(env);const land=new Map();
+  for(const p of pub){const keys=[['sector',projectSector(p,settings).id],['region',projectRegionId(p)]];for(const [k,v] of keys){if(!v||String(v).startsWith('legacy:'))continue;const id=k+'='+v;if(!land.has(id))land.set(id,new Set());land.get(id).add(p.lang)}}
+  for(const [id,ls] of land){const alts=[...ls].map(l=>[l,u.origin+'/'+l+'/projects?'+id]);for(const [,h] of alts)out.push(entry(h,alts.length>1?alts:[],latest))}
   const groups=new Map();for(const p of pub){const k=p.iacaId||p.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)}
   for(const g of groups.values()){const alts=g.map(p=>[p.lang,u.origin+'/'+p.lang+'/projects/'+p.id]);const def=g.find(p=>p.lang==='en')||g.find(p=>p.lang==='ru');if(def&&g.length>1)alts.push(['x-default',u.origin+'/'+def.lang+'/projects/'+def.id]);for(const p of g)out.push(entry(u.origin+'/'+p.lang+'/projects/'+p.id,g.length>1?alts:[],p.updatedAt))}
   return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+out.join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=3600'}})}

@@ -92,6 +92,15 @@ const SEO_TEXT = {
     country: "قيرغيزستان",
   },
 };
+// Landing pages for one sector or one region of the catalog (indexable, own title and heading).
+const SEO_LANDING = {
+  ru: { sector: ["{label}: инвестиционные проекты Кыргызстана | IACA", "{label} — инвестиционные проекты в Кыргызстане: {n} проектов с описанием, суммой инвестиций и регионом. Обсудите участие с IACA.", "{label}: инвестиционные проекты"], region: ["Инвестиционные проекты: {label} | IACA", "Инвестиционные проекты, {label}: {n} проектов в разных отраслях с описанием и суммой инвестиций. Сопровождение инвесторов — IACA.", "Инвестиционные проекты: {label}"] },
+  en: { sector: ["{label} Investment Projects in Kyrgyzstan | IACA", "{label} investment projects in Kyrgyzstan: {n} projects with description, investment amount and region. Discuss participation with IACA.", "{label}: investment projects"], region: ["Investment Projects in {label}, Kyrgyzstan | IACA", "Investment projects in {label}, Kyrgyzstan: {n} projects across sectors with description and investment amount. Investor support by IACA.", "Investment projects: {label}"] },
+  zh: { sector: ["吉尔吉斯斯坦{label}投资项目 | IACA", "吉尔吉斯斯坦{label}投资项目：共 {n} 个项目，含项目介绍、投资额和地区。欢迎与 IACA 洽谈合作。", "{label}：投资项目"], region: ["{label}投资项目 | IACA", "{label}投资项目：共 {n} 个项目，涵盖多个行业，含项目介绍和投资额。IACA 提供投资者服务。", "投资项目：{label}"] },
+  tr: { sector: ["Kırgızistan'da {label} Yatırım Projeleri | IACA", "Kırgızistan'da {label} yatırım projeleri: açıklama, yatırım tutarı ve bölge bilgisiyle {n} proje. Katılımı IACA ile görüşün.", "{label}: yatırım projeleri"], region: ["Yatırım Projeleri: {label} | IACA", "{label} yatırım projeleri: farklı sektörlerde, açıklama ve yatırım tutarıyla {n} proje. Yatırımcı desteği: IACA.", "Yatırım projeleri: {label}"] },
+  ky: { sector: ["{label}: Кыргызстандын инвестициялык долбоорлору | IACA", "{label} тармагындагы Кыргызстандын инвестициялык долбоорлору: {n} долбоор, сүрөттөмөсү, инвестиция көлөмү жана аймагы менен.", "{label}: инвестициялык долбоорлор"], region: ["Инвестициялык долбоорлор: {label} | IACA", "{label}: ар кайсы тармактагы {n} инвестициялык долбоор, сүрөттөмөсү жана инвестиция көлөмү менен. IACA инвесторлорду коштойт.", "Инвестициялык долбоорлор: {label}"] },
+  ar: { sector: ["مشاريع {label} الاستثمارية في قيرغيزستان | IACA", "مشاريع استثمارية في قطاع {label} في قيرغيزستان: {n} مشروعًا مع الوصف وحجم الاستثمار والمنطقة. ناقش المشاركة مع IACA.", "{label}: مشاريع استثمارية"], region: ["المشاريع الاستثمارية: {label} | IACA", "المشاريع الاستثمارية في {label}: {n} مشروعًا في قطاعات مختلفة مع الوصف وحجم الاستثمار. دعم المستثمرين من IACA.", "المشاريع الاستثمارية: {label}"] },
+};
 const seoFill = (tpl, values) => tpl.replace(/\{(\w+)\}/g, (_m, k) => String(values[k] ?? ""));
 // Cut at a word boundary so search snippets never end mid-word.
 function seoClip(text, max = 160) {
@@ -156,4 +165,9 @@ function seoStructuredData({ origin, lang, route, canonical, title, description,
   if (items.length)
     graph.push({ "@type": "ItemList", name: title, numberOfItems: items.length, itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.url, name: it.name })) });
   return `<script type="application/ld+json" nonce="__NONCE_PLACEHOLDER__">${seoJson({ "@context": "https://schema.org", "@graph": graph })}</script>`;
+}
+
+function seoLanding(kind, lang, label, n) {
+  const L = (SEO_LANDING[lang] || SEO_LANDING.en)[kind];
+  return { title: seoFill(L[0], { label, n }), description: seoClip(seoFill(L[1], { label, n })), heading: seoFill(L[2], { label, n }) };
 }
