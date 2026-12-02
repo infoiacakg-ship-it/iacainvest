@@ -95,7 +95,8 @@ async function driveSyncAPI(request, env) {
   const original = card.lang === "ru" ? null : all.find((p) => p.iacaId === card.iacaId && (p.lang || "ru") === "ru");
   const now = new Date().toISOString();
   const record = {
-    ...(existing || { id: crypto.randomUUID(), media: original ? original.media || [] : [], createdAt: now, published: false, lang: card.lang, stage: "", financials: [], parameters: [], participation: "", location: "" }),
+    // A translation follows the publication state of the approved Russian card (drafts stay drafts).
+    ...(existing || { id: crypto.randomUUID(), media: original ? original.media || [] : [], createdAt: now, published: !!original && original.published !== false, lang: card.lang, stage: "", financials: [], parameters: [], participation: "", location: "" }),
     iacaId: card.iacaId,
     source: "google-drive",
     title: card.title,
@@ -128,6 +129,10 @@ async function driveSyncAPI(request, env) {
   }
   // Never publish automatically: new cards wait for an administrator; updates keep the current state.
   if (!existing) record.reviewStatus = "pending";
+  if (original) {
+    record.published = original.published !== false;
+    record.reviewStatus = record.published ? "approved" : "pending";
+  }
   await env.BUCKET.put("projects/" + record.id, JSON.stringify(record));
   return json({ ok: true, id: record.id, created: !existing, published: record.published !== false }, existing ? 200 : 201);
 }

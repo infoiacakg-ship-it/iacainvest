@@ -41,3 +41,11 @@ assert.equal((await post({...card,iacaId:'IACA-006',images:[{name:'x.jpg',data:B
 assert.equal((await post({...card,iacaId:'IACA-006',images:[{name:'x.exe',data:jpeg}]})).status,400);
 const st=await (await app.fetch(new Request(origin+'/api/integrations/drive/projects',{headers:{authorization:'Bearer '+secret}}),env)).json();assert.deepEqual(st.projects.map(x=>[x.iacaId,x.published]).sort(),[['IACA-001',true],['IACA-002',true],['IACA-003',true],['IACA-005',true]]);assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects'),env)).status,401);
 console.log('PASS: Drive integration requires the shared secret, validates cards, creates pending (unpublished) projects, updates by IACA ID without duplicates, keeps the published state and never exposes the Drive document link publicly; the IACA project ID (IACA-001) is shown on the catalog card and the project page; passport photos are stored as project media.');
+{const before=[...env.BUCKET.data.keys()].filter(k=>k.startsWith('projects/')).length;
+const ru=JSON.parse([...env.BUCKET.data.values()].find(v=>{try{const x=JSON.parse(v);return x.iacaId==='IACA-001'&&x.lang==='ru'}catch{return false}}));
+let r=await post({...card,lang:'en',title:'Small HPP on the river',summary:'Small HPP 20 MW.',body:'Small HPP.'});assert.equal(r.status,201);const en=await r.json();
+const rec=JSON.parse(env.BUCKET.data.get('projects/'+en.id));assert.equal(rec.lang,'en');assert.equal(rec.iacaId,'IACA-001');assert.equal(rec.published,ru.published!==false,'translation follows the Russian card');assert.deepEqual(rec.media,ru.media,'translation reuses the photos');
+assert.equal([...env.BUCKET.data.keys()].filter(k=>k.startsWith('projects/')).length,before+1);
+const page=await (await app.fetch(new Request(origin+'/en/projects/'+ru.id),env)).text();assert.ok(page.includes('Small HPP on the river'),'the Russian id opens the English card');assert.ok(page.includes('hreflang="ru"')&&page.includes('hreflang="en"'),'hreflang links both languages');
+assert.equal((await post({...card,lang:'xx'})).status,400);
+console.log('PASS: translations are separate cards linked by the IACA number, follow the Russian card publication, reuse its photos and are reachable from the Russian URL.')}
