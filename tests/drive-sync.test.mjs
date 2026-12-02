@@ -19,5 +19,10 @@ const html=await (await app.fetch(new Request(origin+'/ru/projects/'+id),env)).t
 assert.ok(html.includes('Идентификационный номер проекта:</span> IACA-001'),'project ID shown on the project page');
 const list=await (await app.fetch(new Request(origin+'/ru/projects'),env)).text();assert.ok(list.includes('<span class="project-number">№ IACA-001</span>'),'project ID shown on the catalog card');
 assert.equal((await post({...card,iacaId:'IACA-01'})).status,400);
-const st=await (await app.fetch(new Request(origin+'/api/integrations/drive/projects',{headers:{authorization:'Bearer '+secret}}),env)).json();assert.deepEqual(st.projects.map(x=>[x.iacaId,x.published]),[['IACA-001',true]]);assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects'),env)).status,401);
+r=await post({...card,iacaId:'IACA-002',title:'Проект без суммы',amountUSD:0});assert.equal(r.status,201);const tbd=(await r.json()).id;
+rec=JSON.parse(env.BUCKET.data.get('projects/'+tbd));rec.published=true;env.BUCKET.data.set('projects/'+tbd,JSON.stringify(rec));
+const tbdPage=await (await app.fetch(new Request(origin+'/ru/projects/'+tbd),env)).text();assert.ok(tbdPage.includes('<dd>Сумма уточняется</dd>'),'amount to be confirmed on the page');
+const tbdList=await (await app.fetch(new Request(origin+'/ru/projects'),env)).text();assert.ok(tbdList.includes('investment-amount-tbd">Сумма уточняется'),'amount to be confirmed on the card');
+assert.ok(!tbdPage.includes('ОАО «Чакан ГЭС»')&&!tbdList.includes('ОАО «Чакан ГЭС»'),'initiator name is never shown publicly');
+const st=await (await app.fetch(new Request(origin+'/api/integrations/drive/projects',{headers:{authorization:'Bearer '+secret}}),env)).json();assert.deepEqual(st.projects.map(x=>[x.iacaId,x.published]).sort(),[['IACA-001',true],['IACA-002',true]]);assert.equal((await app.fetch(new Request(origin+'/api/integrations/drive/projects'),env)).status,401);
 console.log('PASS: Drive integration requires the shared secret, validates cards, creates pending (unpublished) projects, updates by IACA ID without duplicates, keeps the published state and never exposes the Drive document link publicly; the IACA project ID (IACA-001) is shown on the catalog card and the project page.');
