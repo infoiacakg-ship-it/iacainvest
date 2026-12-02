@@ -3160,3 +3160,17 @@ a.contact-channel:hover .contact-channel-value {
   font: 700 1rem/1.2 var(--serif);
   letter-spacing: 0.03em;
 }
+/* Section headings: gold vertical bar instead of icon tiles (owner's variant 1) */
+.rich-card[data-icon] > h3:first-child::before,
+.project-block[data-icon] > h2::before,
+.project-block-cards > h2[data-icon]::before {
+  width: 4px;
+  height: 1.15em;
+  border-radius: 4px;
+  background: var(--gold);
+}
+.rich-card[data-icon] > h3:first-child,
+.project-block[data-icon] > h2,
+.project-block-cards > h2[data-icon] {
+  gap: 14px;
+}
