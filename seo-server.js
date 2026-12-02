@@ -172,9 +172,9 @@ function seoLanding(kind, lang, label, n) {
   return { title: seoFill(L[0], { label, n }), description: seoClip(seoFill(L[1], { label, n })), heading: seoFill(L[2], { label, n }) };
 }
 // Visitor statistics (Google tag / Google Analytics 4). Public pages only, never in the admin panel.
-const ANALYTICS_TAG = "GTM-TT5SSP2S";
+const ANALYTICS_ID = "G-4HL1ELVQM7"; // GA4 web stream «IACA сайт»
 function analyticsHead(nonce) {
-  return `<script async nonce="${nonce}" src="https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_TAG}"></script><script nonce="${nonce}">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>`;
+  return `<script async nonce="${nonce}" src="https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}"></script><script nonce="${nonce}">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ANALYTICS_ID}');</script>`;
 }
 const ANALYTICS_PRIVACY = {
   ru: ["Статистика посещений", "Сайт использует Google Analytics (Google LLC), чтобы понимать, какие страницы и проекты интересны посетителям. Google получает технические данные о посещении (просмотренные страницы, тип устройства и браузера, примерное местоположение) и может использовать файлы cookie. Отключить сбор статистики можно в настройках браузера (блокировка cookie) или с помощью дополнения Google Analytics Opt-out."],

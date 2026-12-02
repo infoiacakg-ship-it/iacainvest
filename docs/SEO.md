@@ -18,7 +18,7 @@
 - Google Search Console и Яндекс Вебмастер подтверждены по DNS (TXT в зоне Cloudflare). Доступа к ним у Claude нет — sitemap
   отправляет владелец: https://iacainvest.com/sitemap.xml
 - Bing Webmaster Tools — импорт из Google Search Console. Baidu (ziyuan.baidu.com) — для китайской версии.
-- Аналитики (GA4 / Метрика) на сайте нет — нужны ID счётчиков от владельца и строка в политике конфиденциальности.
+- Google Analytics 4: поток «IACA сайт», G-4HL1ELVQM7 (analyticsHead в seo-server.js, только публичные страницы); раздел в политике конфиденциальности. Яндекс Метрики нет.
 
 ## Хостинг
 - Cloudflare Workers Paid ($5/мес) включён владельцем 2026-12-02: при 1140+ карточках бесплатного лимита CPU (10 мс) не хватало (503 на холодном старте).
