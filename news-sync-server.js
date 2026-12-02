@@ -147,3 +147,18 @@ async function newsSyncAPI(request, env, u) {
   }
   return json({ ok: true, newsKey: data.newsKey, ids }, 201);
 }
+// POST /api/integrations/media — store one image (raw body, image/jpeg|png|webp, ≤3 MB) with the Drive-sync secret; returns the asset id.
+async function integrationsMediaAPI(request, env) {
+  if (!env.BUCKET) return json({ error: "Storage is not configured" }, 503);
+  if (request.method !== "POST" || !driveSyncAuthorized(request, env)) return json({ error: "Unauthorized" }, 401);
+  const type = (request.headers.get("content-type") || "").split(";")[0].trim();
+  const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[type];
+  if (!ext) return json({ error: "Unsupported type" }, 415);
+  const bytes = await mediaLimitedBody(request, 3 * 1024 * 1024);
+  if (!bytes.length || !mediaMagic(bytes, ext)) return json({ error: "Invalid image" }, 400);
+  const name = (new URL(request.url).searchParams.get("name") || "image").replace(/[^\w.-]/g, "").slice(0, 80) + "." + ext;
+  const asset = { id: crypto.randomUUID(), name, type, size: bytes.length, createdAt: new Date().toISOString() };
+  await env.BUCKET.put("uploads-data/" + asset.id, bytes, { httpMetadata: { contentType: type } });
+  await env.BUCKET.put("uploads-meta/" + asset.id + ".json", JSON.stringify(asset));
+  return json({ ok: true, id: asset.id }, 201);
+}

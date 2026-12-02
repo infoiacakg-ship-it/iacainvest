@@ -622,6 +622,7 @@ const json = (data, status = 200) => Response.json(data, { status, headers: { "C
 async function api(request, env, u) {
   if (u.pathname === "/api/integrations/drive/projects") return driveSyncAPI(request, env);
   if (u.pathname === "/api/integrations/news" || u.pathname === "/api/integrations/news/claim") return newsSyncAPI(request, env, u);
+  if (u.pathname === "/api/integrations/media") return integrationsMediaAPI(request, env);
   if (request.method !== "GET") {
     if (request.headers.get("origin") !== u.origin) return json({ error: "Forbidden origin" }, 403);
     if (
