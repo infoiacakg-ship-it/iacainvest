@@ -3174,3 +3174,9 @@ a.contact-channel:hover .contact-channel-value {
 .project-block-cards > h2[data-icon] {
   gap: 14px;
 }
+/* Sidebar amount: solid site navy (no gradient) */
+.project-side-card .project-facts-amount {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--navy) !important;
+}
