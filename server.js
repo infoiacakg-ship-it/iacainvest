@@ -22,6 +22,13 @@ function contactButton(url, label, variant = "") {
 const pad2 = (n) => String(n).padStart(2, "0");
 // Renders CMS plain text (blank-line paragraphs, "•" lists, short title lines and
 // optional "Label: value" rows) as structured, escaped HTML.
+// Web fonts: one stylesheet per language (only the scripts that page needs). Manrope (headings/UI) + Inter (text).
+function fontLinks(lang) {
+  const fam = ["family=Manrope:wght@500;600;700;800", "family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600"];
+  if (lang === "zh") fam.push("family=Noto+Sans+SC:wght@400;500;700");
+  if (lang === "ar") fam.push("family=Noto+Sans+Arabic:wght@400;500;600;700");
+  return `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam.join("&")}&display=swap">`;
+}
 function richText(text, { pairs = false, cards = false } = {}) {
   if (cards) return richText(text, { pairs }).split(/(?=<h3>)/).filter((part) => part.trim()).map((part) => `<div class="rich-card">${part}</div>`).join("");
   const blocks = String(text ?? "")
@@ -594,6 +601,7 @@ async function page(request, env) {
   }).replace(/</g, "\\u003c");
   const tokens = {
     NONCE: nonce,
+    FONTS: fontLinks(lang),
     LANG: lang,
     DIR: lang === "ar" ? "rtl" : "ltr",
     TITLE: esc(pageTitle),
@@ -606,7 +614,7 @@ async function page(request, env) {
     SCRIPT: route === "admin" ? CLIENT : CLIENT_PUBLIC,
   };
   return new Response(
-    TEMPLATE.replace(/__(LANG|DIR|TITLE|DESC|SEO|BODY|INITIAL|SCRIPT|NONCE)__/g, (_match, key) => tokens[key]),
+    TEMPLATE.replace(/__(FONTS|LANG|DIR|TITLE|DESC|SEO|BODY|INITIAL|SCRIPT|NONCE)__/g, (_match, key) => tokens[key]),
     {
       status,
       headers: {

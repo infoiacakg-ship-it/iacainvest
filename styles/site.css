@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap");
 
 /* ---------- Tokens ---------- */
 :root {
@@ -20,14 +19,18 @@
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
   --section: clamp(64px, 8vw, 112px);
-  --serif: "Source Serif 4", Georgia, "Times New Roman", "Noto Sans Arabic", serif;
-  --sans: Manrope, "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* Typography system (2026-12): Manrope — headings, figures, UI; Inter — running text. */
+  --serif: Manrope, "Noto Sans SC", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --sans: Inter, "Noto Sans SC", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display: var(--serif);
 }
 :lang(zh) {
-  --serif: "Source Serif 4", "Songti SC", "Noto Serif SC", "SimSun", serif;
+  --serif: Manrope, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 :lang(ar) {
-  --serif: "Noto Sans Arabic", Arial, sans-serif;
+  --serif: "Noto Sans Arabic", Manrope, Tahoma, Arial, sans-serif;
+  --sans: "Noto Sans Arabic", Inter, Tahoma, Arial, sans-serif;
 }
 
 /* ---------- Base ---------- */
@@ -3552,4 +3555,200 @@ a.contact-channel:hover .contact-channel-value {
 .news-single .news-article-body {
   font-size: 1.0625rem;
   line-height: 1.7;
+}
+
+/* =====================================================================
+   Typography system (owner's redesign, 2026-12)
+   Headings / UI / figures: Manrope. Body text: Inter. zh: Noto Sans SC. ar: Noto Sans Arabic.
+   ===================================================================== */
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.003em;
+  font-feature-settings: "cv05", "cv08", "ss03";
+  font-optical-sizing: auto;
+}
+h1, h2, h3, h4,
+.hero h1, .page-head h1 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-kerning: normal;
+}
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  line-height: 1.15;
+}
+h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.016em;
+  line-height: 1.3;
+}
+.hero h1 {
+  font-size: clamp(2.375rem, 1.6rem + 3.2vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
+}
+.page-head h1 {
+  font-size: clamp(2rem, 1.45rem + 2.3vw, 3.375rem);
+  line-height: 1.08;
+}
+.section h2,
+.heading-row h2,
+.split-head h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+}
+p, li, dd {
+  text-wrap: pretty;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+.lead,
+.section-intro {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+}
+.prose,
+.news-article-body {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+.prose h3,
+.news-article-body h3 {
+  font-size: 1.25rem;
+  margin-top: 1.6em;
+}
+/* Labels, eyebrows, meta: small caps-style Manrope */
+.eyebrow,
+.section-label,
+.aside-label,
+.news-meta,
+.budget-range-label,
+.control-title,
+.footer-title,
+.panel-title,
+.language-options-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Navigation, buttons, links: Manrope semibold */
+.nav a,
+.menu a,
+.section-nav a,
+.btn,
+button,
+.text-link,
+.eyebrow-link,
+.facts-link,
+.back-link,
+.language-picker,
+.language-option,
+.hero-path-title,
+.footer-links a,
+.header-contact,
+.detail-toggle,
+.whatsapp-quick-label {
+  font-family: var(--serif);
+  letter-spacing: -0.005em;
+}
+.btn,
+button {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+.nav a,
+.menu a {
+  font-weight: 600;
+}
+/* Figures: Manrope, lining tabular numerals */
+.budget-range-amount,
+.budget-range-count,
+.project-facts-amount,
+.project-figure strong,
+.project-figures strong,
+.project-hero-badge,
+.project-hero-count,
+.step-number,
+.team-initials,
+.contact-channel-value,
+.results-title,
+time {
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.budget-range-amount,
+.project-facts-amount,
+.project-figure strong,
+.project-figures strong {
+  letter-spacing: -0.03em;
+}
+/* Cards and lists */
+.project-card h3,
+.project-card h2,
+.news-item h3,
+.news-article-head h2,
+.hero-path-title,
+.service-heading,
+.team-name,
+.column-item h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+.small-note,
+.project-card-meta,
+.team-role,
+figcaption,
+.news-sources {
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+/* Chinese: no negative tracking, taller lines */
+:lang(zh) body {
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  font-feature-settings: normal;
+}
+:lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) h4,
+:lang(zh) .hero h1 {
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+:lang(zh) .prose, :lang(zh) .news-article-body {
+  line-height: 1.9;
+}
+/* Arabic: never letter-space, no uppercase, generous line height */
+:lang(ar) body,
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) h4,
+:lang(ar) .hero h1,
+:lang(ar) .eyebrow, :lang(ar) .section-label, :lang(ar) .news-meta, :lang(ar) .aside-label,
+:lang(ar) .btn, :lang(ar) .nav a {
+  letter-spacing: 0 !important;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+:lang(ar) body { line-height: 1.85; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.4; }
+:lang(ar) .prose, :lang(ar) .news-article-body { line-height: 1.95; }
+/* Small screens */
+@media (max-width: 720px) {
+  body { font-size: 15.5px; }
+  .prose, .news-article-body { font-size: 1rem; line-height: 1.7; }
+  .eyebrow, .section-label, .aside-label, .news-meta { font-size: 0.6875rem; letter-spacing: 0.12em; }
 }
