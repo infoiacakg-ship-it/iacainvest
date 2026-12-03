@@ -58,7 +58,7 @@ export function renderPostHtml(d: Draft, language: string, channelHandle: string
   const signature = "Сираж Адилов | Мигрант • Саясат • Экономика";
   const username = channelHandle.startsWith("@") ? channelHandle.slice(1) : "";
   parts.push(
-    "━━━━━━━━━━\n" +
+    "━".repeat(24) + "\n" +
       (/^[A-Za-z0-9_]{4,}$/.test(username)
         ? `<a href="https://t.me/${username}">${escapeHtml(signature)}</a>`
         : escapeHtml(signature)),
