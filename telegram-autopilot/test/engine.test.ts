@@ -216,3 +216,33 @@ describe("control bot", () => {
 async function setUrgentOff(deps: Parameters<typeof runCommand>[0]) {
   await runCommand(deps, "/urgent off", 1);
 }
+
+describe("weekly guide", () => {
+  it("prepares the guide on the chosen day and sends it to the owner instead of publishing", async () => {
+    // 2026-12-06 is a Sunday; default guide time is 12:00 Bishkek.
+    const guide = draft({ headline: "Россияда каттоого кантип туруу керек: кадам-кадам", hashtag: "#Түшүндүрмө", kind: "explainer", summary: "Как встать на миграционный учёт" });
+    const { deps, sent, store, tasks } = makeDeps({ now: bishkek("2026-12-06", "12:05"), drafts: [guide] });
+    await setOwners(store, [42]);
+    await runCommand(deps, "/urgent off", 42);
+    // Mark the day's regular slots as done so the tick reaches the guide.
+    await store.setSlot("2026-12-06@10:00", { status: "done", attempts: 1, note: null }, 0);
+    const res = await tick(deps);
+    expect(res).toContain("guide sent for approval");
+    expect(tasks[0].mode).toBe("guide");
+    expect(sent).toHaveLength(1);
+    expect(sent[0].chat).toBe(42);
+    expect(sent[0].html).toContain("Еженедельная памятка");
+    expect(sent[0].buttons?.[0][0].callback_data).toMatch(/^approve:/);
+    expect(await store.countPublished("2026-12-06")).toBe(0);
+    // Not repeated on the next tick.
+    expect(await tick(deps)).not.toContain("guide");
+  });
+
+  it("/guide changes the day and time", async () => {
+    const { deps, store } = makeDeps({ now: bishkek("2026-12-06", "09:00") });
+    await setOwners(store, [42]);
+    await runCommand(deps, "/guide сб 15:30", 42);
+    const s = await loadSettings(store, "@testchannel", "m");
+    expect(s.guide).toEqual({ enabled: true, weekday: 6, time: "15:30" });
+  });
+});

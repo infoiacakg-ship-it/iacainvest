@@ -27,6 +27,7 @@ export const COMMANDS: Array<{ command: string; description: string }> = [
   { command: "quiet", description: "Тихие часы для срочных: /quiet 23 7" },
   { command: "lang", description: "Язык: /lang ky | ru | ky+ru" },
   { command: "images", description: "Картинки к постам: /images on|off" },
+  { command: "guide", description: "Еженедельная памятка: /guide вс 12:00 | on | off | now" },
   { command: "now", description: "Опубликовать сейчас: /now analysis [указание]" },
   { command: "pending", description: "Материалы на согласовании" },
   { command: "pause", description: "Остановить автопубликацию" },
@@ -57,9 +58,17 @@ const HELP = `<b>Управление каналом</b>
 /lang ky | ru | ky+ru — язык постов
 /images on | off — карточки-картинки
 /now analysis [указание] — подготовить и опубликовать материал вне графика
+/guide вс 12:00 — еженедельная памятка для мигрантов (сначала приходит вам на согласование); /guide on | off | now
 /pending — материалы с вашим мнением на согласовании
 /pause, /resume — остановить или возобновить автопубликацию
 /admin_add 123456789 — дать доступ к боту ещё одному человеку (по Telegram ID)`;
+
+const DAY_NAMES = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+const DAY_ALIASES: Record<string, number> = {
+  вс: 0, пн: 1, вт: 2, ср: 3, чт: 4, пт: 5, сб: 6,
+  sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6,
+  "7": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6,
+};
 
 function formatSettings(s: Settings): string {
   const slots = s.slots.map((x) => `• ${x.time} — ${FOCUS_LABEL[x.focus]}`).join("\n");
@@ -70,6 +79,7 @@ function formatSettings(s: Settings): string {
     `Минимум в сутки: ${s.minPerDay}`,
     `График (Бишкек):\n${slots}`,
     `Срочные: ${u.enabled ? `вкл, проверка каждые ${u.intervalMin} мин, до ${u.maxPerDay} в сутки, тихие часы ${u.quietFrom}:00–${u.quietTo}:00` : "выкл"}`,
+    `Памятка для мигрантов: ${s.guide.enabled ? `раз в неделю, ${DAY_NAMES[s.guide.weekday]} ${s.guide.time}, через ваше согласование` : "выкл"}`,
     `Язык: ${s.language} · Картинки: ${s.images ? "да" : "нет"} · Модель: ${escapeHtml(s.model)}`,
   ].join("\n");
 }
@@ -272,6 +282,23 @@ export async function runCommand(deps: Deps, text: string, userId: number): Prom
       const instruction = (focus ? rest.slice(args[0].length) : rest).trim();
       const n = await enqueueManualRequest(deps.store, { focus: focus ?? "any", instruction: instruction || undefined });
       return `Принято (в очереди: ${n}). Материал будет подготовлен, проверен и опубликован в течение ~10–15 минут; я пришлю уведомление.`;
+    }
+
+    case "/guide": {
+      const sub = (args[0] ?? "").toLowerCase();
+      if (sub === "on" || sub === "off") {
+        s.guide.enabled = sub === "on";
+        return save(sub === "on" ? "Еженедельная памятка включена." : "Еженедельная памятка выключена.");
+      }
+      if (sub === "now") {
+        const n = await enqueueManualRequest(deps.store, { focus: "practical", guide: true, instruction: rest.slice(3).trim() || undefined });
+        return `Принято (в очереди: ${n}). Памятка будет подготовлена и проверена за ~10–15 минут и придёт вам на согласование.`;
+      }
+      const day = DAY_ALIASES[sub.slice(0, 3)] ?? DAY_ALIASES[sub.slice(0, 2)];
+      const t = args[1] ? parseHHMM(args[1]) : null;
+      if (day === undefined || t === null) return "Формат: /guide вс 12:00 (день: пн вт ср чт пт сб вс) | /guide on | /guide off | /guide now [тема]";
+      s.guide = { enabled: true, weekday: day, time: formatHHMM(t) };
+      return save(`Памятка: каждую неделю, ${DAY_NAMES[day]} ${s.guide.time}. Сначала придёт вам на согласование.`);
     }
 
     case "/pending": {

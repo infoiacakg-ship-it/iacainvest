@@ -141,7 +141,9 @@ export function validateDraft(d: Draft): string[] {
   if (!d.sources.length) problems.push("нет источников");
   if (d.sources.some((s) => !safeUrl(s.url))) problems.push("некорректная ссылка на источник");
   if (/СРОЧНО|ШОК|❗️❗️|!!!/u.test(d.headline)) problems.push("кликбейт в заголовке");
-  const emoji = (d.body.match(/\p{Extended_Pictographic}/gu) ?? []).length;
-  if (emoji > 3) problems.push("слишком много эмодзи");
+  // ✅ (steps) and 📌 (meaning) are part of the layout; other emoji are limited.
+  const other = (d.body.replace(/[✅📌]/gu, "").match(/\p{Extended_Pictographic}/gu) ?? []).length;
+  if (other > 2) problems.push("слишком много эмодзи");
+  if ((d.body.match(/✅/gu) ?? []).length > 7) problems.push("слишком много пунктов ✅");
   return problems;
 }

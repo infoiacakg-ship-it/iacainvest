@@ -13,7 +13,7 @@ import {
 import { dueSlots, shouldScanUrgent } from "./scheduler";
 import { loadSettings, type PostKind, type PostRecord, type Store } from "./store";
 import type { InlineButton, TgMessage } from "./telegram";
-import { localTime, type LocalTime } from "./time";
+import { localTime, parseHHMM, type LocalTime } from "./time";
 import { buildCardHtml } from "./card";
 
 export interface TelegramLike {
@@ -74,6 +74,7 @@ function newId(now: Date): string {
 export type ProduceOutcome =
   | { status: "published"; post: PostRecord }
   | { status: "none"; reason: string }
+  | { status: "pending"; post: PostRecord }
   | { status: "failed"; reason: string };
 
 /** Turns a draft into a Telegram post and publishes it to the channel. */
@@ -113,12 +114,12 @@ export async function publishDraft(deps: Deps, settings: Settings, draft: Draft)
   return msg.message_id;
 }
 
-async function sendForApproval(deps: Deps, post: PostRecord, settings: Settings): Promise<void> {
+async function sendForApproval(deps: Deps, post: PostRecord, settings: Settings, intro?: string): Promise<void> {
   const draft = post.draft as Draft;
   const preview = renderPostHtml(draft, settings.language, "");
   await notifyOwners(
     deps,
-    `📝 <b>Нужно ваше согласование</b>\nВ материале есть оценки или мнение от вашего имени. Без вашего решения он не будет опубликован.\n\n${preview}`,
+    `${intro ?? "📝 <b>Нужно ваше согласование</b>\nВ материале есть оценки или мнение от вашего имени. Без вашего решения он не будет опубликован."}\n\n${preview}`,
     [
       [
         { text: "✅ Опубликовать", callback_data: `approve:${post.id}` },
@@ -134,7 +135,7 @@ async function sendForApproval(deps: Deps, post: PostRecord, settings: Settings)
  */
 export async function produce(
   deps: Deps,
-  opts: { kind: PostKind; focus: Focus; slotKey: string | null; extraInstruction?: string },
+  opts: { kind: PostKind; focus: Focus; slotKey: string | null; extraInstruction?: string; mode?: WriteTask["mode"]; requireApproval?: boolean },
 ): Promise<ProduceOutcome> {
   const settings = await loadSettings(deps.store, deps.channel, deps.model);
   const now = deps.now();
@@ -143,11 +144,11 @@ export async function produce(
   const recentBrief = recent.map((p) => ({ date: p.localDate, headline: p.headline, summary: p.summary }));
 
   let rejection: string | undefined;
-  let mode: WriteTask["mode"] = opts.kind === "urgent" ? "urgent" : opts.kind === "manual" ? "manual" : "slot";
+  let mode: WriteTask["mode"] = opts.mode ?? (opts.kind === "urgent" ? "urgent" : opts.kind === "manual" ? "manual" : "slot");
   let opinionRouted = false;
 
   for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt === 2 && opts.kind !== "urgent") mode = "fallback";
+    if (attempt === 2 && opts.kind !== "urgent" && mode !== "guide") mode = "fallback";
     const result = await deps.write({
       mode,
       focusLabel: FOCUS_LABEL[opts.focus],
@@ -210,6 +211,17 @@ export async function produce(
       publishedAt: null,
     };
 
+    if (opts.requireApproval) {
+      await deps.store.savePost(post);
+      await sendForApproval(
+        deps,
+        post,
+        settings,
+        "📘 <b>Еженедельная памятка для мигрантов — нужно ваше согласование</b>\nБез вашего решения она не будет опубликована. Проверьте, что всё понятно и верно.",
+      );
+      return { status: "pending", post };
+    }
+
     if (draft.contains_author_opinion || draft.hashtag === "#Пикир") {
       await deps.store.savePost(post);
       if (!opinionRouted) await sendForApproval(deps, post, settings);
@@ -260,6 +272,8 @@ const MANUAL_QUEUE = "manual_queue";
 export interface ManualRequest {
   focus: Focus;
   instruction?: string;
+  /** Prepare the weekly migrant guide and send it to the owner for approval */
+  guide?: boolean;
 }
 
 export async function enqueueManualRequest(store: Store, req: ManualRequest): Promise<number> {
@@ -291,13 +305,18 @@ export async function tick(deps: Deps): Promise<string> {
 
     // 0. Requests from the owner (/now) — processed here because a webhook cannot run for minutes.
     const queue = await takeManualRequest(deps.store);
+    if (queue?.guide) {
+      const out = await produce(deps, { kind: "manual", focus: "practical", slotKey: null, mode: "guide", requireApproval: true, extraInstruction: queue.instruction });
+      if (out.status !== "pending") await notifyOwners(deps, `ℹ️ Памятку подготовить не удалось: ${escapeHtml(out.status === "published" ? "" : out.reason)}`);
+      return `guide ${out.status}`;
+    }
     if (queue) {
       const out = await produce(deps, { kind: "manual", focus: queue.focus, slotKey: null, extraInstruction: queue.instruction });
       await notifyOwners(
         deps,
         out.status === "published"
           ? `✅ Опубликовано по запросу: <b>${escapeHtml(out.post.headline)}</b>`
-          : `ℹ️ Запрос /now: ${escapeHtml(out.reason)}`,
+          : `ℹ️ Запрос /now: ${escapeHtml(out.status === "pending" ? "отправлено на согласование" : out.reason)}`,
       );
       return `manual ${out.status}`;
     }
@@ -320,7 +339,17 @@ export async function tick(deps: Deps): Promise<string> {
       }
     }
 
-    // 3. Breaking news.
+    // 3. Weekly guide for migrants (goes to the owner for approval).
+    if (settings.guide.enabled && lt.weekday === settings.guide.weekday) {
+      const at = parseHHMM(settings.guide.time);
+      const key = `${lt.date}@guide`;
+      const st = states[key];
+      if (at !== null && lt.minutes >= at && lt.hour < 22 && (!st || (st.status !== "done" && st.attempts < MAX_SLOT_ATTEMPTS))) {
+        return await runGuide(deps, key, st?.attempts ?? 0);
+      }
+    }
+
+    // 4. Breaking news.
     const last = await deps.store.getKV(LAST_URGENT_SCAN);
     const urgentToday = await deps.store.countPublished(lt.date, "urgent");
     if (shouldScanUrgent(settings, lt, nowMs, last ? Number(last) : null, urgentToday)) {
@@ -330,7 +359,7 @@ export async function tick(deps: Deps): Promise<string> {
         await notifyOwners(deps, `⚡ Внеочередная публикация: <b>${escapeHtml(out.post.headline)}</b>`);
         return "urgent published";
       }
-      return `urgent: ${out.status === "none" ? out.reason : out.reason}`;
+      return `urgent: ${out.status === "pending" ? "pending" : out.reason}`;
     }
     return "idle";
   } finally {
@@ -346,7 +375,7 @@ async function runSlot(deps: Deps, key: string, focus: Focus, attempts: number):
       await deps.store.setSlot(key, { status: "done", attempts: attempts + 1, note: out.post.id }, nowMs);
       return `published ${key}`;
     }
-    throw new Error(out.reason);
+    throw new Error(out.status === "pending" ? "отправлено на согласование" : out.reason);
   } catch (e) {
     const n = attempts + 1;
     const reason = e instanceof Error ? e.message : String(e);
@@ -359,6 +388,26 @@ async function runSlot(deps: Deps, key: string, focus: Focus, attempts: number):
       );
     }
     return `failed ${key}: ${reason}`;
+  }
+}
+
+async function runGuide(deps: Deps, key: string, attempts: number): Promise<string> {
+  const nowMs = deps.now().getTime();
+  try {
+    const out = await produce(deps, { kind: "manual", focus: "practical", slotKey: key, mode: "guide", requireApproval: true });
+    if (out.status === "pending") {
+      await deps.store.setSlot(key, { status: "done", attempts: attempts + 1, note: out.post.id }, nowMs);
+      return `guide sent for approval ${key}`;
+    }
+    throw new Error(out.status === "published" ? "unexpected publish" : out.reason);
+  } catch (e) {
+    const n = attempts + 1;
+    const reason = e instanceof Error ? e.message : String(e);
+    await deps.store.setSlot(key, { status: "failed", attempts: n, note: reason.slice(0, 500) }, nowMs);
+    if (n >= MAX_SLOT_ATTEMPTS) {
+      await notifyOwners(deps, `⚠️ Еженедельную памятку подготовить не удалось.\nПричина: ${escapeHtml(reason.slice(0, 600))}\n\nМожно попросить вручную: /guide now`);
+    }
+    return `guide failed ${key}: ${reason}`;
   }
 }
 

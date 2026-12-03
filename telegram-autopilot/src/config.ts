@@ -39,6 +39,8 @@ export interface Settings {
   model: string;
   /** Generate a branded image card for each post */
   images: boolean;
+  /** Weekly practical guide for migrants; always sent to the owner for approval first */
+  guide: { enabled: boolean; weekday: number; time: string };
 }
 
 export const TIMEZONE_OFFSET_MIN = 6 * 60; // Asia/Bishkek, UTC+6, no DST
@@ -68,6 +70,7 @@ export function defaultSettings(channel: string, model: string): Settings {
     topics: DEFAULT_TOPICS.map((t) => ({ ...t })),
     model,
     images: true,
+    guide: { enabled: true, weekday: 0, time: "12:00" },
   };
 }
 

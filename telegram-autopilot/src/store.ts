@@ -58,7 +58,7 @@ export async function loadSettings(store: Store, channel: string, model: string)
   const base = defaultSettings(channel, model);
   if (!raw) return base;
   const saved = JSON.parse(raw) as Partial<Settings>;
-  return { ...base, ...saved, urgent: { ...base.urgent, ...(saved.urgent ?? {}) } };
+  return { ...base, ...saved, urgent: { ...base.urgent, ...(saved.urgent ?? {}) }, guide: { ...base.guide, ...(saved.guide ?? {}) } };
 }
 
 export async function saveSettings(store: Store, s: Settings): Promise<void> {
