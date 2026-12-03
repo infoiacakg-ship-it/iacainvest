@@ -34,10 +34,14 @@ export class TelegramError extends Error {
 }
 
 export class Telegram {
+  private token: string;
   constructor(
-    private token: string,
+    token: string,
     private fetchImpl: typeof fetch = (input, init) => fetch(input, init),
-  ) {}
+  ) {
+    // Tokens pasted into the dashboard often carry spaces or line breaks.
+    this.token = token.replace(/\s+/g, "").replace(/^bot/, "");
+  }
 
   private async call<T>(method: string, body: Record<string, unknown> | FormData): Promise<T> {
     const init: RequestInit =

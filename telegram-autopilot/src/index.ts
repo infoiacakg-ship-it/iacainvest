@@ -75,7 +75,19 @@ export default {
       const missing = missingSecrets(env);
       if (missing.length) return Response.json({ ok: false, missing_secrets: missing }, { status: 503 });
       const tg = new Telegram(env.TELEGRAM_BOT_TOKEN);
-      const me = await tg.getMe();
+      let me: { id: number; username: string };
+      try {
+        me = await tg.getMe();
+      } catch (e) {
+        return Response.json(
+          {
+            ok: false,
+            error: "Telegram не принял токен бота (TELEGRAM_BOT_TOKEN). Проверьте, что вставлен новый токен от @BotFather целиком, в формате 123456789:AAAA...",
+            details: String(e),
+          },
+          { status: 400 },
+        );
+      }
       await tg.setWebhook(`${url.origin}/telegram`, await webhookSecret(env.TELEGRAM_BOT_TOKEN));
       await tg.setMyCommands(COMMANDS);
       let botIsAdmin = false;
