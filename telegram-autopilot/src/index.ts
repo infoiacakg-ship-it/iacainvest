@@ -79,9 +79,18 @@ export default {
       try {
         me = await tg.getMe();
       } catch (e) {
+        // Diagnostics without revealing the secret part: the bot id before ":" is public.
+        const t = env.TELEGRAM_BOT_TOKEN.replace(/\s+/g, "").replace(/^bot/, "");
+        const m = /^(\d+):([A-Za-z0-9_-]+)$/.exec(t);
         return Response.json(
           {
             ok: false,
+            token_check: {
+              length: t.length,
+              format_ok: !!m && m[2].length === 35,
+              bot_id: m ? m[1] : null,
+              secret_part_length: m ? m[2].length : null,
+            },
             error: "Telegram не принял токен бота (TELEGRAM_BOT_TOKEN). Проверьте, что вставлен новый токен от @BotFather целиком, в формате 123456789:AAAA...",
             details: String(e),
           },
