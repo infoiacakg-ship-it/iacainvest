@@ -49,7 +49,7 @@ function safeUrl(u: string): string | null {
 export function renderPostHtml(d: Draft, language: string, channelHandle: string): string {
   const parts: string[] = [];
   parts.push(escapeHtml(d.hashtag));
-  parts.push(`<b>${escapeHtml(d.headline.trim())}</b>`);
+  parts.push(`<b>⚡️ ${escapeHtml(d.headline.trim().replace(/^⚡️?\s*/u, ""))}</b>`);
   parts.push(escapeHtml(d.body.trim()));
   if (language === "ky+ru" && d.summary_ru.trim()) parts.push(`<i>${escapeHtml(d.summary_ru.trim())}</i>`);
   // Sources are verified and stored, but not shown in the post (owner's choice).
