@@ -8,7 +8,7 @@ describe("rendering", () => {
     expect(html).toContain("<b>⚡️ A &lt;b&gt;x&lt;/b&gt; &amp; y заголовок</b>");
     expect(html).not.toContain("24.kg");
     expect(html.startsWith("#Миграция")).toBe(true);
-    expect(html.endsWith("@chan")).toBe(true);
+    expect(html.endsWith('<a href="https://t.me/chan">Сираж Адилов | Мигрант • Саясат • Экономика</a>')).toBe(true);
   });
   it("drops non-http links", () => {
     const html = renderPostHtml(draft({ sources: [{ title: "x", url: "javascript:alert(1)", publisher: "x", date: "" }] }), "ky", "");

@@ -53,7 +53,14 @@ export function renderPostHtml(d: Draft, language: string, channelHandle: string
   parts.push(escapeHtml(d.body.trim()));
   if (language === "ky+ru" && d.summary_ru.trim()) parts.push(`<i>${escapeHtml(d.summary_ru.trim())}</i>`);
   // Sources are verified and stored, but not shown in the post (owner's choice).
-  if (channelHandle) parts.push(escapeHtml(channelHandle));
+  const signature = "Сираж Адилов | Мигрант • Саясат • Экономика";
+  const username = channelHandle.startsWith("@") ? channelHandle.slice(1) : "";
+  parts.push(
+    "━━━━━━━━━━\n" +
+      (/^[A-Za-z0-9_]{4,}$/.test(username)
+        ? `<a href="https://t.me/${username}">${escapeHtml(signature)}</a>`
+        : escapeHtml(signature)),
+  );
   return parts.join("\n\n");
 }
 
