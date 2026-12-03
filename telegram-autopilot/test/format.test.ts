@@ -3,10 +3,10 @@ import { duplicateReason, renderPostHtml, similarity, validateDraft, visibleLeng
 import { draft } from "./helpers";
 
 describe("rendering", () => {
-  it("escapes model text and builds source links", () => {
+  it("escapes model text and does not show source links", () => {
     const html = renderPostHtml(draft({ headline: "A <b>x</b> & y заголовок" }), "ky", "@chan");
     expect(html).toContain("<b>A &lt;b&gt;x&lt;/b&gt; &amp; y заголовок</b>");
-    expect(html).toContain('<a href="https://24.kg/article/test-1">24.kg</a>');
+    expect(html).not.toContain("24.kg");
     expect(html.startsWith("#Миграция")).toBe(true);
     expect(html.endsWith("@chan")).toBe(true);
   });

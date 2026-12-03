@@ -44,7 +44,6 @@ function safeUrl(u: string): string | null {
   }
 }
 
-const SOURCE_LABEL: Record<string, string> = { ky: "Булак", ru: "Источник", "ky+ru": "Булак" };
 
 /** Build the Telegram HTML for a post. Everything from the model is escaped; only our own tags are used. */
 export function renderPostHtml(d: Draft, language: string, channelHandle: string): string {
@@ -53,14 +52,7 @@ export function renderPostHtml(d: Draft, language: string, channelHandle: string
   parts.push(`<b>${escapeHtml(d.headline.trim())}</b>`);
   parts.push(escapeHtml(d.body.trim()));
   if (language === "ky+ru" && d.summary_ru.trim()) parts.push(`<i>${escapeHtml(d.summary_ru.trim())}</i>`);
-  const links = d.sources
-    .map((s) => {
-      const u = safeUrl(s.url);
-      return u ? `<a href="${escapeHtml(u)}">${escapeHtml(s.publisher || new URL(u).hostname)}</a>` : null;
-    })
-    .filter(Boolean)
-    .slice(0, 3);
-  if (links.length) parts.push(`📎 ${SOURCE_LABEL[language] ?? "Булак"}: ${links.join(", ")}`);
+  // Sources are verified and stored, but not shown in the post (owner's choice).
   if (channelHandle) parts.push(escapeHtml(channelHandle));
   return parts.join("\n\n");
 }

@@ -91,7 +91,7 @@ export async function publishDraft(deps: Deps, settings: Settings, draft: Draft)
           headline: draft.headline,
           date: lt.date.split("-").reverse().join("."),
           handle: handle || settings.channel,
-          source: draft.sources[0]?.publisher ? `Булак: ${draft.sources[0].publisher}` : "",
+          source: "",
         }),
       );
       const msg = await deps.tg.sendPhoto(settings.channel, png, html);
