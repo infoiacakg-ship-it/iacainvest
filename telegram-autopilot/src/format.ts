@@ -16,6 +16,8 @@ export interface Draft {
   sources: Source[];
   /** True if the text contains the author's personal assessments or political statements */
   contains_author_opinion: boolean;
+  /** Wikimedia Commons search queries for the card photo, most specific first */
+  image_queries: string[];
   /** "news" — a fresh event; "explainer" — evergreen useful material */
   kind: "news" | "explainer";
 }

@@ -28,6 +28,8 @@ export interface Deps {
   check: (draft: Draft, nowLabel: string) => Promise<{ verdict: Verdict }>;
   /** Renders card HTML to PNG; undefined disables images */
   render?: (html: string) => Promise<Uint8Array>;
+  /** Finds a freely licensed photo for the card; optional */
+  findPhoto?: (queries: string[]) => Promise<{ url: string; credit: string } | null>;
   /** Returns true if the URL exists (not 404/410, resolves) */
   urlExists: (url: string) => Promise<boolean>;
   now: () => Date;
@@ -84,6 +86,8 @@ export async function publishDraft(deps: Deps, settings: Settings, draft: Draft)
   if (settings.images && deps.render && len <= CAPTION_LIMIT) {
     try {
       const lt = localTime(deps.now());
+      const photo = deps.findPhoto ? await deps.findPhoto(draft.image_queries ?? []).catch(() => null) : null;
+      deps.log(`photo for ${JSON.stringify(draft.image_queries ?? [])}: ${photo ? photo.url : "none"}`);
       const png = await deps.render(
         buildCardHtml({
           hashtag: draft.hashtag,
@@ -92,6 +96,7 @@ export async function publishDraft(deps: Deps, settings: Settings, draft: Draft)
           date: lt.date.split("-").reverse().join("."),
           handle: handle || settings.channel,
           source: "",
+          photo,
         }),
       );
       const msg = await deps.tg.sendPhoto(settings.channel, png, html);

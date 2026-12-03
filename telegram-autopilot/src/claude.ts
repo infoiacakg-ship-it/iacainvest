@@ -28,7 +28,7 @@ const SUBMIT_POST: BetaTool = {
   input_schema: {
     type: "object",
     additionalProperties: false,
-    required: ["headline", "body", "summary_ru", "hashtag", "summary", "card_label", "sources", "contains_author_opinion", "kind"],
+    required: ["headline", "body", "summary_ru", "hashtag", "summary", "card_label", "image_queries", "sources", "contains_author_opinion", "kind"],
     properties: {
       headline: { type: "string" },
       body: { type: "string", description: "Текст поста: абзацы через пустую строку, без разметки и без заголовка, без строки с источниками" },
@@ -36,6 +36,11 @@ const SUBMIT_POST: BetaTool = {
       hashtag: { type: "string", enum: [...ALLOWED_HASHTAGS] },
       summary: { type: "string", description: "Одна нейтральная фраза по-русски о сути материала" },
       card_label: { type: "string", description: "Рубрика для картинки, 1–3 слова на языке поста, например «Миграция»" },
+      image_queries: {
+        type: "array",
+        items: { type: "string" },
+        description: "2–3 поисковых запроса для фото на Wikimedia Commons, на английском, от точного к общему",
+      },
       sources: { type: "array", items: SOURCE_SCHEMA },
       contains_author_opinion: { type: "boolean" },
       kind: { type: "string", enum: ["news", "explainer"] },

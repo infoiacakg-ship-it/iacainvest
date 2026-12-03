@@ -12,6 +12,7 @@ export function draft(over: Partial<Draft> = {}): Draft {
     hashtag: "#Миграция",
     summary: "МВД России изменило порядок регистрации иностранцев с 1 января",
     card_label: "Миграция",
+    image_queries: ["Flag of Russia"],
     sources: [{ title: "Новость", url: "https://24.kg/article/test-1", publisher: "24.kg", date: "2026-12-01" }],
     contains_author_opinion: false,
     kind: "news",

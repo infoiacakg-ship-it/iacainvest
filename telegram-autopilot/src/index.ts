@@ -1,5 +1,6 @@
 import { factCheck, writePost } from "./claude";
 import { renderCard } from "./card";
+import { findPhoto } from "./photo";
 import { COMMANDS, handleUpdate } from "./bot";
 import { tick, type Deps } from "./engine";
 import { D1Store, loadSettings } from "./store";
@@ -45,6 +46,7 @@ async function makeDeps(env: Env): Promise<{ deps: Deps; tg: Telegram }> {
     check: (draft, now) => factCheck(claude, draft, now),
     render: env.BROWSER ? (html) => renderCard(env.BROWSER!, html) : undefined,
     urlExists,
+    findPhoto: (q) => findPhoto(q),
     now: () => new Date(),
     channel: env.CHANNEL,
     model: env.MODEL,

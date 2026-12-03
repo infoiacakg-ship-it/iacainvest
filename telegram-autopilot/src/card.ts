@@ -13,7 +13,16 @@ const RUBRIC_COLOR: Record<string, string> = {
 };
 
 /** Branded 1280×720 card: navy background, rubric plate, headline, signature. */
-export function buildCardHtml(opts: { hashtag: string; label: string; headline: string; date: string; handle: string; source: string }): string {
+export function buildCardHtml(opts: {
+  hashtag: string;
+  label: string;
+  headline: string;
+  date: string;
+  handle: string;
+  source: string;
+  photo?: { url: string; credit: string } | null;
+}): string {
+  const photo = opts.photo && /^https:\/\/upload\.wikimedia\.org\//.test(opts.photo.url) ? opts.photo : null;
   const color = RUBRIC_COLOR[opts.hashtag] ?? "#D4A537";
   const dark = color === "#D4A537" || color === "#FFFFFF";
   const len = opts.headline.length;
@@ -30,12 +39,17 @@ body{width:1280px;height:720px;background:#0F2A4A;color:#fff;font-family:Inter,s
 h1{position:absolute;left:64px;right:96px;bottom:150px;font:800 ${size}px/1.13 Montserrat,sans-serif}
 .line{position:absolute;left:64px;right:64px;bottom:56px;border-top:3px solid #D4A537;padding-top:20px;display:flex;justify-content:space-between;font:600 24px Inter,sans-serif}
 .src{opacity:.7;font-weight:500}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,74,.25) 0%,rgba(15,42,74,.55) 40%,rgba(15,42,74,.96) 78%)}
+.credit{position:absolute;right:64px;bottom:20px;font:500 14px Inter,sans-serif;opacity:.6;max-width:900px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{text-shadow:0 2px 12px rgba(0,0,0,.35)}
 </style></head><body>
-<div class="glow"></div><div class="bar"></div>
+${photo ? `<img class="photo" src="${escapeHtml(photo.url)}"><div class="shade"></div>` : `<div class="glow"></div>`}<div class="bar"></div>
 <div class="tag">${escapeHtml(opts.label)}</div>
 <div class="date">${escapeHtml(opts.date)}</div>
 <h1>${escapeHtml(opts.headline)}</h1>
 <div class="line"><span>Сираж Адилов · ${escapeHtml(opts.handle)}</span><span class="src">${escapeHtml(opts.source)}</span></div>
+${photo ? `<div class="credit">${escapeHtml(photo.credit)}</div>` : ""}
 </body></html>`;
 }
 
