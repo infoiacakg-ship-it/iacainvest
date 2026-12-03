@@ -36,7 +36,7 @@ export class TelegramError extends Error {
 export class Telegram {
   constructor(
     private token: string,
-    private fetchImpl: typeof fetch = fetch,
+    private fetchImpl: typeof fetch = (input, init) => fetch(input, init),
   ) {}
 
   private async call<T>(method: string, body: Record<string, unknown> | FormData): Promise<T> {
