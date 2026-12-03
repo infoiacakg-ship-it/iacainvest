@@ -11,3 +11,23 @@ async function mediaPublic(request,env,u){if(!env.BUCKET)return new Response('No
 function mediaGallery(record,kind,t,skipCover=false){if(!Array.isArray(record.media)||!record.media.length)return '';return `<div class="record-media">${record.media.filter(asset=>!skipCover||asset!==record.media.find(m=>m.type.startsWith('image/'))).map(asset=>{const url='/_media/'+kind+'/'+record.id+'/'+asset.id,alt=asset.alt||record.title;if(asset.type.startsWith('image/'))return `<a class="record-media-image" href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${esc(alt)}" loading="lazy" decoding="async"></a>`;if(asset.type.startsWith('video/'))return `<video class="record-media-video" controls preload="metadata" aria-label="${esc(alt)}"><source src="${url}" type="${esc(asset.type)}"></video>`;return `<a class="record-media-file" href="${url}" download><span>${esc(t.downloadFile)}</span><strong>${esc(asset.name)}</strong><small>${(asset.size/1024/1024).toFixed(1)} MB</small></a>`}).join('')}</div>`}
 
 function mediaCover(record,kind){const image=record.media?.find(m=>m.type.startsWith('image/'));return image?`<img class="project-cover" src="/_media/${kind}/${record.id}/${image.id}" alt="${esc(image.alt||record.title)}" loading="lazy" decoding="async">`:''}
+// Public static site assets from R2 (static/<path>): versioned paths, long cache, HTTP Range for video (Safari needs it).
+async function staticAsset(request,env,u){
+ const path=u.pathname.slice('/_static/'.length);
+ const m=path.match(/^hero\/v[0-9]+\/[a-z0-9-]+\.(mp4|jpg|webp)$/);
+ if(!m||!env.BUCKET||!['GET','HEAD'].includes(request.method))return new Response('Not found',{status:404});
+ const type={mp4:'video/mp4',jpg:'image/jpeg',webp:'image/webp'}[m[1]];
+ const head=await env.BUCKET.head('static/'+path);
+ if(!head)return new Response('Not found',{status:404});
+ const size=head.size,base={'Content-Type':type,'Accept-Ranges':'bytes','Cache-Control':'public, max-age=31536000, immutable','ETag':head.httpEtag,'X-Content-Type-Options':'nosniff'};
+ const r=(request.headers.get('range')||'').match(/^bytes=(\d*)-(\d*)$/);
+ if(r&&(r[1]||r[2])){
+  let start=r[1]?Number(r[1]):Math.max(0,size-Number(r[2])),end=r[1]&&r[2]?Math.min(Number(r[2]),size-1):size-1;
+  if(!r[1])end=size-1;
+  if(start>=size||start>end)return new Response(null,{status:416,headers:{...base,'Content-Range':'bytes */'+size}});
+  const obj=request.method==='HEAD'?null:await env.BUCKET.get('static/'+path,{range:{offset:start,length:end-start+1}});
+  return new Response(obj?obj.body:null,{status:206,headers:{...base,'Content-Range':`bytes ${start}-${end}/${size}`,'Content-Length':String(end-start+1)}});
+ }
+ const obj=request.method==='HEAD'?null:await env.BUCKET.get('static/'+path);
+ return new Response(obj?obj.body:null,{headers:{...base,'Content-Length':String(size)}});
+}

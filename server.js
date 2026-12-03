@@ -22,6 +22,8 @@ function contactButton(url, label, variant = "") {
 const pad2 = (n) => String(n).padStart(2, "0");
 // Renders CMS plain text (blank-line paragraphs, "•" lists, short title lines and
 // optional "Label: value" rows) as structured, escaped HTML.
+// Home hero: cinematic loop (snow leopard over the Tian Shan), files in R2 static/hero/<version>/.
+const HERO_MEDIA = "/_static/hero/v1";
 // Web fonts: one stylesheet per language (only the scripts that page needs). Manrope (headings/UI) + Inter (text).
 function fontLinks(lang) {
   const fam = ["family=Manrope:wght@500;600;700;800", "family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600"];
@@ -330,7 +332,8 @@ function newsPreview(news, t, lang) {
 function homepage(t, lang, pr, news, settings) {
   const base = "/" + lang,
     portrait = directorPortrait(settings, t);
-  return `<section class="hero hero-panorama"><picture class="hero-backdrop" aria-hidden="true"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=2560&amp;q=90" srcset="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1280&amp;q=85 1280w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=2560&amp;q=90 2560w" sizes="100vw" width="2560" height="1707" alt="" fetchpriority="high" decoding="async"></picture><div class="wrap hero-layout"><div class="hero-main"><div class="eyebrow hero-company-local">${esc(t.companyLocalName)}</div><h1>${cmsRich(t.title.replace(/<span>\s*[.。]\s*<\/span>\s*$/u, ""))}</h1><p class="lead">${esc(t.intro)}</p><div class="actions">${button(base + "/investors", t.invest)}${button(base + "/entrepreneurs", t.submit, "secondary")}</div><a class="text-link" href="${base}/contacts?service=${encodeURIComponent(t.ideaService)}">${esc(t.ideaCTA)}</a></div><nav class="hero-paths" aria-label="${esc(t.focus)}">${[1, 0, 2]
+  return `<section class="hero hero-panorama hero-cinematic"><div class="hero-backdrop" aria-hidden="true"><img src="${HERO_MEDIA}/poster-1920.jpg" srcset="${HERO_MEDIA}/poster-960.jpg 960w, ${HERO_MEDIA}/poster-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><video class="hero-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="${HERO_MEDIA}/poster-1920.jpg"><source src="${HERO_MEDIA}/loop-720.mp4" type="video/mp4" media="(max-width: 720px)"><source src="${HERO_MEDIA}/loop-1080.mp4" type="video/mp4"></video></div><div class="wrap hero-layout"><div class="hero-main"><div class="eyebrow hero-company-local">${esc(t.companyLocalName)}</div><h1>${cmsRich(t.title.replace(/<span>\s*[.。]\s*<\/span>\s*$/u, ""))}</h1><p class="lead">${esc(t.intro)}</p><div class="actions">${button(base + "/investors", t.invest)}${button(base + "/entrepreneurs", t.submit, "secondary")}</div><a class="text-link" href="${base}/contacts?service=${encodeURIComponent(t.ideaService)}">${esc(t.ideaCTA)}</a></div></div></section>
+<section class="hero-paths-strip"><div class="wrap"><nav class="hero-paths" aria-label="${esc(t.focus)}">${[1, 0, 2]
     .map(
       (i) =>
         `<a class="hero-path" href="${base}/${["entrepreneurs", "investors", "services"][i]}"><span class="hero-path-title">${esc(t.paths[i])}</span><span class="hero-path-text">${esc(t.pathText[i])}</span></a>`,
@@ -758,6 +761,7 @@ export default {
       await sweepIntakeData(env);
       if (Object.hasOwn(FAVICONS, u.pathname)) response = faviconResponse(request, u.pathname);
       else if (u.pathname.startsWith("/_media/")) response = await mediaPublic(request, env, u);
+      else if (u.pathname.startsWith("/_static/")) response = await staticAsset(request, env, u);
       else if (u.pathname.startsWith("/api/")) response = await api(request, env, u);
       else if (u.pathname === "/robots.txt")
         response = new Response(
