@@ -31,3 +31,17 @@ async function staticAsset(request,env,u){
  const obj=request.method==='HEAD'?null:await env.BUCKET.get('static/'+path);
  return new Response(obj?obj.body:null,{headers:{...base,'Content-Length':String(size)}});
 }
+
+// POST /api/integrations/static?path=hero/v1/<name>.(mp4|jpg|webp) — upload a public site asset (Drive-sync secret), ≤ 12 MB.
+async function integrationsStaticAPI(request,env,u){
+ if(!env.BUCKET)return json({error:'Storage is not configured'},503);
+ if(request.method!=='POST'||!driveSyncAuthorized(request,env))return json({error:'Unauthorized'},401);
+ const path=u.searchParams.get('path')||'';
+ const m=path.match(/^hero\/v[0-9]+\/[a-z0-9-]+\.(mp4|jpg|webp)$/);
+ if(!m)return json({error:'Bad path'},400);
+ const type={mp4:'video/mp4',jpg:'image/jpeg',webp:'image/webp'}[m[1]];
+ const bytes=await mediaLimitedBody(request,12*1024*1024);
+ if(!bytes.length)return json({error:'Empty'},400);
+ await env.BUCKET.put('static/'+path,bytes,{httpMetadata:{contentType:type}});
+ return json({ok:true,path,size:bytes.length},201);
+}

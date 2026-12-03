@@ -633,6 +633,7 @@ async function api(request, env, u) {
   if (u.pathname === "/api/integrations/drive/projects") return driveSyncAPI(request, env);
   if (u.pathname === "/api/integrations/news" || u.pathname === "/api/integrations/news/claim") return newsSyncAPI(request, env, u);
   if (u.pathname === "/api/integrations/media") return integrationsMediaAPI(request, env);
+  if (u.pathname === "/api/integrations/static") return integrationsStaticAPI(request, env, u);
   if (request.method !== "GET") {
     if (request.headers.get("origin") !== u.origin) return json({ error: "Forbidden origin" }, 403);
     if (
