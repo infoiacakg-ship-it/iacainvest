@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "siraj-telegram-autopilot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Every 10 minutes: scheduled slots (10:00 and 18:00 Bishkek by default), daily minimum, breaking-news scans.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": {
+    "CHANNEL": "@sirazhadilovmigrant",
+    "MODEL": "claude-opus-5-5"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "siraj-telegram-autopilot",
+      "database_id": "1054a2d5-5a8c-48fb-8c1d-0dfca35f890a"
+    }
+  ],
+  "browser": { "binding": "BROWSER" },
+  "observability": { "enabled": true }
+  // Secrets (set in the Cloudflare dashboard or with `wrangler secret put`):
+  //   TELEGRAM_BOT_TOKEN — token of the bot from @BotFather
+  //   ANTHROPIC_API_KEY  — Claude API key
+}
