@@ -228,6 +228,6 @@ export async function factCheck(cfg: ClaudeConfig, draft: Draft, nowLabel: strin
   ]
     .filter(Boolean)
     .join("\n\n");
-  const r = await runUntilTool(cfg, FACTCHECK_SYSTEM, msg, [SUBMIT_VERDICT], { effort: "medium", searches: 2, fetches: 4 });
+  const r = await runUntilTool(cfg, FACTCHECK_SYSTEM, msg, [SUBMIT_VERDICT], { effort: "medium", searches: 3, fetches: 6 });
   return { verdict: r.input as Verdict, usage: r.usage };
 }
