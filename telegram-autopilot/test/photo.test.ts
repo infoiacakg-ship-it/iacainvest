@@ -27,8 +27,8 @@ describe("photo", () => {
   it("skips logos, small, portrait-only and non-flag SVG images", () => {
     const pages = [
       page("File:MVD logo.jpg"),
-      page("File:Small.jpg", { width: 400, height: 300 }),
-      page("File:Tall.jpg", { width: 900, height: 1600 }),
+      page("File:Small.jpg", { width: 1200, height: 800 }),
+      page("File:Tall.jpg", { width: 1700, height: 2600 }),
       page("File:Drawing.svg", { mime: "image/svg+xml" }),
     ];
     expect(pickPhoto(pages, false)).toBeNull();

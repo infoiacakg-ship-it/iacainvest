@@ -61,6 +61,11 @@ export async function renderCard(browserBinding: Fetcher, html: string): Promise
     await page.setContent(html, { waitUntil: "load", timeout: 20_000 });
     // Wait for web fonts (runs inside the browser page).
     await page.evaluate("document.fonts.ready.then(() => true)");
+    // The photo must actually load; otherwise the post is sent without a picture.
+    const photoOk = await page.evaluate(
+      "(() => { const i = document.querySelector('img.photo'); return !i || (i.complete && i.naturalWidth >= 800); })()",
+    );
+    if (!photoOk) throw new Error("photo did not load");
     const shot = await page.screenshot({ type: "png" });
     return new Uint8Array(shot);
   } finally {

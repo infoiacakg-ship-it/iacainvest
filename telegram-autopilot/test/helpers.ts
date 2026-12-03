@@ -65,6 +65,7 @@ export function makeDeps(opts: {
       return { verdict: verdicts.shift() ?? { verdict: "approve", problems: [], headline: "", body: "" } };
     },
     render: async () => new Uint8Array([1, 2, 3]),
+    findPhoto: async (q: string[]) => (q.length ? { url: "https://upload.wikimedia.org/x.jpg", credit: "Сүрөт: A" } : null),
     urlExists: async (u) => !u.includes("missing"),
     now: () => clock.now,
     channel: "@testchannel",

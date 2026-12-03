@@ -52,7 +52,8 @@ export function pickPhoto(pages: Page[], allowFlags: boolean): Photo | null {
     if (BAD_TITLE.test(p.title) && !(allowFlags && isFlag)) continue;
     // SVG is fine only for flags (rendered to PNG by Commons); other SVGs are drawings.
     if (ii.mime === "image/svg+xml" && !isFlag) continue;
-    if (ii.mime !== "image/svg+xml" && (ii.width < 800 || ii.height < 450)) continue;
+    // Good quality only: the card is 1280×720, so the original must be clearly larger.
+    if (ii.mime !== "image/svg+xml" && (ii.width < 1600 || ii.height < 900)) continue;
     // Prefer landscape pictures: the card is 16:9.
     if (ii.mime !== "image/svg+xml" && ii.height > ii.width * 1.25) continue;
     const meta = ii.extmetadata ?? {};

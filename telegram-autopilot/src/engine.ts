@@ -83,11 +83,15 @@ export async function publishDraft(deps: Deps, settings: Settings, draft: Draft)
   const len = visibleLength(html);
   if (len > MESSAGE_LIMIT) throw new Error(`текст слишком длинный (${len} знаков)`);
 
-  if (settings.images && deps.render && len <= CAPTION_LIMIT) {
+  // A picture is added only when a suitable good-quality photo was found; otherwise the post goes out as text.
+  const photo =
+    settings.images && deps.render && deps.findPhoto && len <= CAPTION_LIMIT
+      ? await deps.findPhoto(draft.image_queries ?? []).catch(() => null)
+      : null;
+  deps.log(`photo for ${JSON.stringify(draft.image_queries ?? [])}: ${photo ? photo.url : "none"}`);
+  if (photo && deps.render) {
     try {
       const lt = localTime(deps.now());
-      const photo = deps.findPhoto ? await deps.findPhoto(draft.image_queries ?? []).catch(() => null) : null;
-      deps.log(`photo for ${JSON.stringify(draft.image_queries ?? [])}: ${photo ? photo.url : "none"}`);
       const png = await deps.render(
         buildCardHtml({
           hashtag: draft.hashtag,

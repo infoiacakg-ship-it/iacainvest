@@ -14,6 +14,12 @@ describe("produce", () => {
     expect(await store.countPublished("2026-12-02")).toBe(1);
   });
 
+  it("publishes text only when no suitable photo is found", async () => {
+    const { deps, sent } = makeDeps({ now: bishkek("2026-12-02", "10:00"), drafts: [draft({ image_queries: [] })] });
+    expect((await produce(deps, { kind: "slot", focus: "practical", slotKey: "k" })).status).toBe("published");
+    expect(sent[0].photo).toBe(false);
+  });
+
   it("falls back to text when the post is longer than a photo caption", async () => {
     const long = draft({ body: "Узун текст. ".repeat(120), kind: "explainer", hashtag: "#Түшүндүрмө" });
     const { deps, sent } = makeDeps({ now: bishkek("2026-12-02", "18:00"), drafts: [long] });
