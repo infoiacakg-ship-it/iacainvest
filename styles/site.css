@@ -3751,3 +3751,139 @@ figcaption,
   .prose, .news-article-body { font-size: 1rem; line-height: 1.7; }
   .eyebrow, .section-label, .aside-label, .news-meta { font-size: 0.6875rem; letter-spacing: 0.12em; }
 }
+/* =====================================================================
+   Home hero: cinematic loop (snow leopard over the Tian Shan), 2026-12
+   Text on the left over a soft left-side shade; the right side stays clear.
+   ===================================================================== */
+.hero-cinematic {
+  min-height: min(calc(100svh - 76px), 900px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(64px, 9vw, 128px);
+}
+.hero-cinematic .hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.hero-cinematic .hero-backdrop img,
+.hero-cinematic .hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.hero-cinematic::before {
+  background:
+    linear-gradient(90deg, rgba(5, 20, 33, 0.82) 0%, rgba(5, 20, 33, 0.62) 30%, rgba(5, 20, 33, 0.18) 52%, rgba(5, 20, 33, 0) 66%),
+    linear-gradient(180deg, rgba(5, 20, 33, 0.25) 0%, rgba(5, 20, 33, 0) 22%, rgba(5, 20, 33, 0) 80%, rgba(5, 20, 33, 0.35) 100%);
+}
+[dir="rtl"] .hero-cinematic::before {
+  background:
+    linear-gradient(270deg, rgba(5, 20, 33, 0.82) 0%, rgba(5, 20, 33, 0.62) 30%, rgba(5, 20, 33, 0.18) 52%, rgba(5, 20, 33, 0) 66%),
+    linear-gradient(180deg, rgba(5, 20, 33, 0.25) 0%, rgba(5, 20, 33, 0) 22%, rgba(5, 20, 33, 0) 80%, rgba(5, 20, 33, 0.35) 100%);
+}
+[dir="rtl"] .hero-cinematic .hero-backdrop { transform: scaleX(-1); }
+.hero-cinematic .hero-layout {
+  display: block;
+  width: 100%;
+}
+.hero-cinematic .hero-main {
+  max-width: min(640px, 50%);
+}
+.hero-cinematic h1,
+.hero-cinematic .lead {
+  text-shadow: 0 2px 24px rgba(5, 20, 33, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinematic .hero-video { display: none; }
+}
+/* The three entry cards now sit right under the hero */
+.hero-paths-strip {
+  background: var(--navy);
+  padding-block: 0 clamp(28px, 4vw, 48px);
+}
+.hero-paths-strip .hero-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  border: 0;
+  margin-top: clamp(-56px, -4vw, -28px);
+  position: relative;
+}
+.hero-paths-strip .hero-path {
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: background-color 0.15s, transform 0.2s;
+}
+.hero-paths-strip .hero-path:hover {
+  background: rgba(255, 255, 255, 0.13);
+  transform: translateY(-2px);
+}
+.hero-paths-strip .hero-path-title { color: #fff; }
+.hero-paths-strip .hero-path-text { color: rgba(255, 255, 255, 0.74); }
+.hero-paths-strip .hero-path::after { color: var(--gold); }
+@media (max-width: 900px) {
+  .hero-paths-strip .hero-paths { grid-template-columns: minmax(0, 1fr); margin-top: 0; padding-top: 24px; }
+}
+/* Larger leopard on wide screens */
+.hero-cinematic .hero-backdrop img,
+.hero-cinematic .hero-video {
+  object-position: 70% 50%;
+  transform: scale(1.28);
+  transform-origin: 82% 62%;
+}
+[dir="rtl"] .hero-cinematic .hero-backdrop { transform: scaleX(-1); }
+/* Phones: the leopard large on the right, eyebrow + headline beside it on the left; the rest follows on navy */
+@media (max-width: 720px) {
+  .hero-cinematic {
+    --hero-m: 500px;
+    display: block;
+    min-height: 0;
+    padding: 0 0 32px;
+  }
+  .hero-cinematic::before {
+    height: var(--hero-m);
+    bottom: auto;
+    background:
+      linear-gradient(90deg, rgba(5, 20, 33, 0.8) 0%, rgba(5, 20, 33, 0.5) 40%, rgba(5, 20, 33, 0) 60%),
+      linear-gradient(180deg, rgba(5, 20, 33, 0) 60%, var(--navy) 100%);
+  }
+  [dir="rtl"] .hero-cinematic::before {
+    background:
+      linear-gradient(270deg, rgba(5, 20, 33, 0.8) 0%, rgba(5, 20, 33, 0.5) 40%, rgba(5, 20, 33, 0) 60%),
+      linear-gradient(180deg, rgba(5, 20, 33, 0) 60%, var(--navy) 100%);
+  }
+  .hero-cinematic .hero-backdrop {
+    inset: 0 0 auto 0;
+    height: var(--hero-m);
+  }
+  .hero-cinematic .hero-backdrop img,
+  .hero-cinematic .hero-video {
+    object-position: 92% 50%;
+    transform: scale(1.12);
+    transform-origin: 96% 0%;
+  }
+  .hero-cinematic .hero-layout { padding-top: 26px; }
+  .hero-cinematic .hero-main { max-width: none; }
+  .hero-cinematic .hero-headline {
+    min-height: calc(var(--hero-m) - 26px);
+    max-width: 44%;
+  }
+  .hero-cinematic .eyebrow { font-size: 0.5625rem; letter-spacing: 0.1em; }
+  .hero-cinematic h1 {
+    font-size: 1.22rem !important;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  :lang(zh) .hero-cinematic h1, :lang(ar) .hero-cinematic h1 { letter-spacing: 0; line-height: 1.35; }
+  .hero-cinematic .lead { margin-top: 6px; }
+}
