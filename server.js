@@ -630,6 +630,7 @@ async function api(request, env, u) {
   if (u.pathname === "/api/integrations/drive/projects") return driveSyncAPI(request, env);
   if (u.pathname === "/api/integrations/news" || u.pathname === "/api/integrations/news/claim") return newsSyncAPI(request, env, u);
   if (u.pathname === "/api/integrations/media") return integrationsMediaAPI(request, env);
+  if (u.pathname === "/api/integrations/static") return integrationsStaticAPI(request, env, u);
   if (request.method !== "GET") {
     if (request.headers.get("origin") !== u.origin) return json({ error: "Forbidden origin" }, 403);
     if (
@@ -758,6 +759,7 @@ export default {
       await sweepIntakeData(env);
       if (Object.hasOwn(FAVICONS, u.pathname)) response = faviconResponse(request, u.pathname);
       else if (u.pathname.startsWith("/_media/")) response = await mediaPublic(request, env, u);
+      else if (u.pathname.startsWith("/_static/")) response = await staticAsset(request, env, u);
       else if (u.pathname.startsWith("/api/")) response = await api(request, env, u);
       else if (u.pathname === "/robots.txt")
         response = new Response(
