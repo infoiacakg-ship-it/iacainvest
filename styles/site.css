@@ -3535,3 +3535,21 @@ a.contact-channel:hover .contact-channel-value {
 .news-article-figure img {
   aspect-ratio: 16 / 9;
 }
+/* ---------- News page (standard): large 16:9 photo on top, text column, sources at the very bottom ---------- */
+.news-article.news-single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "figure" "body" "sources";
+  max-width: 860px;
+  padding-top: 0;
+}
+.news-article.news-single:not(:has(.news-article-figure)) {
+  grid-template-areas: "body" "sources";
+}
+.news-single .news-sources {
+  grid-area: sources;
+  margin-top: 12px;
+}
+.news-single .news-article-body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
