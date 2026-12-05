@@ -1,0 +1,75 @@
+{
+  "newsKey": "kg-kemin-cement-plant-2026-12-05",
+  "sector": "news",
+  "sources": [
+    {
+      "name": "Economist.kg",
+      "url": "https://economist.kg/biznes/2026/12/04/kemin-tsementnyy-zavod/"
+    },
+    {
+      "name": "Trend",
+      "url": "https://www.trend.az/casia/kyrgyzstan/4254027.html"
+    },
+    {
+      "name": "24.kg",
+      "url": "https://24.kg/article/investicii-v-kyrgyzstan-za-10-mesyacev-byudzhet-i-pryamye-vlozheniya-byut-rekordy"
+    }
+  ],
+  "relatedProjects": [
+    "IACA-126",
+    "IACA-150"
+  ],
+  "photos": [
+    {
+      "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-05/kemin-cement-control-room.jpg",
+      "credit": "Economist.kg",
+      "license": "Использовано с указанием источника",
+      "pageUrl": "https://economist.kg/biznes/2026/12/04/kemin-tsementnyy-zavod/",
+      "illustrative": false
+    }
+  ],
+  "items": {
+    "ru": {
+      "title": "В Кыргызстане запустили цементный завод «Кемин Цемент» стоимостью $137 млн",
+      "summary": "В Кеминском районе Чуйской области 4 декабря открыт завод «Кемин Цемент» мощностью до 3 200 тонн клинкера в сутки. Инвестиции — $137 млн, после выхода на проектную мощность планируется около 500 рабочих мест.",
+      "body": "В Кеминском районе Чуйской области 4 декабря начал работу цементный завод «Кемин Цемент». Инвестиции в строительство предприятия составили $137 млн. Завод запустил президент Кыргызстана Садыр Жапаров, сообщила администрация главы государства.\n\nПроизводственная линия рассчитана на выпуск до 3 200 тонн цементного клинкера в сутки. После выхода на проектную мощность на заводе планируют создать около 500 рабочих мест. Предприятие расположено рядом с месторождениями известняка и глины. Продукция предназначена прежде всего для внутреннего рынка, в перспективе — для поставок в страны Евразийского экономического союза.\n\nПараметры проекта в ходе подготовки уточнялись. В ноябре 2026 года власти оценивали стоимость строительства примерно в $104 млн, а проект предусматривал выпуск до 3 200 тонн клинкера и 1 400 тонн цемента в сутки и 700 рабочих мест после запуска, сообщает Economist.kg. На сайте Кеминской районной госадминистрации стоимость проекта указывалась на уровне $137,6 млн.\n\nПромышленность в цифрах\nНа церемонии Жапаров привел показатели за январь–октябрь 2026 года:\n– ВВП — 1,9 трлн сомов (около $21,7 млрд), реальный рост 10,5%;\n– промышленное производство — 770,9 млрд сомов, рост в реальном выражении на 5,2%;\n– доля промышленности в ВВП — 18,2% против 17,5%;\n– производство строительных материалов — рост на 29,3%.\n\nВ рамках ежегодной программы «100 промышленных предприятий» в 2026 году из 113 запланированных объектов введены в эксплуатацию 74. Общий объем инвестиций в них составил $1,9 млрд, создано 4 625 рабочих мест.\n\nЗапуск завода пришелся на период быстрого роста строительства. По данным Национального статистического комитета, валовая продукция строительства в январе–октябре 2026 года выросла в 1,6 раза, до 450,3 млрд сомов. Освоенные инвестиции в основной капитал за тот же период также увеличились в 1,6 раза, до 422,9 млрд сомов.",
+      "imageAlt": "Операторы в диспетчерской цементного завода «Кемин Цемент» в Чуйской области",
+      "imageCaption": ""
+    },
+    "ky": {
+      "title": "Кыргызстанда наркы $137 млн болгон «Кемин Цемент» заводу ишке киргизилди",
+      "summary": "Чүй облусунун Кемин районунда 4-декабрда суткасына 3 200 тоннага чейин клинкер чыгарган «Кемин Цемент» заводу ачылды. Инвестиция — $137 млн, долбоордук кубаттуулукка жеткенде 500гө жакын жумуш орду түзүлөт.",
+      "body": "Чүй облусунун Кемин районунда 4-декабрда «Кемин Цемент» цемент заводу иштей баштады. Ишкананын курулушуна $137 млн инвестиция жумшалды. Заводду Кыргызстандын президенти Садыр Жапаров ишке киргизди, деп билдирди мамлекет башчысынын администрациясы.\n\nӨндүрүш линиясы суткасына 3 200 тоннага чейин цемент клинкерин чыгарууга эсептелген. Долбоордук кубаттуулукка жеткенден кийин заводдо 500гө жакын жумуш орду түзүлөт деп пландалууда. Ишкана акиташ жана чопо кендерине жакын жайгашкан. Продукция биринчи кезекте ички рынокко, келечекте Евразия экономикалык биримдигинин өлкөлөрүнө жеткирүүгө арналган.\n\nДолбоордун параметрлери даярдоо учурунда тактала берген. 2026-жылдын ноябрында бийлик курулуштун наркын болжол менен $104 млн деп баалаган, ал эми долбоор суткасына 3 200 тоннага чейин клинкер жана 1 400 тонна цемент чыгарууну жана ишке киргизилгенден кийин 700 жумуш ордун караган, деп кабарлайт Economist.kg. Кемин райондук мамлекеттик администрациясынын сайтында долбоордун наркы $137,6 млн деп көрсөтүлгөн.\n\nӨнөр жай сандар менен\nСалтанатта Жапаров 2026-жылдын январь–октябрь айларындагы көрсөткүчтөрдү келтирди:\n– ИДП — 1,9 трлн сом (болжол менен $21,7 млрд), реалдуу өсүш 10,5%;\n– өнөр жай өндүрүшү — 770,9 млрд сом, реалдуу түрдө 5,2% өстү;\n– өнөр жайдын ИДПдагы үлүшү — 17,5%дын ордуна 18,2%;\n– курулуш материалдарын өндүрүү — 29,3% өстү.\n\nЖыл сайын ишке ашырылуучу «100 өнөр жай ишканасы» программасынын алкагында 2026-жылы пландалган 113 объекттин 74ү пайдаланууга берилди. Аларга жалпы $1,9 млрд инвестиция салынып, 4 625 жумуш орду түзүлдү.\n\nЗаводдун ишке кириши курулуштун тез өсүү мезгилине туш келди. Улуттук статистика комитетинин маалыматы боюнча, 2026-жылдын январь–октябрь айларында курулуштун дүң продукциясы 1,6 эсе өсүп, 450,3 млрд сомго жетти. Ушул эле мезгилде негизги капиталга өздөштүрүлгөн инвестициялар да 1,6 эсе көбөйүп, 422,9 млрд сомду түздү.",
+      "imageAlt": "Чүй облусундагы «Кемин Цемент» заводунун диспетчердик бөлмөсүндөгү операторлор",
+      "imageCaption": ""
+    },
+    "en": {
+      "title": "Kyrgyzstan launches $137m Kemin Cement plant",
+      "summary": "The Kemin Cement plant, with capacity of up to 3,200 tonnes of clinker per day, opened in the Chui region on December 4. Investment totalled $137 million, and around 500 jobs are planned once it reaches design capacity.",
+      "body": "The Kemin Cement plant began operating in the Kemin district of Kyrgyzstan's Chui region on December 4. Investment in the facility totalled $137 million. President Sadyr Japarov launched the plant, the presidential administration said.\n\nThe production line is designed to produce up to 3,200 tonnes of cement clinker per day. Once the plant reaches design capacity, around 500 jobs are expected to be created. The site is located close to limestone and clay deposits. Output is intended primarily for the domestic market, with potential supplies to Eurasian Economic Union countries later.\n\nThe project's parameters were revised during preparation. In November 2026 the authorities estimated construction costs at about $104 million, and the project envisaged up to 3,200 tonnes of clinker and 1,400 tonnes of cement per day and 700 jobs after launch, Economist.kg reported. The website of the Kemin district administration listed the project cost at $137.6 million.\n\nIndustry in figures\nAt the ceremony Japarov cited data for January–October 2026:\n– GDP: 1.9 trillion soms (about $21.7 billion), real growth of 10.5%;\n– industrial output: 770.9 billion soms, up 5.2% in real terms;\n– industry's share of GDP: 18.2%, up from 17.5%;\n– production of construction materials: up 29.3%.\n\nUnder the annual \"100 Industrial Enterprises\" programme, 74 of the 113 facilities planned for 2026 have been commissioned. Total investment in them amounted to $1.9 billion, and 4,625 jobs were created.\n\nThe launch comes amid rapid growth in construction. According to the National Statistical Committee, gross construction output rose 1.6-fold in January–October 2026 to 450.3 billion soms. Fixed capital investment over the same period also increased 1.6-fold, to 422.9 billion soms.",
+      "imageAlt": "Operators in the control room of the Kemin Cement plant in the Chui region",
+      "imageCaption": ""
+    },
+    "zh": {
+      "title": "吉尔吉斯斯坦投资1.37亿美元的凯明水泥厂投产",
+      "summary": "12月4日，楚河州凯明区“凯明水泥”工厂投产，熟料日产能最高3,200吨。项目投资1.37亿美元，达到设计产能后预计创造约500个就业岗位。",
+      "body": "12月4日，位于吉尔吉斯斯坦楚河州凯明区的“凯明水泥”（Kemin Cement）工厂正式投产。该项目投资额为1.37亿美元。据吉尔吉斯斯坦总统办公厅消息，总统萨德尔·扎帕罗夫为工厂投产揭幕。\n\n该生产线设计产能为每天最多3,200吨水泥熟料。工厂达到设计产能后，预计将创造约500个就业岗位。厂址靠近石灰石和黏土矿床。产品主要供应国内市场，未来有望出口至欧亚经济联盟国家。\n\n项目参数在筹备过程中有所调整。据Economist.kg报道，2026年11月当局估计建设成本约为1.04亿美元，当时项目规划为每天生产最多3,200吨熟料和1,400吨水泥，投产后创造700个就业岗位。凯明区国家行政机构网站显示的项目造价为1.376亿美元。\n\n工业数据\n扎帕罗夫在仪式上公布了2026年1月至10月的数据：\n– 国内生产总值：1.9万亿索姆（约217亿美元），实际增长10.5%；\n– 工业产值：7,709亿索姆，实际增长5.2%；\n– 工业占国内生产总值比重：由17.5%升至18.2%；\n– 建筑材料产量：增长29.3%。\n\n根据年度“100家工业企业”计划，2026年计划建设的113个项目中已有74个投入运营，总投资19亿美元，创造就业岗位4,625个。\n\n工厂投产正值建筑业快速增长时期。据吉尔吉斯斯坦国家统计委员会数据，2026年1月至10月建筑业总产值达到4,503亿索姆，为上年同期的1.6倍。同期固定资产投资完成额达到4,229亿索姆，同样为上年同期的1.6倍。",
+      "imageAlt": "楚河州凯明水泥厂中央控制室内的操作人员",
+      "imageCaption": ""
+    },
+    "tr": {
+      "title": "Kırgızistan'da 137 milyon dolarlık Kemin Cement fabrikası açıldı",
+      "summary": "Çuy bölgesinde günde 3.200 tona kadar klinker üretim kapasitesine sahip Kemin Cement fabrikası 4 Aralık'ta açıldı. Yatırım tutarı 137 milyon dolar; tam kapasitede yaklaşık 500 kişilik istihdam planlanıyor.",
+      "body": "Kırgızistan'ın Çuy bölgesine bağlı Kemin ilçesinde Kemin Cement çimento fabrikası 4 Aralık'ta faaliyete geçti. Tesisin inşasına 137 milyon dolar yatırım yapıldı. Cumhurbaşkanlığı İdaresi'nin açıklamasına göre fabrikayı Cumhurbaşkanı Sadır Caparov hizmete açtı.\n\nÜretim hattı günde 3.200 tona kadar çimento klinkeri üretecek şekilde tasarlandı. Fabrikanın proje kapasitesine ulaşmasının ardından yaklaşık 500 kişilik istihdam oluşturulması planlanıyor. Tesis kireçtaşı ve kil yataklarına yakın konumda bulunuyor. Ürünler öncelikle iç pazara yönelik olup ileride Avrasya Ekonomik Birliği ülkelerine de sevk edilmesi öngörülüyor.\n\nProjenin parametreleri hazırlık sürecinde revize edildi. Economist.kg'nin aktardığına göre, Kasım 2026'da yetkililer inşaat maliyetini yaklaşık 104 milyon dolar olarak tahmin ediyordu; proje o dönemde günde 3.200 tona kadar klinker ve 1.400 ton çimento üretimini ve faaliyete geçtikten sonra 700 kişilik istihdamı öngörüyordu. Kemin İlçe Devlet İdaresi'nin internet sitesinde ise proje maliyeti 137,6 milyon dolar olarak belirtiliyordu.\n\nRakamlarla sanayi\nCaparov törende Ocak–Ekim 2026 dönemine ait verileri paylaştı:\n– GSYH: 1,9 trilyon som (yaklaşık 21,7 milyar dolar), reel büyüme yüzde 10,5;\n– sanayi üretimi: 770,9 milyar som, reel olarak yüzde 5,2 artış;\n– sanayinin GSYH içindeki payı: yüzde 17,5'ten yüzde 18,2'ye;\n– inşaat malzemeleri üretimi: yüzde 29,3 artış.\n\nHer yıl uygulanan \"100 Sanayi İşletmesi\" programı kapsamında 2026 yılı için planlanan 113 tesisin 74'ü işletmeye alındı. Bu tesislere toplam 1,9 milyar dolar yatırım yapıldı ve 4.625 kişilik istihdam sağlandı.\n\nFabrikanın açılışı inşaat sektöründeki hızlı büyüme dönemine denk geldi. Ulusal İstatistik Komitesi verilerine göre Ocak–Ekim 2026'da inşaat sektörünün brüt üretimi 1,6 kat artarak 450,3 milyar soma ulaştı. Aynı dönemde sabit sermaye yatırımları da 1,6 kat artarak 422,9 milyar som oldu.",
+      "imageAlt": "Çuy bölgesindeki Kemin Cement fabrikasının kontrol odasında çalışan operatörler",
+      "imageCaption": ""
+    },
+    "ar": {
+      "title": "قيرغيزستان تشغّل مصنع \"كيمين سيمنت\" للأسمنت بتكلفة 137 مليون دولار",
+      "summary": "افتُتح في 4 ديسمبر مصنع \"كيمين سيمنت\" في منطقة تشوي بطاقة تصل إلى 3,200 طن من الكلنكر يوميًا. وبلغت الاستثمارات 137 مليون دولار، ويُتوقع توفير نحو 500 فرصة عمل عند بلوغ الطاقة التصميمية.",
+      "body": "بدأ مصنع \"كيمين سيمنت\" للأسمنت العمل في 4 ديسمبر في مقاطعة كيمين بمنطقة تشوي في قيرغيزستان. وبلغت الاستثمارات في إنشاء المصنع 137 مليون دولار. وأعلنت الإدارة الرئاسية أن الرئيس صادر جاباروف دشّن المصنع.\n\nصُمّم خط الإنتاج لإنتاج ما يصل إلى 3,200 طن من كلنكر الأسمنت يوميًا. ومن المتوقع توفير نحو 500 فرصة عمل بعد بلوغ المصنع طاقته التصميمية. ويقع المصنع بالقرب من رواسب الحجر الجيري والطين. وتُوجَّه منتجاته في المقام الأول إلى السوق المحلية، مع إمكانية توريدها مستقبلًا إلى دول الاتحاد الاقتصادي الأوراسي.\n\nوجرى تعديل مؤشرات المشروع خلال مرحلة الإعداد. ففي نوفمبر 2026 قدّرت السلطات تكلفة البناء بنحو 104 ملايين دولار، وكان المشروع ينص على إنتاج ما يصل إلى 3,200 طن من الكلنكر و1,400 طن من الأسمنت يوميًا وتوفير 700 فرصة عمل بعد التشغيل، وفقًا لموقع Economist.kg. أما الموقع الرسمي لإدارة مقاطعة كيمين فقد أدرج تكلفة المشروع عند 137.6 مليون دولار.\n\nالصناعة بالأرقام\nعرض جاباروف خلال الحفل بيانات الفترة من يناير إلى أكتوبر 2026:\n– الناتج المحلي الإجمالي: 1.9 تريليون سوم (نحو 21.7 مليار دولار)، بنمو حقيقي قدره 10.5%؛\n– الإنتاج الصناعي: 770.9 مليار سوم، بزيادة حقيقية قدرها 5.2%؛\n– حصة الصناعة في الناتج المحلي الإجمالي: 18.2% مقابل 17.5%؛\n– إنتاج مواد البناء: ارتفاع بنسبة 29.3%.\n\nوفي إطار البرنامج السنوي \"100 مؤسسة صناعية\"، دخلت 74 منشأة من أصل 113 منشأة مخططة لعام 2026 حيز التشغيل. وبلغ إجمالي الاستثمارات فيها 1.9 مليار دولار، ووفرت 4,625 فرصة عمل.\n\nويأتي تشغيل المصنع في فترة نمو سريع لقطاع البناء. ووفقًا للجنة الإحصاء الوطنية، ارتفع الناتج الإجمالي لقطاع البناء في الفترة من يناير إلى أكتوبر 2026 بواقع 1.6 ضعف ليصل إلى 450.3 مليار سوم. كما زادت الاستثمارات المنفذة في رأس المال الثابت خلال الفترة نفسها بواقع 1.6 ضعف لتبلغ 422.9 مليار سوم.",
+      "imageAlt": "مشغّلون في غرفة التحكم بمصنع \"كيمين سيمنت\" للأسمنت في منطقة تشوي",
+      "imageCaption": ""
+    }
+  }
+}
