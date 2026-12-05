@@ -66,6 +66,6 @@
   zh — Noto Sans SC, ar — Noto Sans Arabic. Шрифты грузятся одной ссылкой Google Fonts на язык (fontLinks в server.js, __FONTS__ в page.html);
   система стилей — блок «Typography system» в конце styles/site.css. Plus Jakarta Sans не подходит: нет обычной кириллицы.
 - Главный экран (2026-12-03, утверждён владельцем): видео-фон со снежным барсом (9 с, бесшовный цикл, без звука) —
-  файлы в R2 static/hero/v1/ (loop-1080.mp4, loop-720.mp4, poster-1920/960.jpg), отдаются через /_static/ (Range, кэш на год);
+  файлы в R2 static/hero/v2/ (loop-1080.mp4, loop-portrait.mp4 9:16, poster-1920/960/portrait.jpg; v2 = ролики по образцам владельца, скала с рыжим лишайником), отдаются через /_static/ (Range, кэш на год);
   загрузка новых — POST /api/integrations/static?path=hero/vN/… (Drive-sync Bearer). При замене видео — новая версия vN и HERO_MEDIA в server.js.
   Три плитки входа перенесены под главный экран (.hero-paths-strip). Исходники: Creative Claw (ключевой кадр nano-banana-2, видео gemini-omni-flash).
