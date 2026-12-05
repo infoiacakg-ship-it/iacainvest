@@ -3989,3 +3989,5 @@ figcaption,
   border-color: rgba(255, 255, 255, 0.55);
   background: rgba(5, 20, 33, 0.25);
 }
+/* Film fades in over its poster once it actually plays */
+.hero-cinematic .hero-video:not([src]) { display: none; }

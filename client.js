@@ -87,3 +87,19 @@ if (document.querySelector("#search"))
     });
     document.querySelector("#noresults").hidden = n > 0;
   });
+
+// Home film: pick the vertical clip on phones and the wide one elsewhere (Safari ignores <source media>), then play.
+(() => {
+  const v = document.querySelector(".hero-video");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const phone = matchMedia("(max-width: 720px)");
+  const pick = () => {
+    const src = phone.matches ? v.dataset.srcPhone : v.dataset.srcWide;
+    if (src && v.getAttribute("src") !== src) {
+      v.src = src;
+      v.play?.().catch(() => {});
+    }
+  };
+  pick();
+  phone.addEventListener?.("change", pick);
+})();
