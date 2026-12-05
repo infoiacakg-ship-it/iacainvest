@@ -3833,39 +3833,34 @@ figcaption,
   .hero-paths-strip .hero-paths { grid-template-columns: minmax(0, 1fr); margin-top: 0; padding-top: 24px; }
 }
 /* Larger leopard on wide screens */
+/* v2 film (owner's reference): leopard already framed on the right; no zoom, keep the top (head) in view */
 .hero-cinematic .hero-backdrop img,
 .hero-cinematic .hero-video {
-  object-position: 70% 22%;
-  transform: scale(1.22);
-  transform-origin: 82% 18%;
-}
-/* Very wide / short screens: less zoom so the leopard's head is never cut */
-@media (min-width: 721px) and (min-aspect-ratio: 2/1) {
-  .hero-cinematic .hero-backdrop img,
-  .hero-cinematic .hero-video { transform: scale(1.08); object-position: 70% 18%; }
+  object-position: 62% 35%;
+  transform: none;
 }
 [dir="rtl"] .hero-cinematic .hero-backdrop { transform: scaleX(-1); }
 /* Phones (owner's mobile design): transparent header over a vertical film; text on top; leopard below; white card sheet */
 @media (max-width: 720px) {
   .hero-cinematic {
-    --film-h: calc(100vw * 1080 / 608);
+    --film-h: calc(100vw * 16 / 9);
     display: block;
     min-height: 0;
-    padding: 32px 0 66vw;
+    padding: 32px 0 92vw;
     background: #0a1f33;
   }
   .hero-cinematic::before {
     inset: 0;
     height: auto;
     background:
-      linear-gradient(180deg, #0a1f33 0%, rgba(10, 31, 51, 0.94) 52%, rgba(10, 31, 51, 0.4) 68%, rgba(10, 31, 51, 0) 80%, rgba(7, 27, 43, 0) 86%, var(--navy) 100%);
+      linear-gradient(180deg, #0a1f33 0%, rgba(10, 31, 51, 0.9) 45%, rgba(10, 31, 51, 0.3) 60%, rgba(10, 31, 51, 0) 72%, rgba(7, 27, 43, 0) 86%, var(--navy) 100%);
   }
   [dir="rtl"] .hero-cinematic::before {
     background:
       linear-gradient(180deg, #0a1f33 0%, rgba(10, 31, 51, 0.92) 38%, rgba(10, 31, 51, 0.35) 56%, rgba(10, 31, 51, 0) 68%);
   }
   .hero-cinematic .hero-backdrop {
-    inset: auto 0 -72vw 0;
+    inset: auto 0 -21vw 0;
     top: auto;
     height: var(--film-h);
   }
@@ -3927,8 +3922,8 @@ figcaption,
     display: block;
     position: absolute;
     inset: 0 0 auto 0;
-    height: 34%;
-    background: linear-gradient(180deg, #0a1f33 0%, rgba(10, 31, 51, 0.7) 45%, rgba(10, 31, 51, 0) 100%);
+    height: 26%;
+    background: linear-gradient(180deg, #0a1f33 0%, rgba(10, 31, 51, 0.6) 45%, rgba(10, 31, 51, 0) 100%);
   }
   .hero-cinematic .btn.primary {
     background: linear-gradient(135deg, #e3c48d, #c49a5c);

@@ -23,7 +23,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
 // Renders CMS plain text (blank-line paragraphs, "•" lists, short title lines and
 // optional "Label: value" rows) as structured, escaped HTML.
 // Home hero: cinematic loop (snow leopard over the Tian Shan), files in R2 static/hero/<version>/.
-const HERO_MEDIA = "/_static/hero/v1";
+const HERO_MEDIA = "/_static/hero/v2";
 // Web fonts: one stylesheet per language (only the scripts that page needs). Manrope (headings/UI) + Inter (text).
 function fontLinks(lang) {
   const fam = ["family=Manrope:wght@500;600;700;800", "family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600"];
