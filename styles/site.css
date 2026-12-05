@@ -3835,9 +3835,14 @@ figcaption,
 /* Larger leopard on wide screens */
 .hero-cinematic .hero-backdrop img,
 .hero-cinematic .hero-video {
-  object-position: 70% 50%;
-  transform: scale(1.28);
-  transform-origin: 82% 62%;
+  object-position: 70% 22%;
+  transform: scale(1.22);
+  transform-origin: 82% 18%;
+}
+/* Very wide / short screens: less zoom so the leopard's head is never cut */
+@media (min-width: 721px) and (min-aspect-ratio: 2/1) {
+  .hero-cinematic .hero-backdrop img,
+  .hero-cinematic .hero-video { transform: scale(1.08); object-position: 70% 18%; }
 }
 [dir="rtl"] .hero-cinematic .hero-backdrop { transform: scaleX(-1); }
 /* Phones (owner's mobile design): transparent header over a vertical film; text on top; leopard below; white card sheet */
