@@ -104,7 +104,7 @@ function maksatPage(d, s, nonce, origin) {
   return `<!doctype html><html lang="ky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin}/maksat">
 <meta property="og:type" content="website"><meta property="og:site_name" content="IACA MEDIA"><meta property="og:title" content="МАКСАТ — Кыргызстанды өнүктүрөбүз"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin}/maksat"><meta property="og:image" content="${origin}${MAKSAT_MEDIA}/og.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080"><meta property="og:locale" content="ky_KG"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04101b">
-<link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="preload" as="image" href="${MAKSAT_MEDIA}/hero.jpg">${analyticsHead(nonce)}
 <style>
 :root{--navy:#071b2b;--ink:#04101b;--gold:#f5ad1f;--gold2:#e0920c;--mut:#9fb0bd;--line:rgba(245,173,31,.22)}
@@ -115,33 +115,33 @@ function maksatPage(d, s, nonce, origin) {
 .hero::after{background:linear-gradient(180deg,rgba(4,16,27,.1) 0%,rgba(4,16,27,0) 45%,rgba(4,16,27,.8) 80%,var(--ink) 100%);z-index:-1}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
-.top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font:600 .75rem Manrope;letter-spacing:.2em;color:#dfe6ec;text-shadow:0 1px 6px #000}
+.top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font:600 .75rem Manrope,Inter;letter-spacing:.2em;color:#dfe6ec;text-shadow:0 1px 6px #000}
 .top span{display:flex;align-items:center;gap:8px}.top a{text-decoration:none;color:var(--gold)}
-.logo{margin:0;font:800 clamp(3.4rem,13vw,7rem)/1 Manrope;letter-spacing:.04em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.logo{margin:0;font:800 clamp(3.4rem,13vw,7rem)/1 Manrope,Inter;letter-spacing:.04em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}
 .logo::after{content:"";display:block;width:110px;height:4px;background:var(--gold);margin:16px auto 0;border-radius:2px}
-.slogan{margin:14px 0 36px;font:800 clamp(1rem,2.6vw,1.3rem) Manrope;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
-.cap-label{font:700 .7rem Manrope;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
-.cap{font:800 clamp(2.8rem,11vw,6rem)/1.05 Manrope;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 4px}
+.slogan{margin:14px 0 36px;font:800 clamp(1rem,2.6vw,1.3rem) Manrope,Inter;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.cap-label{font:700 .7rem Manrope,Inter;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.cap{font:800 clamp(2.8rem,11vw,6rem)/1.05 Manrope,Inter;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 4px}
 .rule{color:var(--mut);font-size:.95rem}.rule b{color:var(--gold)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px;width:min(720px,100%);margin:28px 0 22px}
 .stat{border:1px solid var(--line);border-radius:14px;padding:14px 10px;background:rgba(7,27,43,.6)}
-.stat b{display:block;font:700 1.35rem Manrope;font-variant-numeric:tabular-nums}.stat span{font-size:.72rem;color:var(--mut)}
-.goal{width:min(720px,100%);text-align:left}.goal-head{display:flex;justify-content:space-between;font:600 .8rem Manrope;color:var(--mut);margin-bottom:8px}
+.stat b{display:block;font:700 1.35rem Manrope,Inter;font-variant-numeric:tabular-nums}.stat span{font-size:.72rem;color:var(--mut)}
+.goal{width:min(720px,100%);text-align:left}.goal-head{display:flex;justify-content:space-between;font:600 .8rem Manrope,Inter;color:var(--mut);margin-bottom:8px}
 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),#f7cf74);border-radius:99px;transition:width 1.2s ease}
-.cta{margin-top:30px;display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#f7cf74,var(--gold2));color:var(--ink);font:800 1.05rem/1.35 Manrope;text-decoration:none;max-width:560px;text-align:left;box-shadow:0 12px 40px rgba(245,173,31,.35)}
+.cta{margin-top:30px;display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#f7cf74,var(--gold2));color:var(--ink);font:800 1.05rem/1.35 Manrope,Inter;text-decoration:none;max-width:560px;text-align:left;box-shadow:0 12px 40px rgba(245,173,31,.35)}
 .upd{margin-top:12px;font-size:.75rem;color:var(--mut)}
 section{width:min(1080px,100%);margin:0 auto;padding:64px 20px}
-h2{font:800 clamp(1.6rem,4vw,2.4rem) Manrope;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 28px}
+h2{font:800 clamp(1.6rem,4vw,2.4rem) Manrope,Inter;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 28px}
 .eco{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.eco div{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(7,27,43,.6)}
-.eco b{display:block;font:700 1.25rem Manrope;font-variant-numeric:tabular-nums}.eco span{font-size:.8rem;color:var(--mut)}
-.ladder{display:flex;gap:8px;flex-wrap:wrap}.ladder div{flex:1 1 140px;border:1px solid var(--line);border-radius:12px;padding:14px;font:700 1rem Manrope;color:var(--mut)}
+.eco b{display:block;font:700 1.25rem Manrope,Inter;font-variant-numeric:tabular-nums}.eco span{font-size:.8rem;color:var(--mut)}
+.ladder{display:flex;gap:8px;flex-wrap:wrap}.ladder div{flex:1 1 140px;border:1px solid var(--line);border-radius:12px;padding:14px;font:700 1rem Manrope,Inter;color:var(--mut)}
 .ladder .done{color:var(--ink);background:var(--gold)}.ladder .now{color:#fff;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .eps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ep{border-radius:16px;overflow:hidden;background:var(--navy);border:1px solid var(--line);text-decoration:none}
 .ep .cover{aspect-ratio:9/16;background:center/cover;position:relative}.ep .cover::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#fff;background:rgba(4,16,27,.25)}
-.ep p{margin:0;padding:12px 14px;font:600 .95rem Manrope}.ep small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.1em}
+.ep p{margin:0;padding:12px 14px;font:600 .95rem Manrope,Inter}.ep small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.1em}
 .vote{border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut);text-align:center;margin-top:18px}
 footer{border-top:1px solid var(--line);padding:40px 20px 56px;text-align:center;color:var(--mut)}footer img{width:56px;height:56px}
-footer .p{font:700 1rem Manrope;color:#fff;margin:10px 0}footer .links a{color:var(--gold);margin:0 10px;font-weight:600;display:inline-block}
+footer .p{font:700 1rem Manrope,Inter;color:#fff;margin:10px 0}footer .links a{color:var(--gold);margin:0 10px;font-weight:600;display:inline-block}
 .disc{margin:22px auto 0;max-width:620px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;font-size:.85rem}
 @media(max-width:720px){.stat b{font-size:1.1rem}.stat span{font-size:.65rem}.eco{grid-template-columns:repeat(2,1fr)}.eps{grid-template-columns:repeat(2,1fr)}.cta{width:100%;justify-content:center}}
 @media(min-width:900px){.hero{min-height:min(100vh,860px);align-items:flex-start;text-align:left;justify-content:center;padding:110px max(40px,calc((100vw - 1160px)/2)) 64px}
