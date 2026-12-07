@@ -33,15 +33,21 @@ async function maksatSave(env, data) {
 }
 // Official Instagram Graph API (Business/Creator account). Keeps the last good value on any error.
 async function maksatRefresh(env, data) {
-  if (!env.IG_ACCESS_TOKEN || !env.IG_USER_ID) return data;
+  if (!env.IG_ACCESS_TOKEN) return data;
   if (data.followersSource === "instagram" && data.followersAt && Date.now() - Date.parse(data.followersAt) < 5 * 60 * 1000) return data;
   try {
-    const u = `https://graph.facebook.com/v21.0/${encodeURIComponent(env.IG_USER_ID)}?fields=followers_count&access_token=${encodeURIComponent(env.IG_ACCESS_TOKEN)}`;
-    const res = await fetch(u, { cf: { cacheTtl: 0 } });
-    if (!res.ok) return data;
-    const j = await res.json();
-    if (!Number.isFinite(j.followers_count)) return data;
-    const next = { ...data, followers: j.followers_count, followersAt: new Date().toISOString(), followersSource: "instagram" };
+    // With IG_USER_ID: Instagram API via Facebook Login (graph.facebook.com). Without: Instagram API with Instagram Login (graph.instagram.com/me).
+    const token = encodeURIComponent(env.IG_ACCESS_TOKEN);
+    const u = env.IG_USER_ID
+      ? `https://graph.facebook.com/v21.0/${encodeURIComponent(env.IG_USER_ID)}?fields=followers_count&access_token=${token}`
+      : `https://graph.instagram.com/v21.0/me?fields=followers_count,username&access_token=${token}`;
+    const res = await fetch(u);
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || !Number.isFinite(j.followers_count)) {
+      if (data.igError !== (j.error?.message || res.status)) await maksatSave(env, { ...data, igError: String(j.error?.message || res.status).slice(0, 200), igErrorAt: new Date().toISOString() });
+      return data;
+    }
+    const next = { ...data, followers: j.followers_count, followersAt: new Date().toISOString(), followersSource: "instagram", igError: "", igUsername: j.username || data.igUsername || "" };
     await maksatSave(env, next);
     return next;
   } catch {
@@ -180,7 +186,7 @@ function maksatAdmin(d, s, msg) {
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>МАКСАТ — управление</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#15212b}label{display:block;margin:8px 0}input{display:block;width:100%;padding:8px;font:inherit;border:1px solid #c9cec9;border-radius:8px}fieldset{border:1px solid #e2e4e0;border-radius:10px;margin:12px 0}button{padding:12px 22px;border:0;border-radius:10px;background:#071b2b;color:#fff;font:600 15px system-ui;margin-top:12px}.msg{padding:10px;background:#e8f5ec;border-radius:8px}.note{color:#4e5b65;font-size:13px}</style></head><body>
 <h1>МАКСАТ — управление страницей</h1>${msg ? `<p class="msg">${esc(msg)}</p>` : ""}
-<p class="note">Страница: <a href="/maksat" target="_blank">iacainvest.com/maksat</a>. Капитал считается сам: подписчики × $100. Пустое поле = «—» на сайте. ${s.source === "instagram" ? "Подписчики обновляются из Instagram автоматически." : "Instagram не подключён — подписчиков вводите вручную."}</p>
+<p class="note">Страница: <a href="/maksat" target="_blank">iacainvest.com/maksat</a>. Капитал считается сам: подписчики × $100. Пустое поле = «—» на сайте. ${s.source === "instagram" ? "Подписчики обновляются из Instagram автоматически" + (d.igUsername ? " (@" + esc(d.igUsername) + ")" : "") + "." : "Instagram не подключён — подписчиков вводите вручную."}${d.igError ? " Последняя ошибка Instagram: " + esc(d.igError) : ""}</p>
 <form method="post" action="/maksat/admin">
 <label><input type="checkbox" name="enabled" value="1" ${d.enabled !== false ? "checked" : ""} style="display:inline;width:auto"> Страница включена</label>
 <h2>Показатели</h2>${f("followers", "Подписчики (если Instagram не подключён)", d.followers)}${f("views", "Просмотры сериала", d.views)}
