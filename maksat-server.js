@@ -140,7 +140,7 @@ footer .p{font:700 1rem Manrope;color:#fff;margin:10px 0}footer .links a{color:v
 @media(max-width:720px){.stat b{font-size:1.1rem}.stat span{font-size:.65rem}.eco{grid-template-columns:repeat(2,1fr)}.eps{grid-template-columns:repeat(2,1fr)}.cta{width:100%;justify-content:center}}
 @media(min-width:900px){.hero{min-height:min(100vh,860px);align-items:flex-start;text-align:left;justify-content:center;padding:110px max(40px,calc((100vw - 1160px)/2)) 64px}
 .hero::before{left:auto;width:58%;height:100%}.hero::after{height:100%;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 40%,rgba(4,16,27,.6) 52%,rgba(4,16,27,0) 70%),linear-gradient(180deg,rgba(4,16,27,0) 70%,var(--ink) 100%)}
-.hero>*{max-width:560px;width:100%}.logo::after{margin:16px 0 0}.stats,.goal{width:560px}.top{max-width:none!important;left:max(40px,calc((100vw - 1160px)/2));right:max(40px,calc((100vw - 1160px)/2));top:40px}.cta{width:auto!important}}
+.hero>*{max-width:560px;width:100%}.logo::after{margin:16px 0 0}.stats,.goal{width:560px}.top{max-width:none!important;width:auto!important;left:max(40px,calc((100vw - 1160px)/2));right:max(40px,calc((100vw - 1160px)/2));top:40px}.cta{width:auto!important}}
 </style></head><body>
 <header class="hero">
 <div class="top"><span><img src="/logo-emblem.png" width="28" height="28" alt="">IACA MEDIA</span><a href="${utm("/ky", "top")}">iacainvest.com →</a></div>
