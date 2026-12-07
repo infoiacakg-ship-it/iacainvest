@@ -69,3 +69,7 @@
   файлы в R2 static/hero/v2/ (loop-1080.mp4, loop-portrait.mp4 9:16, poster-1920/960/portrait.jpg; v2 = ролики по образцам владельца, скала с рыжим лишайником), отдаются через /_static/ (Range, кэш на год);
   загрузка новых — POST /api/integrations/static?path=hero/vN/… (Drive-sync Bearer). При замене видео — новая версия vN и HERO_MEDIA в server.js.
   Три плитки входа перенесены под главный экран (.hero-paths-strip). Исходники: Creative Claw (ключевой кадр nano-banana-2, видео gemini-omni-flash).
+- Сериал «МАКСАТ» (2026-12-07): отдельная страница /maksat (кыргызский), код изолирован в maksat-server.js (маршруты /maksat, /maksat/admin, /api/maksat).
+  Данные в R2 cms/maksat.json (enabled, followers, views, economy, episodes); капитал = подписчики × $100. Картинки — R2 static/maksat/v1/ (hero, ep1, og).
+  Instagram Graph API: секреты IG_ACCESS_TOKEN + IG_USER_ID в Cloudflare (пока не заданы → подписчики вручную в /maksat/admin). Выключить: снять галочку в /maksat/admin.
+  На основном сайте по решению владельца — только новость о запуске (без меню и баннеров).
