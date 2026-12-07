@@ -14,7 +14,7 @@ function mediaCover(record,kind){const image=record.media?.find(m=>m.type.starts
 // Public static site assets from R2 (static/<path>): versioned paths, long cache, HTTP Range for video (Safari needs it).
 async function staticAsset(request,env,u){
  const path=u.pathname.slice('/_static/'.length);
- const m=path.match(/^hero\/v[0-9]+\/[a-z0-9-]+\.(mp4|jpg|webp)$/);
+ const m=path.match(/^(?:hero|maksat)\/v[0-9]+\/[a-z0-9-]+\.(mp4|jpg|webp)$/);
  if(!m||!env.BUCKET||!['GET','HEAD'].includes(request.method))return new Response('Not found',{status:404});
  const type={mp4:'video/mp4',jpg:'image/jpeg',webp:'image/webp'}[m[1]];
  const head=await env.BUCKET.head('static/'+path);
@@ -37,7 +37,7 @@ async function integrationsStaticAPI(request,env,u){
  if(!env.BUCKET)return json({error:'Storage is not configured'},503);
  if(request.method!=='POST'||!driveSyncAuthorized(request,env))return json({error:'Unauthorized'},401);
  const path=u.searchParams.get('path')||'';
- const m=path.match(/^hero\/v[0-9]+\/[a-z0-9-]+\.(mp4|jpg|webp)$/);
+ const m=path.match(/^(?:hero|maksat)\/v[0-9]+\/[a-z0-9-]+\.(mp4|jpg|webp)$/);
  if(!m)return json({error:'Bad path'},400);
  const type={mp4:'video/mp4',jpg:'image/jpeg',webp:'image/webp'}[m[1]];
  const bytes=await mediaLimitedBody(request,12*1024*1024);

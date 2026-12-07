@@ -763,6 +763,7 @@ export default {
       if (Object.hasOwn(FAVICONS, u.pathname)) response = faviconResponse(request, u.pathname);
       else if (u.pathname.startsWith("/_media/")) response = await mediaPublic(request, env, u);
       else if (u.pathname.startsWith("/_static/")) response = await staticAsset(request, env, u);
+      else if (u.pathname === "/maksat" || u.pathname === "/maksat/admin" || u.pathname === "/api/maksat") response = await maksatRoute(request, env, u, authRandom(16));
       else if (u.pathname.startsWith("/api/")) response = await api(request, env, u);
       else if (u.pathname === "/robots.txt")
         response = new Response(
