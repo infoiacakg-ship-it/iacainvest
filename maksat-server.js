@@ -32,12 +32,54 @@ async function maksatSave(env, data) {
   await env.BUCKET.put("cms/maksat.json", JSON.stringify({ revision: crypto.randomUUID(), updatedAt: new Date().toISOString(), data }));
 }
 // Official Instagram Graph API (Business/Creator account). Keeps the last good value on any error.
+// Instagram token: env.IG_ACCESS_TOKEN (manual) or one obtained via the "Подключить Instagram" button in /maksat/admin
+// (Instagram Login OAuth; needs secrets IG_APP_ID + IG_APP_SECRET). The obtained token lives in private R2 key, never public.
+const MAKSAT_IG_KEY = "private/maksat-instagram.json";
+async function maksatIgToken(env) {
+  if (env.IG_ACCESS_TOKEN) return env.IG_ACCESS_TOKEN;
+  const obj = await env.BUCKET.get(MAKSAT_IG_KEY).catch(() => null);
+  if (!obj) return "";
+  let t = await obj.json().catch(() => null);
+  if (!t?.token) return "";
+  // long-lived tokens live 60 days; refresh once they are older than 20 days
+  if (Date.now() - Date.parse(t.savedAt || 0) > 20 * 864e5) {
+    try {
+      const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(t.token)}`);
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.access_token) { t = { ...t, token: j.access_token, savedAt: new Date().toISOString() }; await env.BUCKET.put(MAKSAT_IG_KEY, JSON.stringify(t)); }
+    } catch {}
+  }
+  return t.token;
+}
+function maksatIgRedirect(u) { return u.origin + "/maksat/admin/instagram/callback"; }
+async function maksatIgCallback(request, env, u, d) {
+  const back = (m) => Response.redirect(u.origin + "/maksat/admin?ig=" + encodeURIComponent(m), 302);
+  const cookieState = (request.headers.get("cookie") || "").match(/(?:^|;\s*)maksat_ig_state=([a-f0-9]+)/)?.[1];
+  if (!u.searchParams.get("code") || !cookieState || cookieState !== u.searchParams.get("state")) return back("Instagram: вход отменён или ссылка устарела. Попробуйте ещё раз.");
+  try {
+    const body = new URLSearchParams({ client_id: env.IG_APP_ID, client_secret: env.IG_APP_SECRET, grant_type: "authorization_code", redirect_uri: maksatIgRedirect(u), code: u.searchParams.get("code") });
+    const r1 = await fetch("https://api.instagram.com/oauth/access_token", { method: "POST", body });
+    const j1 = await r1.json().catch(() => ({}));
+    if (!r1.ok || !j1.access_token) return back("Instagram: " + String(j1.error_message || j1.error?.message || r1.status).slice(0, 160));
+    const r2 = await fetch(`https://graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=${encodeURIComponent(env.IG_APP_SECRET)}&access_token=${encodeURIComponent(j1.access_token)}`);
+    const j2 = await r2.json().catch(() => ({}));
+    const token = j2.access_token || j1.access_token;
+    await env.BUCKET.put(MAKSAT_IG_KEY, JSON.stringify({ token, savedAt: new Date().toISOString() }));
+    await maksatSave(env, { ...d, followersAt: null, igError: "" });
+    return back("Instagram подключён.");
+  } catch (e) {
+    return back("Instagram: ошибка соединения, попробуйте ещё раз.");
+  }
+}
+
 async function maksatRefresh(env, data) {
-  if (!env.IG_ACCESS_TOKEN) return data;
+  if (!env.IG_ACCESS_TOKEN && !env.IG_APP_ID) return data;
   if (data.followersSource === "instagram" && data.followersAt && Date.now() - Date.parse(data.followersAt) < 5 * 60 * 1000) return data;
   try {
     // With IG_USER_ID: Instagram API via Facebook Login (graph.facebook.com). Without: Instagram API with Instagram Login (graph.instagram.com/me).
-    const token = encodeURIComponent(env.IG_ACCESS_TOKEN);
+    const raw = await maksatIgToken(env);
+    if (!raw) return data;
+    const token = encodeURIComponent(raw);
     const u = env.IG_USER_ID
       ? `https://graph.facebook.com/v21.0/${encodeURIComponent(env.IG_USER_ID)}?fields=followers_count&access_token=${token}`
       : `https://graph.instagram.com/v21.0/me?fields=followers_count,username&access_token=${token}`;
@@ -188,6 +230,7 @@ function maksatAdmin(d, s, msg) {
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#15212b}label{display:block;margin:8px 0}input{display:block;width:100%;padding:8px;font:inherit;border:1px solid #c9cec9;border-radius:8px}fieldset{border:1px solid #e2e4e0;border-radius:10px;margin:12px 0}button{padding:12px 22px;border:0;border-radius:10px;background:#071b2b;color:#fff;font:600 15px system-ui;margin-top:12px}.msg{padding:10px;background:#e8f5ec;border-radius:8px}.note{color:#4e5b65;font-size:13px}</style></head><body>
 <h1>МАКСАТ — управление страницей</h1>${msg ? `<p class="msg">${esc(msg)}</p>` : ""}
 <p class="note">Страница: <a href="/maksat" target="_blank">iacainvest.com/maksat</a>. Капитал считается сам: подписчики × $100. Пустое поле = «—» на сайте. ${s.source === "instagram" ? "Подписчики обновляются из Instagram автоматически" + (d.igUsername ? " (@" + esc(d.igUsername) + ")" : "") + "." : "Instagram не подключён — подписчиков вводите вручную."}${d.igError ? " Последняя ошибка Instagram: " + esc(d.igError) : ""}</p>
+<p><a href="/maksat/admin/instagram" style="display:inline-block;padding:12px 22px;border-radius:10px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;font-weight:600;text-decoration:none">${s.source === "instagram" ? "Переподключить Instagram" : "Подключить Instagram"}</a></p>
 <form method="post" action="/maksat/admin">
 <label><input type="checkbox" name="enabled" value="1" ${d.enabled !== false ? "checked" : ""} style="display:inline;width:auto"> Страница включена</label>
 <h2>Показатели</h2>${f("followers", "Подписчики (если Instagram не подключён)", d.followers)}${f("views", "Просмотры сериала", d.views)}
@@ -204,6 +247,14 @@ async function maksatRoute(request, env, u, nonce) {
     d = await maksatRefresh(env, d);
     return new Response(JSON.stringify(maksatStats(d)), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
   }
+  if (u.pathname === "/maksat/admin/instagram" || u.pathname === "/maksat/admin/instagram/callback") {
+    if (!(await isAdmin(request, env))) return Response.redirect(u.origin + "/ru/admin", 302);
+    if (!env.IG_APP_ID || !env.IG_APP_SECRET) return Response.redirect(u.origin + "/maksat/admin?ig=" + encodeURIComponent("Сначала нужно добавить IG_APP_ID и IG_APP_SECRET в Cloudflare."), 302);
+    if (u.pathname.endsWith("/callback")) return maksatIgCallback(request, env, u, d);
+    const state = authRandom(16);
+    const auth = "https://www.instagram.com/oauth/authorize?" + new URLSearchParams({ client_id: env.IG_APP_ID, redirect_uri: maksatIgRedirect(u), response_type: "code", scope: "instagram_business_basic", state });
+    return new Response(null, { status: 302, headers: { Location: auth, "Set-Cookie": `maksat_ig_state=${state}; Path=/maksat/admin/instagram; Max-Age=600; HttpOnly; Secure; SameSite=Lax`, "Cache-Control": "no-store" } });
+  }
   if (u.pathname === "/maksat/admin") {
     if (!(await isAdmin(request, env))) return Response.redirect(u.origin + "/ru/admin", 302);
     const html = (m) => new Response(maksatAdmin(d, maksatStats(d), m), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
@@ -216,7 +267,7 @@ async function maksatRoute(request, env, u, nonce) {
         return v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
       };
       const next = { ...d, enabled: form.get("enabled") === "1", views: num("views"), economy: Object.fromEntries(MAKSAT_ECON.map(([k]) => [k, num("eco_" + k)])) };
-      if (d.followersSource !== "instagram" || !env.IG_ACCESS_TOKEN) {
+      if (d.followersSource !== "instagram") {
         const fl = num("followers");
         if (fl !== d.followers) Object.assign(next, { followers: fl, followersAt: fl === null ? null : new Date().toISOString(), followersSource: fl === null ? "" : "manual" });
       }
@@ -238,7 +289,7 @@ async function maksatRoute(request, env, u, nonce) {
       d = next;
       return html("Сохранено.");
     }
-    return html("");
+    return html(u.searchParams.get("ig") || "");
   }
   if (d.enabled === false) return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
   d = await maksatRefresh(env, d);
