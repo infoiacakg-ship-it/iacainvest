@@ -128,7 +128,7 @@ function maksatPage(d, s, nonce, origin) {
 .stat b{display:block;font:700 1.35rem Manrope;font-variant-numeric:tabular-nums}.stat span{font-size:.72rem;color:var(--mut)}
 .goal{width:min(720px,100%);text-align:left}.goal-head{display:flex;justify-content:space-between;font:600 .8rem Manrope;color:var(--mut);margin-bottom:8px}
 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),#f7cf74);border-radius:99px;transition:width 1.2s ease}
-.cta{margin-top:30px;display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#f7cf74,var(--gold2));color:var(--ink);font:800 1.05rem Manrope;text-decoration:none;box-shadow:0 12px 40px rgba(245,173,31,.35)}
+.cta{margin-top:30px;display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#f7cf74,var(--gold2));color:var(--ink);font:800 1.05rem/1.35 Manrope;text-decoration:none;max-width:560px;text-align:left;box-shadow:0 12px 40px rgba(245,173,31,.35)}
 .upd{margin-top:12px;font-size:.75rem;color:var(--mut)}
 section{width:min(1080px,100%);margin:0 auto;padding:64px 20px}
 h2{font:800 clamp(1.6rem,4vw,2.4rem) Manrope;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 28px}
@@ -157,7 +157,7 @@ footer .p{font:700 1rem Manrope;color:#fff;margin:10px 0}footer .links a{color:v
 <div class="rule">Ар бир катталуучу = <b>+$100</b> виртуалдык капитал</div>
 <div class="stats"><div class="stat"><b data-k="followers">${maksatNum(s.followers)}</b><span>Катталуучулар</span></div><div class="stat"><b>${s.episodes}</b><span>Чыккан сериялар</span></div>${views}</div>
 <div class="goal"><div class="goal-head"><span>Кийинки максат: <b data-k="goal">${maksatNum(s.goal, true)}</b></span><span data-k="progress">${String(s.progress).replace(".", ",")}%</span></div><div class="bar"><i style="width:${s.progress}%"></i></div></div>
-<a class="cta" href="${MAKSAT_IG}" target="_blank" rel="noopener" data-track="join">Максатка кошул →</a>
+<a class="cta" href="${MAKSAT_IG}" target="_blank" rel="noopener" data-track="join">Максатты колдоо үчүн каналга катталып, досторуң менен бөлүш →</a>
 <div class="upd" data-k="updated">${s.updatedAt ? "Акыркы жаңылоо: " + maksatTime(s.updatedAt) + (s.source === "instagram" ? " · Instagram" : "") : "Маалымат жакында жаңыланат"}</div>
 </header>
 <section><h2>Максаттын экономикасы</h2><p class="sub">Сериалдын сюжетине ылайык виртуалдык көрсөткүчтөр</p><div class="eco">${econ.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></section>
