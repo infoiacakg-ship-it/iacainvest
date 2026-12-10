@@ -1,0 +1,76 @@
+{
+ "newsKey": "kg-rkdf-budget-2027-210m-2026-12-10",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/biznes/2026/12/09/rkfr-napravit-bolee-210-mln-na-proekty-v-kyrgyzstane-v-2027-godu/"
+  },
+  {
+   "name": "Interfax",
+   "url": "https://www.interfax.ru/business/1134460"
+  },
+  {
+   "name": "Кабар",
+   "url": "https://ru.kabar.kg/news/rkfr-napravit-bolee-210-mln-v-ekonomiku-kyrgyzstana-v-2027-godu/"
+  },
+  {
+   "name": "РКФР",
+   "url": "https://rkdf.kg/rossijsko-kyrgyzskij-fond-razvitiya-profinansiroval-zapusk-vysokotehnologichnogo-predpriyatiya-osoo-global-eko-grin-v-dzhalal-abadskoj-oblasti-proizvodstvennaya-moshhnost-zavoda-sostavlya/"
+  }
+ ],
+ "relatedProjects": [],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-10/bishkek-chui-kievskaya-aerial.jpg",
+   "credit": "Красный (Nikolai Bulykin) / Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA,_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82_%D0%A7%D1%83%D0%B9_%D0%B8_%D0%9A%D0%B8%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+   "illustrative": true
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Российско-Кыргызский фонд развития заложил на 2027 год более $210 млн",
+   "summary": "Совет РКФР утвердил бюджет на 2027 год: фонд планирует направить на финансирование экономики Кыргызстана более $210 млн. Фонд также начал разрабатывать стратегию на 2028–2032 годы, ключевым приоритетом которой станет расширение работы в республике.",
+   "body": "Совет Российско-Кыргызского фонда развития (РКФР) утвердил бюджет на 2027 год: фонд планирует направить на финансирование экономики Кыргызстана более $210 млн. Об этом 9 декабря сообщил председатель правления РКФР Артем Новиков по итогам заключительного в этом году заседания совета.\n\n«Это был заключительный совет в этом году, в рамках которого нам удалось утвердить бюджет на 2027 год. В его рамках мы профинансируем более $210 млн на следующий год в экономику Кыргызской Республики», — приводит слова Новикова Economist.kg.\n\nСовет также принял решения о расширении мандата фонда и начал работу над новой пятилетней стратегией на 2028–2032 годы. Ее ключевым приоритетом станет масштабирование деятельности РКФР в Кыргызстане.\n\nПо словам Новикова, в 2025 году объем инвестиций фонда составил $239 млн. Согласно годовому отчету РКФР за 2025 год, на который ссылается Interfax, утвержденный бюджет финансирования проектов был исполнен на 148,7%, совокупный объем инвестиций фонда в экономику Кыргызстана превысил $1 млрд, а число профинансированных проектов выросло за год на 176 — до 3 696. В августе Новиков сообщал, что в 2026 году фонд планирует инвестировать в экономику республики более $300 млн.\n\nАкционеры фонда решили увеличить его капитал до $1 млрд к 2030 году, в 2026 году предусмотрена докапитализация на $50 млн. До 2030 года РКФР также намерен направить на проекты в Кыргызстане еще $1 млрд и привлечь не менее $500 млн дополнительных внешних инвестиций.\n\nВ портфеле фонда — проекты в энергетике, складской инфраструктуре, связи и производстве строительных материалов. В дальнейшем перечень планируется расширить за счет финансирования от партнеров из России и Китая. В ноябре РКФР сообщил о выделении $3,5 млн на завод по производству яблочного концентрата в Джалал-Абадской области мощностью до 400 тонн переработки яблок в сутки.\n\nРКФР создан в 2014 году правительствами России и Кыргызстана для модернизации экономики республики и содействия ее интеграции в ЕАЭС.",
+   "imageAlt": "Центр Бишкека с высоты: проспект Чуй и Киевская улица",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Орусия-Кыргыз өнүктүрүү фонду 2027-жылга 210 млн доллардан ашык каражат караштырды",
+   "summary": "ОКӨФ кеңеши 2027-жылдын бюджетин бекитти: фонд Кыргызстандын экономикасын каржылоого 210 млн доллардан ашык каражат багыттоону пландап жатат. Фонд ошондой эле негизги артыкчылыгы республикадагы ишин кеңейтүү болгон 2028–2032-жылдарга стратегияны иштеп чыгууга киришти.",
+   "body": "Орусия-Кыргыз өнүктүрүү фондунун (ОКӨФ) кеңеши 2027-жылдын бюджетин бекитти: фонд Кыргызстандын экономикасын каржылоого 210 млн доллардан ашык каражат багыттоону пландап жатат. Бул тууралуу 9-декабрда ОКӨФ башкармасынын төрагасы Артем Новиков кеңештин быйылкы акыркы отурумунун жыйынтыгы боюнча билдирди.\n\n«Бул быйылкы акыркы кеңеш болду, анын алкагында 2027-жылдын бюджетин бекитүүгө жетиштик. Анын алкагында кийинки жылы Кыргыз Республикасынын экономикасына 210 млн доллардан ашык каржылоо беребиз», — деген Новиковдун сөзүн Economist.kg келтирет.\n\nКеңеш ошондой эле фонддун мандатын кеңейтүү боюнча чечимдерди кабыл алып, 2028–2032-жылдарга жаңы беш жылдык стратегияны иштеп чыгууга киришти. Анын негизги артыкчылыгы ОКӨФтүн Кыргызстандагы ишин масштабдоо болот.\n\nНовиковдун айтымында, 2025-жылы фонддун инвестицияларынын көлөмү 239 млн долларды түзгөн. Interfax шилтеме кылган ОКӨФтүн 2025-жылдагы жылдык отчетуна ылайык, долбоорлорду каржылоонун бекитилген бюджети 148,7% аткарылган, фонддун Кыргызстандын экономикасына жалпы инвестициялары 1 млрд доллардан ашкан, ал эми каржыланган долбоорлордун саны бир жылда 176га көбөйүп, 3 696га жеткен. Август айында Новиков 2026-жылы фонд республиканын экономикасына 300 млн доллардан ашык инвестиция салууну пландап жатканын билдирген.\n\nФонддун акционерлери анын капиталын 2030-жылга чейин 1 млрд долларга жеткирүүнү чечишкен, 2026-жылы 50 млн долларга кошумча капиталдаштыруу каралган. 2030-жылга чейин ОКӨФ Кыргызстандагы долбоорлорго дагы 1 млрд доллар багыттоону жана кеминде 500 млн доллар кошумча тышкы инвестиция тартууну көздөйт.\n\nФонддун портфелинде энергетика, кампа инфраструктурасы, байланыш жана курулуш материалдарын өндүрүү тармактарындагы долбоорлор бар. Келечекте тизмени Орусия жана Кытайдагы өнөктөштөрдүн каржылоосунун эсебинен кеңейтүү пландалууда. Ноябрда ОКӨФ Жалал-Абад облусунда суткасына 400 тоннага чейин алма кайра иштеткен алма концентратын өндүрүүчү заводго 3,5 млн доллар бөлгөнүн кабарлаган.\n\nОКӨФ 2014-жылы Орусия менен Кыргызстандын өкмөттөрү тарабынан республиканын экономикасын модернизациялоо жана анын ЕАЭБге интеграциясына көмөктөшүү үчүн түзүлгөн.",
+   "imageAlt": "Бийиктиктен Бишкектин борбору: Чүй проспекти жана Киев көчөсү",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Russian-Kyrgyz Development Fund budgets over $210 million for 2027",
+   "summary": "The RKDF council approved the fund's 2027 budget, under which it plans to provide more than $210 million to finance Kyrgyzstan's economy. The fund has also started drafting a 2028–2032 strategy whose key priority is expanding its operations in the country.",
+   "body": "The council of the Russian-Kyrgyz Development Fund (RKDF) has approved the fund's budget for 2027, under which it plans to provide more than $210 million to finance Kyrgyzstan's economy. Artem Novikov, chairman of the RKDF management board, announced this on 9 December following the council's final meeting of the year.\n\n\"This was the final council meeting this year, at which we managed to approve the budget for 2027. Under it, we will provide more than $210 million of financing to the economy of the Kyrgyz Republic next year,\" Economist.kg quoted Novikov as saying.\n\nThe council also adopted decisions to expand the fund's mandate and began work on a new five-year strategy for 2028–2032. Its key priority will be scaling up the RKDF's activities in Kyrgyzstan.\n\nAccording to Novikov, the fund's investments totalled $239 million in 2025. Under the RKDF's 2025 annual report cited by Interfax, the approved project financing budget was executed at 148.7%, the fund's cumulative investment in Kyrgyzstan's economy exceeded $1 billion, and the number of financed projects rose by 176 over the year to 3,696. In August, Novikov said the fund planned to invest more than $300 million in the country's economy in 2026.\n\nThe fund's shareholders have decided to raise its capital to $1 billion by 2030, with an additional $50 million capital injection planned for 2026. By 2030, the RKDF also intends to direct another $1 billion to projects in Kyrgyzstan and to attract at least $500 million in additional external investment.\n\nThe fund's portfolio includes projects in energy, warehouse infrastructure, communications and building materials production. The list is to be expanded in the future with financing from partners in Russia and China. In November, the RKDF reported allocating $3.5 million to an apple concentrate plant in Jalal-Abad region with capacity to process up to 400 tonnes of apples per day.\n\nThe RKDF was established in 2014 by the governments of Russia and Kyrgyzstan to modernise the country's economy and support its integration into the Eurasian Economic Union.",
+   "imageAlt": "Aerial view of central Bishkek: Chui Avenue and Kievskaya Street",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "俄吉发展基金2027年预算拟投入逾2.1亿美元",
+   "summary": "俄吉发展基金理事会批准了2027年预算，计划为吉尔吉斯斯坦经济提供逾2.1亿美元融资。该基金还已着手制定2028—2032年战略，其核心优先事项是扩大在吉业务。",
+   "body": "俄罗斯—吉尔吉斯斯坦发展基金（俄吉发展基金）理事会批准了2027年预算，计划为吉尔吉斯斯坦经济提供逾2.1亿美元融资。基金管理委员会主席阿尔乔姆·诺维科夫于12月9日在理事会年内最后一次会议后宣布了这一消息。\n\n据Economist.kg援引诺维科夫的话说：“这是今年最后一次理事会会议，会上我们批准了2027年预算。根据该预算，明年我们将向吉尔吉斯共和国经济提供逾2.1亿美元的融资。”\n\n理事会还通过了扩大基金授权范围的决定，并启动了2028—2032年新五年战略的制定工作。该战略的核心优先事项是扩大俄吉发展基金在吉尔吉斯斯坦的业务规模。\n\n诺维科夫表示，2025年基金投资额为2.39亿美元。据国际文传电讯社援引的基金2025年年度报告，已批准的项目融资预算完成率为148.7%，基金对吉尔吉斯斯坦经济的累计投资超过10亿美元，获融资项目数量一年内增加176个，达到3696个。诺维科夫8月曾表示，基金计划2026年向吉经济投资逾3亿美元。\n\n基金股东已决定到2030年将基金资本增至10亿美元，并计划于2026年增资5000万美元。到2030年，俄吉发展基金还打算再向吉尔吉斯斯坦项目投入10亿美元，并吸引至少5亿美元的额外外部投资。\n\n基金投资组合涵盖能源、仓储基础设施、通信和建材生产等领域的项目。今后计划借助俄罗斯和中国合作伙伴的融资扩大项目范围。11月，该基金宣布向贾拉拉巴德州一家苹果浓缩汁工厂提供350万美元，该厂日加工苹果能力最高达400吨。\n\n俄吉发展基金由俄罗斯和吉尔吉斯斯坦两国政府于2014年设立，旨在推动吉经济现代化并促进其融入欧亚经济联盟。",
+   "imageAlt": "比什凯克市中心航拍：楚河大街与基辅街",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Rusya-Kırgızistan Kalkınma Fonu 2027 için 210 milyon dolardan fazla bütçe ayırdı",
+   "summary": "RKKF Konseyi fonun 2027 bütçesini onayladı; fon Kırgızistan ekonomisinin finansmanına 210 milyon dolardan fazla kaynak aktarmayı planlıyor. Fon ayrıca temel önceliği ülkedeki faaliyetlerini genişletmek olan 2028–2032 stratejisini hazırlamaya başladı.",
+   "body": "Rusya-Kırgızistan Kalkınma Fonu (RKKF) Konseyi, fonun 2027 bütçesini onayladı. Fon, Kırgızistan ekonomisinin finansmanına 210 milyon dolardan fazla kaynak aktarmayı planlıyor. RKKF Yönetim Kurulu Başkanı Artem Novikov, konseyin yılın son toplantısının ardından 9 Aralık'ta bu bilgiyi paylaştı.\n\nEconomist.kg'nin aktardığına göre Novikov, \"Bu, bu yılki son konsey toplantısıydı ve 2027 bütçesini onaylamayı başardık. Bu kapsamda gelecek yıl Kırgız Cumhuriyeti ekonomisine 210 milyon dolardan fazla finansman sağlayacağız\" dedi.\n\nKonsey ayrıca fonun yetki alanının genişletilmesine ilişkin kararlar aldı ve 2028–2032 dönemini kapsayan yeni beş yıllık strateji üzerinde çalışmaya başladı. Stratejinin temel önceliği RKKF'nin Kırgızistan'daki faaliyetlerinin ölçeğini büyütmek olacak.\n\nNovikov'a göre fonun 2025'teki yatırım hacmi 239 milyon dolar oldu. Interfax'ın aktardığı RKKF 2025 faaliyet raporuna göre onaylanan proje finansman bütçesi yüzde 148,7 oranında gerçekleşti, fonun Kırgızistan ekonomisine toplam yatırımı 1 milyar doları aştı ve finanse edilen proje sayısı bir yılda 176 artarak 3 696'ya ulaştı. Novikov ağustos ayında fonun 2026'da ülke ekonomisine 300 milyon dolardan fazla yatırım yapmayı planladığını açıklamıştı.\n\nFonun hissedarları sermayeyi 2030'a kadar 1 milyar dolara çıkarma kararı aldı; 2026'da 50 milyon dolarlık ek sermaye artırımı öngörülüyor. RKKF ayrıca 2030'a kadar Kırgızistan'daki projelere 1 milyar dolar daha aktarmayı ve en az 500 milyon dolar ek dış yatırım çekmeyi hedefliyor.\n\nFonun portföyünde enerji, depolama altyapısı, iletişim ve yapı malzemeleri üretimi alanlarında projeler yer alıyor. Proje listesinin ileride Rusya ve Çin'deki ortakların finansmanıyla genişletilmesi planlanıyor. RKKF kasım ayında, Celalabad bölgesinde günde 400 tona kadar elma işleme kapasitesine sahip bir elma konsantresi fabrikasına 3,5 milyon dolar ayırdığını duyurmuştu.\n\nRKKF, 2014'te Rusya ve Kırgızistan hükümetleri tarafından ülke ekonomisinin modernizasyonu ve Avrasya Ekonomik Birliği'ne entegrasyonunun desteklenmesi amacıyla kuruldu.",
+   "imageAlt": "Bişkek şehir merkezinin havadan görünümü: Çuy Bulvarı ve Kiyevskaya Caddesi",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "صندوق التنمية الروسي القيرغيزي يخصص أكثر من 210 ملايين دولار في ميزانية 2027",
+   "summary": "أقرّ مجلس صندوق التنمية الروسي القيرغيزي ميزانية عام 2027، ويعتزم الصندوق توجيه أكثر من 210 ملايين دولار لتمويل اقتصاد قيرغيزستان. كما بدأ الصندوق إعداد استراتيجية للفترة 2028–2032 تتمثل أولويتها الرئيسية في توسيع نشاطه في البلاد.",
+   "body": "أقرّ مجلس صندوق التنمية الروسي القيرغيزي ميزانية الصندوق لعام 2027، إذ يعتزم توجيه أكثر من 210 ملايين دولار لتمويل اقتصاد قيرغيزستان. وأعلن ذلك رئيس مجلس إدارة الصندوق أرتيوم نوفيكوف في 9 ديسمبر عقب الاجتماع الأخير للمجلس هذا العام.\n\nونقل موقع Economist.kg عن نوفيكوف قوله: «كان هذا آخر اجتماع للمجلس هذا العام، وتمكنّا خلاله من إقرار ميزانية 2027. وفي إطارها سنقدم العام المقبل تمويلاً يزيد على 210 ملايين دولار لاقتصاد جمهورية قيرغيزستان».\n\nكما اتخذ المجلس قرارات بتوسيع صلاحيات الصندوق، وبدأ العمل على استراتيجية خمسية جديدة للفترة 2028–2032، تتمثل أولويتها الرئيسية في توسيع نطاق نشاط الصندوق في قيرغيزستان.\n\nوبحسب نوفيكوف، بلغ حجم استثمارات الصندوق 239 مليون دولار في عام 2025. ووفقاً للتقرير السنوي للصندوق لعام 2025 الذي استشهدت به وكالة إنترفاكس، نُفذت ميزانية تمويل المشاريع المعتمدة بنسبة 148.7%، وتجاوز إجمالي استثمارات الصندوق في اقتصاد قيرغيزستان مليار دولار، وارتفع عدد المشاريع الممولة خلال العام بمقدار 176 مشروعاً إلى 3696 مشروعاً. وكان نوفيكوف قد أعلن في أغسطس أن الصندوق يخطط لاستثمار أكثر من 300 مليون دولار في اقتصاد البلاد في عام 2026.\n\nوقرر مساهمو الصندوق رفع رأس ماله إلى مليار دولار بحلول عام 2030، مع زيادة إضافية لرأس المال بقيمة 50 مليون دولار في عام 2026. ويعتزم الصندوق أيضاً بحلول عام 2030 توجيه مليار دولار أخرى إلى مشاريع في قيرغيزستان وجذب ما لا يقل عن 500 مليون دولار من الاستثمارات الخارجية الإضافية.\n\nوتضم محفظة الصندوق مشاريع في الطاقة والبنية التحتية للمستودعات والاتصالات وإنتاج مواد البناء، ومن المخطط توسيع قائمة المشاريع مستقبلاً بتمويل من شركاء في روسيا والصين. وفي نوفمبر أعلن الصندوق تخصيص 3.5 مليون دولار لمصنع لإنتاج مركّز التفاح في منطقة جلال آباد بطاقة معالجة تصل إلى 400 طن من التفاح يومياً.\n\nوأُنشئ الصندوق عام 2014 بقرار من حكومتي روسيا وقيرغيزستان لتحديث اقتصاد الجمهورية ودعم اندماجها في الاتحاد الاقتصادي الأوراسي.",
+   "imageAlt": "منظر جوي لوسط بيشكيك: جادة تشوي وشارع كييفسكايا",
+   "imageCaption": ""
+  }
+ }
+}
