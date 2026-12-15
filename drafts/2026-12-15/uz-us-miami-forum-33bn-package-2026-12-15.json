@@ -1,0 +1,84 @@
+{
+ "newsKey": "uz-us-miami-forum-33bn-package-2026-12-15",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Пресс-служба Президента Республики Узбекистан",
+   "url": "https://president.uz/ru/lists/view/9954"
+  },
+  {
+   "name": "Пресс-служба Президента Республики Узбекистан",
+   "url": "https://president.uz/ru/lists/view/9953"
+  },
+  {
+   "name": "Пресс-служба Президента Республики Узбекистан",
+   "url": "https://president.uz/ru/lists/view/9951"
+  },
+  {
+   "name": "Пресс-служба Президента Республики Узбекистан",
+   "url": "https://president.uz/ru/lists/view/9952"
+  },
+  {
+   "name": "Kun.uz",
+   "url": "https://kun.uz/en/news/2026/12/14/uzbekistan-us-prepare-33-billion-package-of-new-joint-projects-64689"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/uzbekistan-predstavil-amerikanskomu-biznesu-proekty-na-33-milliarda-dollarov"
+  }
+ ],
+ "relatedProjects": [],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-15/uz-us-miami-forum-mirziyoyev.jpg",
+   "credit": "Пресс-служба Президента Республики Узбекистан (president.uz)",
+   "license": "Использовано с указанием источника (president.uz: при использовании материалов ссылка обязательна)",
+   "pageUrl": "https://president.uz/ru/lists/view/9954",
+   "illustrative": false
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Узбекистан подготовил с США новый пакет совместных проектов на $33 млрд",
+   "summary": "Президент Узбекистана Шавкат Мирзиёев представил на узбекско-американском бизнес-форуме в Майами пакет инициатив на $33 млрд. Из прошлогодней программы на $35 млрд реализованы проекты и контракты на $9 млрд.",
+   "body": "Узбекистан и США подготовили новый пакет совместных инициатив на $33 млрд. Об этом президент Узбекистана Шавкат Мирзиёев сообщил 13 декабря на узбекско-американском бизнес-форуме в Майами, который прошел в рамках его рабочего визита в США для участия в саммите G20.\n\nПо данным пресс-службы президента, в рамках согласованной в прошлом году программы сотрудничества на $35 млрд уже реализованы проекты и исполнены контракты на $9 млрд. Новый пакет охватывает пять приоритетных направлений: геологию и критически важные минералы, транспорт, сельское и водное хозяйство, цифровые технологии и городскую инфраструктуру.\n\nСреди перспективных проектов названы сотрудничество с компаниями Traxys и Eldridge в горнодобывающей отрасли, поставки самолетов Boeing и локомотивов Wabtec, внедрение американских технологий в сельском хозяйстве, развитие инфраструктуры центров обработки данных совместно с Nvidia, запуск спутникового интернета на базе сети Amazon Leo и привлечение компаний США к строительству Нового Ташкента. По итогам форума состоялся обмен двусторонними документами; их перечень и суммы официально не раскрывались.\n\nВ форуме участвовали министр торговли США Говард Латник, министр внутренних дел Даг Бергам и заместитель госсекретаря Кристофер Ландау. На переговорах с Латником стороны отметили, что объем взаимной торговли за последние годы вырос в четыре раза и достиг почти $1 млрд, а в Узбекистане работают более 400 американских компаний.\n\nВ Майами Мирзиёев также встретился с руководством Traxys и Glencore: стороны обсудили проекты в горно-металлургической и угольной отраслях, переработку критически важных минералов и договорились принять «дорожную карту». С Eldridge Industries и ReElement Technologies обсуждался ход ранее согласованной «дорожной карты»; по данным пресс-службы, пилотный проект по переработке вольфрамового сырья на основе американских технологий показал положительные результаты.\n\nУзбекский бизнес, в свою очередь, расширяет присутствие в США: компания AKFA строит алюминиевый завод в штате Кентукки. Мирзиёев пригласил американских инвесторов на Ташкентский международный инвестиционный форум в июне 2027 года.",
+   "imageAlt": "Президент Узбекистана Шавкат Мирзиёев выступает на бизнес-форуме в Майами",
+   "imageCaption": "Шавкат Мирзиёев на узбекско-американском бизнес-форуме в Майами, 13 декабря 2026 года"
+  },
+  "ky": {
+   "title": "Өзбекстан АКШ менен 33 млрд долларлык биргелешкен долбоорлордун жаңы топтомун даярдады",
+   "summary": "Өзбекстандын президенти Шавкат Мирзиёев Майамидеги өзбек-америкалык бизнес-форумда 33 млрд долларлык демилгелер топтомун сунуштады. Өткөн жылкы 35 млрд долларлык программадан 9 млрд долларлык долбоорлор жана келишимдер ишке ашырылды.",
+   "body": "Өзбекстан менен АКШ 33 млрд долларлык биргелешкен демилгелердин жаңы топтомун даярдады. Бул тууралуу Өзбекстандын президенти Шавкат Мирзиёев 13-декабрда Майамиде өткөн өзбек-америкалык бизнес-форумда билдирди. Форум анын G20 саммитине катышуу үчүн АКШга жасаган иш сапарынын алкагында өттү.\n\nПрезиденттин басма сөз кызматынын маалыматы боюнча, өткөн жылы макулдашылган 35 млрд долларлык кызматташуу программасынын алкагында 9 млрд долларлык долбоорлор ишке ашырылып, келишимдер аткарылды. Жаңы топтом беш артыкчылыктуу багытты камтыйт: геология жана өтө маанилүү минералдар, транспорт, айыл жана суу чарбасы, санариптик технологиялар жана шаардык инфраструктура.\n\nКелечектүү долбоорлордун катарында тоо-кен тармагында Traxys жана Eldridge компаниялары менен кызматташуу, Boeing учактарын жана Wabtec локомотивдерин жеткирүү, айыл чарбасына америкалык технологияларды киргизүү, Nvidia менен бирге маалыматтарды иштетүү борборлорунун инфраструктурасын өнүктүрүү, Amazon Leo тармагынын базасында спутниктик интернетти ишке киргизүү жана АКШ компанияларын Жаңы Ташкентти курууга тартуу аталды. Форумдун жыйынтыгында эки тараптуу документтер алмашылды; алардын тизмеси жана суммалары расмий ачыкталган жок.\n\nФорумга АКШнын соода министри Говард Латник, ички иштер министри Даг Бергам жана мамлекеттик катчынын орун басары Кристофер Ландау катышты. Латник менен сүйлөшүүлөрдө тараптар акыркы жылдары өз ара соода көлөмү төрт эсе өсүп, 1 млрд долларга жакындаганын, ал эми Өзбекстанда 400дөн ашык америкалык компания иштеп жатканын белгилешти.\n\nМайамиде Мирзиёев Traxys жана Glencore компанияларынын жетекчилиги менен да жолукту: тараптар тоо-металлургия жана көмүр тармактарындагы долбоорлорду, өтө маанилүү минералдарды кайра иштетүүнү талкуулап, «жол картасын» кабыл алууга макулдашты. Eldridge Industries жана ReElement Technologies менен мурда макулдашылган «жол картасынын» аткарылышы талкууланды; басма сөз кызматынын маалыматы боюнча, америкалык технологиялардын негизинде вольфрам чийки затын кайра иштетүү боюнча пилоттук долбоор оң натыйжаларды көрсөттү.\n\nӨз кезегинде өзбек бизнеси АКШда катышуусун кеңейтүүдө: AKFA компаниясы Кентукки штатында алюминий заводун куруп жатат. Мирзиёев америкалык инвесторлорду 2027-жылдын июнунда өтө турган Ташкент эл аралык инвестициялык форумуна чакырды.",
+   "imageAlt": "Өзбекстандын президенти Шавкат Мирзиёев Майамидеги бизнес-форумда сүйлөп жатат",
+   "imageCaption": "Шавкат Мирзиёев Майамидеги өзбек-америкалык бизнес-форумда, 2026-жылдын 13-декабры"
+  },
+  "en": {
+   "title": "Uzbekistan prepares new $33 billion package of joint projects with the US",
+   "summary": "Uzbek President Shavkat Mirziyoyev presented a $33 billion package of initiatives at the Uzbekistan-US business forum in Miami. Projects and contracts worth $9 billion have been delivered under last year's $35 billion programme.",
+   "body": "Uzbekistan and the United States have prepared a new package of joint initiatives worth $33 billion, Uzbek President Shavkat Mirziyoyev said on December 13 at the Uzbekistan-US business forum in Miami, held during his working visit to the US for the G20 summit.\n\nAccording to the presidential press service, projects worth $9 billion have been implemented and contracts fulfilled under a $35 billion cooperation programme agreed last year. The new package covers five priority areas: geology and critical minerals, transport, agriculture and water management, digital technologies and urban infrastructure.\n\nProspective projects include cooperation with Traxys and Eldridge in mining, supplies of Boeing aircraft and Wabtec locomotives, the introduction of US agricultural technologies, development of data centre infrastructure with Nvidia, the launch of satellite internet based on the Amazon Leo network and the involvement of US companies in building New Tashkent. Bilateral documents were exchanged at the forum; their list and values have not been officially disclosed.\n\nThe forum was attended by US Commerce Secretary Howard Lutnick, Interior Secretary Doug Burgum and Deputy Secretary of State Christopher Landau. In talks with Lutnick, the two sides noted that bilateral trade has grown fourfold in recent years to almost $1 billion, and that more than 400 US companies operate in Uzbekistan.\n\nIn Miami, Mirziyoyev also met the leadership of Traxys and Glencore. They discussed projects in mining, metallurgy and coal and the processing of critical minerals, and agreed to adopt a roadmap. With Eldridge Industries and ReElement Technologies, he reviewed progress on a previously agreed roadmap; according to the press service, a pilot project to process tungsten feedstock using US technologies has shown positive results.\n\nUzbek business is also expanding in the US: AKFA is building an aluminium plant in Kentucky. Mirziyoyev invited US investors to the Tashkent International Investment Forum in June 2027.",
+   "imageAlt": "Uzbek President Shavkat Mirziyoyev speaks at the business forum in Miami",
+   "imageCaption": "Shavkat Mirziyoyev at the Uzbekistan-US business forum in Miami, December 13, 2026"
+  },
+  "zh": {
+   "title": "乌兹别克斯坦与美国拟定330亿美元新一揽子合作项目",
+   "summary": "乌兹别克斯坦总统沙夫卡特·米尔济约耶夫在迈阿密举行的乌美商业论坛上提出总额330亿美元的一揽子倡议。去年商定的350亿美元合作计划中，已有90亿美元的项目和合同得到落实。",
+   "body": "乌兹别克斯坦与美国拟定了总额330亿美元的新一揽子联合倡议。乌兹别克斯坦总统沙夫卡特·米尔济约耶夫12月13日在迈阿密举行的乌美商业论坛上宣布了这一消息。论坛在其赴美出席二十国集团（G20）峰会的工作访问期间举行。\n\n据总统新闻处消息，在去年商定的350亿美元合作计划框架内，已有90亿美元的项目得到实施、合同得到履行。新一揽子计划涵盖五个优先方向：地质与关键矿产、交通运输、农业与水利、数字技术以及城市基础设施。\n\n前景项目包括：与Traxys和Eldridge公司在矿业领域开展合作，采购波音飞机和Wabtec机车，引进美国农业技术，与英伟达（Nvidia）合作发展数据中心基础设施，依托Amazon Leo网络开通卫星互联网，以及吸引美国企业参与新塔什干建设。论坛期间双方交换了双边文件，文件清单和金额未正式公布。\n\n美国商务部长霍华德·卢特尼克、内政部长道格·伯格姆和副国务卿克里斯托弗·兰道出席了论坛。在与卢特尼克的会谈中，双方指出近年来双边贸易额增长了四倍，接近10亿美元，目前有400多家美国企业在乌兹别克斯坦经营。\n\n在迈阿密期间，米尔济约耶夫还会见了Traxys和Glencore公司负责人，双方讨论了采矿冶金和煤炭领域项目及关键矿产加工，并商定通过\"路线图\"。他与Eldridge Industries和ReElement Technologies公司讨论了此前商定的\"路线图\"执行情况；据新闻处消息，基于美国技术的钨原料加工试点项目已取得积极成果。\n\n乌兹别克斯坦企业也在扩大在美业务：AKFA公司正在肯塔基州建设铝厂。米尔济约耶夫邀请美国投资者出席将于2027年6月举行的塔什干国际投资论坛。",
+   "imageAlt": "乌兹别克斯坦总统沙夫卡特·米尔济约耶夫在迈阿密商业论坛上发言",
+   "imageCaption": "沙夫卡特·米尔济约耶夫在迈阿密乌美商业论坛上，2026年12月13日"
+  },
+  "tr": {
+   "title": "Özbekistan, ABD ile 33 milyar dolarlık yeni ortak proje paketi hazırladı",
+   "summary": "Özbekistan Cumhurbaşkanı Şevket Mirziyoyev, Miami'deki Özbekistan-ABD iş forumunda 33 milyar dolarlık bir girişim paketi sundu. Geçen yıl kararlaştırılan 35 milyar dolarlık programdan 9 milyar dolarlık proje ve sözleşme hayata geçirildi.",
+   "body": "Özbekistan ve ABD, 33 milyar dolarlık yeni bir ortak girişim paketi hazırladı. Özbekistan Cumhurbaşkanı Şevket Mirziyoyev bunu 13 Aralık'ta, G20 zirvesine katılmak üzere ABD'ye yaptığı çalışma ziyareti kapsamında Miami'de düzenlenen Özbekistan-ABD iş forumunda açıkladı.\n\nCumhurbaşkanlığı basın servisine göre geçen yıl kararlaştırılan 35 milyar dolarlık işbirliği programı çerçevesinde 9 milyar dolarlık projeler hayata geçirildi ve sözleşmeler yerine getirildi. Yeni paket beş öncelikli alanı kapsıyor: jeoloji ve kritik mineraller, ulaştırma, tarım ve su yönetimi, dijital teknolojiler ve kentsel altyapı.\n\nÖne çıkan projeler arasında madencilikte Traxys ve Eldridge şirketleriyle işbirliği, Boeing uçakları ile Wabtec lokomotiflerinin tedariki, ABD tarım teknolojilerinin uygulanması, Nvidia ile birlikte veri merkezi altyapısının geliştirilmesi, Amazon Leo ağı üzerinden uydu internetinin başlatılması ve ABD şirketlerinin Yeni Taşkent'in inşasına dahil edilmesi yer alıyor. Forumda ikili belgeler karşılıklı olarak teslim edildi; belgelerin listesi ve tutarları resmi olarak açıklanmadı.\n\nForuma ABD Ticaret Bakanı Howard Lutnick, İçişleri Bakanı Doug Burgum ve Dışişleri Bakan Yardımcısı Christopher Landau katıldı. Lutnick ile yapılan görüşmede taraflar, ikili ticaret hacminin son yıllarda dört kat artarak yaklaşık 1 milyar dolara ulaştığını ve Özbekistan'da 400'den fazla ABD şirketinin faaliyet gösterdiğini belirtti.\n\nMirziyoyev Miami'de Traxys ve Glencore yöneticileriyle de görüştü: taraflar maden-metalurji ve kömür sektörlerindeki projeleri ve kritik minerallerin işlenmesini ele aldı, bir yol haritası kabul edilmesi konusunda anlaştı. Eldridge Industries ve ReElement Technologies ile daha önce kararlaştırılan yol haritasının uygulanması görüşüldü; basın servisine göre ABD teknolojileriyle tungsten hammaddesinin işlenmesine yönelik pilot proje olumlu sonuçlar verdi.\n\nÖzbek iş dünyası da ABD'deki varlığını genişletiyor: AKFA şirketi Kentucky eyaletinde bir alüminyum fabrikası inşa ediyor. Mirziyoyev, ABD'li yatırımcıları Haziran 2027'de düzenlenecek Taşkent Uluslararası Yatırım Forumu'na davet etti.",
+   "imageAlt": "Özbekistan Cumhurbaşkanı Şevket Mirziyoyev Miami'deki iş forumunda konuşuyor",
+   "imageCaption": "Şevket Mirziyoyev Miami'deki Özbekistan-ABD iş forumunda, 13 Aralık 2026"
+  },
+  "ar": {
+   "title": "أوزبكستان تعد مع الولايات المتحدة حزمة مشاريع مشتركة جديدة بقيمة 33 مليار دولار",
+   "summary": "قدّم رئيس أوزبكستان شوكت ميرضيائيف حزمة مبادرات بقيمة 33 مليار دولار في منتدى الأعمال الأوزبكي الأمريكي في ميامي. ونُفذت مشاريع وعقود بقيمة 9 مليارات دولار ضمن برنامج العام الماضي البالغ 35 مليار دولار.",
+   "body": "أعدت أوزبكستان والولايات المتحدة حزمة جديدة من المبادرات المشتركة بقيمة 33 مليار دولار. أعلن ذلك رئيس أوزبكستان شوكت ميرضيائيف في 13 ديسمبر خلال منتدى الأعمال الأوزبكي الأمريكي في ميامي، الذي عُقد في إطار زيارة العمل التي يقوم بها إلى الولايات المتحدة للمشاركة في قمة مجموعة العشرين.\n\nووفقاً للمكتب الصحفي للرئيس، نُفذت مشاريع وعقود بقيمة 9 مليارات دولار ضمن برنامج التعاون البالغ 35 مليار دولار الذي اتُفق عليه العام الماضي. وتشمل الحزمة الجديدة خمسة مجالات ذات أولوية: الجيولوجيا والمعادن الحيوية، والنقل، والزراعة وإدارة المياه، والتقنيات الرقمية، والبنية التحتية الحضرية.\n\nومن بين المشاريع المرتقبة التعاون مع شركتي Traxys وEldridge في قطاع التعدين، وتوريد طائرات Boeing وقاطرات Wabtec، وإدخال التقنيات الزراعية الأمريكية، وتطوير البنية التحتية لمراكز البيانات بالتعاون مع Nvidia، وإطلاق خدمة الإنترنت الفضائي عبر شبكة Amazon Leo، وإشراك الشركات الأمريكية في بناء طشقند الجديدة. وجرى خلال المنتدى تبادل وثائق ثنائية، ولم يُكشف رسمياً عن قائمتها أو قيمتها.\n\nوحضر المنتدى وزير التجارة الأمريكي هوارد لوتنيك ووزير الداخلية دوغ بورغوم ونائب وزير الخارجية كريستوفر لانداو. وخلال المحادثات مع لوتنيك أشار الجانبان إلى أن حجم التجارة الثنائية تضاعف أربع مرات في السنوات الأخيرة ليقترب من مليار دولار، وأن أكثر من 400 شركة أمريكية تعمل في أوزبكستان.\n\nوالتقى ميرضيائيف في ميامي أيضاً قيادتي شركتي Traxys وGlencore، حيث ناقش الجانبان مشاريع في قطاعي التعدين والمعادن والفحم ومعالجة المعادن الحيوية، واتفقا على اعتماد \"خريطة طريق\". كما بحث مع شركتي Eldridge Industries وReElement Technologies سير تنفيذ خريطة طريق متفق عليها سابقاً؛ ووفقاً للمكتب الصحفي، أظهر مشروع تجريبي لمعالجة خام التنغستن باستخدام تقنيات أمريكية نتائج إيجابية.\n\nوفي المقابل، توسّع الشركات الأوزبكية حضورها في الولايات المتحدة، إذ تبني شركة AKFA مصنعاً للألومنيوم في ولاية كنتاكي. ودعا ميرضيائيف المستثمرين الأمريكيين إلى منتدى طشقند الدولي للاستثمار في يونيو 2027.",
+   "imageAlt": "رئيس أوزبكستان شوكت ميرضيائيف يلقي كلمة في منتدى الأعمال في ميامي",
+   "imageCaption": "شوكت ميرضيائيف في منتدى الأعمال الأوزبكي الأمريكي في ميامي، 13 ديسمبر 2026"
+  }
+ }
+}
