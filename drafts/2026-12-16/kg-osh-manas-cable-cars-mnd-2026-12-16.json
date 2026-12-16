@@ -1,0 +1,90 @@
+{
+ "newsKey": "kg-osh-manas-cable-cars-mnd-2026-12-16",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Кабар",
+   "url": "https://ru.kabar.kg/news/kanatnaya-doroga-dlinnoj-pyat-kilometrov-poyavitsya-v-oshe/"
+  },
+  {
+   "name": "Кабар",
+   "url": "https://ru.kabar.kg/news/kanatnuyu-dorogu-mezhdu-manasom-i-kurortnoj-zonoj-zapustyat-v-2028-godu/"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/transport/2026/12/15/piat-kilometrov-za-16-minut-v-oshe-zalozhili-kapsulu-pod-pervuiu-kanatnuiu-dorogu/"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/society/2026/12/15/osh-programma-razvitiya-2030/"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/v-oshe-zalozhili-kapsulu-pod-stroitelstvo-kanatnoj-dorogi"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/odnoj-malo-vsled-za-oshem-kanatnuyu-dorogu-postroyat-i-v-manase"
+  },
+  {
+   "name": "Kaktus.media",
+   "url": "https://kaktus.media/doc/558568_v_oshe_i_manase_zalojili_kapsyly_pod_stroitelstvo_kanatnyh_dorog_foto.html"
+  }
+ ],
+ "relatedProjects": [
+  "IACA-002"
+ ],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-16/kg-osh-cable-car-capsule-cabinet.jpg",
+   "credit": "Пресс-служба Кабинета министров КР / Economist.kg",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://economist.kg/transport/2026/12/15/piat-kilometrov-za-16-minut-v-oshe-zalozhili-kapsulu-pod-pervuiu-kanatnuiu-dorogu/",
+   "illustrative": false
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "В Оше и Манасе начали строить канатные дороги: подрядчик — французская MND",
+   "summary": "15 декабря в Оше и Манасе заложили капсулы под строительство двух канатных дорог длиной около 5 и 3,1 км. Обе строит французская компания MND, запуск запланирован на конец 2028 года.",
+   "body": "Председатель Кабинета министров Кыргызстана Адылбек Касымалиев 15 декабря принял участие в закладке капсул под строительство двух канатных дорог — в Оше и в городе Манас Джалал-Абадской области. Оба объекта строит французская компания MND, ввод в эксплуатацию запланирован на конец 2028 года.\n\nКанатная дорога в Оше станет первой в городе. Ее протяженность составит около 5 км, проект предусматривает две станции и пропускную способность до 1 000 пассажиров в час в одном направлении. По данным Economist.kg, трасса длиной 4,9 км свяжет Студенческий городок с парком имени Алишера Навои. На стенде проекта, как сообщает издание, указаны 16 опор, 60 панорамных кабин вместимостью до 10 человек с возможностью увеличить их число, время в пути между станциями 16 минут и финансирование за счет французского экспортного кредита.\n\nВ Кабмине связывают проект с поручением президента Садыра Жапарова внедрить новые виды городского транспорта, чтобы снизить заторы на дорогах Оша, а также с развитием туризма. Касымалиев заявил, что Кабинет министров будет держать под контролем ход, качество и сроки строительства.\n\nКанатная дорога в Манасе протяженностью около 3,1 км соединит город с курортной зоной. Предусмотрены три станции и кабины на 10 пассажиров, путь от города до курортной зоны займет около 11 минут. Параллельно будет разработан генеральный план комплексного развития курортной зоны. «Строительство канатной дороги создаст новые условия для привлечения туристов в город и развития предпринимательства», — сказал Касымалиев.\n\nСтоимость проектов официально не названа. В проекте программы социально-экономического развития Оша на 2027–2030 годы, представленном 15 декабря, строительство двух канатных дорог в городе, в том числе вдоль реки Ак-Буура, оценено в €31 млн. В ноябре мэрия Оша представляла предварительную концепцию двух линий: первая должна пройти вдоль Ак-Буры до парка Навои, вторая — начинаться у горы Керме-Тоо.",
+   "imageAlt": "Адылбек Касымалиев закладывает капсулу под строительство канатной дороги в Оше",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Ош жана Манас шаарларында аба жолдорун куруу башталды: курулушчу — француз MND",
+   "summary": "15-декабрда Ош жана Манас шаарларында узундугу болжол менен 5 жана 3,1 км болгон эки аба жолунун курулушуна капсула коюлду. Экөөнү тең француз MND компаниясы курат, ишке киргизүү 2028-жылдын аягына пландалган.",
+   "body": "Кыргызстандын Министрлер Кабинетинин төрагасы Адылбек Касымалиев 15-декабрда эки аба жолунун — Ош шаарында жана Жалал-Абад облусундагы Манас шаарында — курулушуна капсула коюу аземине катышты. Эки объектини тең француз MND компаниясы курат, аларды пайдаланууга берүү 2028-жылдын аягына пландалган.\n\nОштогу аба жолу шаардагы биринчи аба жолу болот. Анын узундугу болжол менен 5 км түзөт, долбоордо эки станция жана бир багытта саатына 1 000 жүргүнчүгө чейин өткөрүү жөндөмдүүлүгү каралган. Economist.kg маалыматы боюнча, узундугу 4,9 км болгон трасса Студенттик шаарчаны Алишер Навои атындагы парк менен байланыштырат. Басылманын жазышынча, долбоордун стендинде 16 таяныч, ар бири 10 кишиге чейин батуучу 60 панорамалык кабина (алардын санын көбөйтүү мүмкүнчүлүгү менен), станциялардын ортосундагы жол убактысы 16 мүнөт жана француз экспорттук кредитинин эсебинен каржылоо көрсөтүлгөн.\n\nМинистрлер Кабинетинде долбоорду Президент Садыр Жапаровдун Ош шаарынын жолдорундагы тыгындарды азайтуу үчүн шаардык транспорттун жаңы түрлөрүн киргизүү боюнча тапшырмасы жана туризмди өнүктүрүү менен байланыштырышат. Касымалиев Министрлер Кабинети курулуштун жүрүшүн, сапатын жана мөөнөттөрүн көзөмөлдө кармай турганын билдирди.\n\nМанастагы узундугу болжол менен 3,1 км болгон аба жолу шаарды курорттук аймак менен байланыштырат. Үч станция жана 10 жүргүнчүгө ылайыкталган кабиналар каралган, шаардан курорттук аймакка чейинки жол болжол менен 11 мүнөткө созулат. Ошол эле учурда курорттук аймакты комплекстүү өнүктүрүүнүн башкы планы иштелип чыгат. «Аба жолунун курулушу шаарга туристтерди тартуу жана ишкердикти өнүктүрүү үчүн жаңы шарттарды түзөт», — деди Касымалиев.\n\nДолбоорлордун наркы расмий түрдө аталган жок. 15-декабрда сунушталган Ош шаарын 2027–2030-жылдары социалдык-экономикалык өнүктүрүү программасынын долбоорунда шаардагы эки аба жолунун, анын ичинде Ак-Буура дарыясынын боюндагы жолдун курулушу €31 млнго бааланган. Ноябрда Ош шаарынын мэриясы эки линиянын алдын ала концепциясын сунуштаган: биринчиси Ак-Буура боюнда Навои паркына чейин өтүп, экинчиси Керме-Тоо тоосунан башталышы керек.",
+   "imageAlt": "Адылбек Касымалиев Ош шаарында аба жолунун курулушуна капсула коюуда",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Osh and Manas start building cable cars with France's MND as contractor",
+   "summary": "Foundation capsules for two cable cars, about 5 km and 3.1 km long, were laid in Osh and Manas on 15 December. Both are being built by French company MND and are due to open at the end of 2028.",
+   "body": "Kyrgyzstan's Chairman of the Cabinet of Ministers Adylbek Kasymaliev took part on 15 December in ceremonies laying foundation capsules for two cable cars, in Osh and in the town of Manas in Jalal-Abad region. Both are being built by French company MND and are scheduled to enter service at the end of 2028.\n\nThe Osh line will be the city's first cable car. It will be about 5 km long, with two stations and capacity of up to 1,000 passengers per hour in each direction. According to Economist.kg, the 4.9 km route will link the Student Town district with Alisher Navoi Park. The project display at the site, the outlet reported, listed 16 support towers, 60 panoramic cabins holding up to 10 people each with scope to add more, a 16-minute journey between stations, and financing through a French export credit.\n\nThe Cabinet links the project to President Sadyr Japarov's instruction to introduce new forms of urban transport to ease traffic congestion in Osh, as well as to tourism development. Kasymaliev said the Cabinet of Ministers would monitor the progress, quality and timing of construction.\n\nThe cable car in Manas, about 3.1 km long, will connect the town with a resort area. It will have three stations and cabins for 10 passengers, with a journey of about 11 minutes from the town to the resort area. A master plan for the integrated development of the resort area will be drawn up in parallel. \"The construction of the cable car will create new conditions for attracting tourists to the town and developing entrepreneurship,\" Kasymaliev said.\n\nThe cost of the projects has not been officially disclosed. The draft socio-economic development programme for Osh for 2027–2030, presented on 15 December, puts the cost of building two cable cars in the city, including one along the Ak-Buura River, at €31 million. In November the Osh mayor's office presented a preliminary concept for two lines: the first running along the Ak-Buura to Navoi Park, and the second starting at Kerme-Too mountain.",
+   "imageAlt": "Adylbek Kasymaliev lays a foundation capsule for the Osh cable car",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "奥什和马纳斯开工建设索道，承建方为法国MND公司",
+   "summary": "12月15日，奥什和马纳斯为两条分别长约5公里和3.1公里的索道举行奠基仪式。两条索道均由法国MND公司建设，计划于2028年底投入运营。",
+   "body": "12月15日，吉尔吉斯斯坦内阁主席阿德尔别克·卡瑟马利耶夫出席了两条索道的奠基仪式，一条位于奥什，另一条位于贾拉拉巴德州马纳斯市。两个项目均由法国MND公司建设，计划于2028年底投入运营。\n\n奥什索道将是该市第一条索道，全长约5公里，设两座车站，单向运力最高每小时1000人次。据Economist.kg报道，这条4.9公里的线路将连接大学城与阿利舍尔·纳沃伊公园。该媒体称，现场项目展板显示，索道设16座支撑塔和60个每个最多可载10人的全景轿厢，轿厢数量可增加，两站间运行时间16分钟，资金来自法国出口信贷。\n\n内阁将该项目与萨德尔·扎帕罗夫总统关于引入新型城市交通以缓解奥什道路拥堵的指示以及旅游业发展联系起来。卡瑟马利耶夫表示，内阁将对施工进度、质量和工期进行监督。\n\n马纳斯索道全长约3.1公里，将连接市区与度假区，设三座车站，轿厢可载10名乘客，从市区到度假区约需11分钟。与此同时，还将编制度假区综合开发总体规划。卡瑟马利耶夫表示：\"索道建设将为吸引游客来到该市和发展创业创造新的条件。\"\n\n项目造价尚未正式公布。12月15日提交的《奥什市2027—2030年社会经济发展规划》草案将该市两条索道（包括沿阿克布拉河的一条）的建设费用估算为3100万欧元。今年11月，奥什市政府曾提出两条线路的初步构想：第一条沿阿克布拉河通往纳沃伊公园，第二条从克尔梅-托山出发。",
+   "imageAlt": "阿德尔别克·卡瑟马利耶夫为奥什索道建设放置奠基胶囊",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Oş ve Manas'ta teleferik inşaatı başladı: yüklenici Fransız MND",
+   "summary": "15 Aralık'ta Oş ve Manas'ta yaklaşık 5 ve 3,1 km uzunluğundaki iki teleferik hattının temeli atıldı. Her iki hattı da Fransız MND şirketi inşa ediyor; hatların 2028 sonunda hizmete girmesi planlanıyor.",
+   "body": "Kırgızistan Bakanlar Kurulu Başkanı Adılbek Kasımaliyev, 15 Aralık'ta Oş'ta ve Celalabad bölgesindeki Manas şehrinde iki teleferik hattının temel atma törenlerine katıldı. Her iki projeyi de Fransız MND şirketi inşa ediyor; hatların 2028 sonunda hizmete girmesi planlanıyor.\n\nOş'taki teleferik şehrin ilk teleferiği olacak. Yaklaşık 5 km uzunluğundaki hatta iki istasyon bulunacak ve tek yönde saatte 1.000 yolcuya kadar taşıma kapasitesi olacak. Economist.kg'ye göre 4,9 km'lik güzergah Öğrenci Kenti'ni Alişer Nevai Parkı'na bağlayacak. Yayın organının aktardığına göre proje panosunda 16 destek kulesi, her biri 10 kişiye kadar taşıyabilen ve sayısı artırılabilecek 60 panoramik kabin, istasyonlar arasında 16 dakikalık yolculuk süresi ve Fransız ihracat kredisiyle finansman yer alıyor.\n\nBakanlar Kurulu projeyi, Cumhurbaşkanı Sadır Caparov'un Oş'taki trafik sıkışıklığını azaltmak için yeni kentsel ulaşım türlerinin hayata geçirilmesine yönelik talimatı ve turizmin geliştirilmesiyle ilişkilendiriyor. Kasımaliyev, Bakanlar Kurulu'nun inşaatın ilerleyişini, kalitesini ve sürelerini denetleyeceğini söyledi.\n\nManas'taki yaklaşık 3,1 km uzunluğundaki teleferik şehri bir tatil bölgesine bağlayacak. Hatta üç istasyon ve 10 kişilik kabinler bulunacak; şehirden tatil bölgesine yolculuk yaklaşık 11 dakika sürecek. Paralel olarak tatil bölgesinin entegre gelişimi için bir master plan hazırlanacak. Kasımaliyev, \"Teleferik inşaatı, şehre turist çekmek ve girişimciliği geliştirmek için yeni koşullar yaratacak\" dedi.\n\nProjelerin maliyeti resmi olarak açıklanmadı. 15 Aralık'ta sunulan Oş'un 2027–2030 dönemi sosyo-ekonomik kalkınma programı taslağında, biri Ak-Buura Nehri boyunca olmak üzere şehirde iki teleferik hattı inşasının maliyeti 31 milyon avro olarak öngörülüyor. Oş Belediyesi kasım ayında iki hat için ön konsept sunmuştu: birincisi Ak-Buura boyunca Nevai Parkı'na uzanacak, ikincisi Kerme-Too Dağı'ndan başlayacak.",
+   "imageAlt": "Adılbek Kasımaliyev Oş'taki teleferik inşaatı için temel kapsülü yerleştiriyor",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "بدء بناء تلفريك في أوش وماناس وشركة MND الفرنسية مقاولاً",
+   "summary": "وُضعت في 15 ديسمبر كبسولات الأساس لخطي تلفريك في أوش وماناس بطول نحو 5 كيلومترات و3.1 كيلومترات. وتتولى شركة MND الفرنسية بناء الخطين، ومن المقرر تشغيلهما بنهاية عام 2028.",
+   "body": "شارك رئيس مجلس الوزراء القيرغيزي أديلبيك كاسيمالييف في 15 ديسمبر في مراسم وضع كبسولات الأساس لبناء خطي تلفريك، أحدهما في مدينة أوش والآخر في مدينة ماناس بمقاطعة جلال آباد. وتتولى شركة MND الفرنسية بناء المشروعين، ومن المقرر تشغيلهما بنهاية عام 2028.\n\nوسيكون تلفريك أوش الأول في المدينة، إذ يبلغ طوله نحو 5 كيلومترات، ويضم المشروع محطتين بطاقة استيعابية تصل إلى 1000 راكب في الساعة في كل اتجاه. ووفقاً لموقع Economist.kg، سيربط المسار البالغ طوله 4.9 كيلومترات حي المدينة الطلابية بحديقة علي شير نوائي. وأفاد الموقع بأن لوحة المشروع في الموقع تضمنت 16 برجاً داعماً و60 مقصورة بانورامية تتسع كل منها لما يصل إلى 10 أشخاص مع إمكانية زيادة عددها، ومدة رحلة بين المحطتين تبلغ 16 دقيقة، وتمويلاً عبر قرض تصدير فرنسي.\n\nويربط مجلس الوزراء المشروع بتوجيه الرئيس صادر جباروف بإدخال أنواع جديدة من النقل الحضري للحد من الازدحام المروري في أوش، وكذلك بتنمية السياحة. وقال كاسيمالييف إن مجلس الوزراء سيتابع سير البناء وجودته ومواعيده.\n\nأما تلفريك ماناس، البالغ طوله نحو 3.1 كيلومترات، فسيربط المدينة بمنطقة منتجعات، ويضم ثلاث محطات ومقصورات تتسع لعشرة ركاب، وتستغرق الرحلة من المدينة إلى منطقة المنتجعات نحو 11 دقيقة. وبالتوازي سيُعد مخطط عام للتنمية المتكاملة لمنطقة المنتجعات. وقال كاسيمالييف: «سيخلق بناء التلفريك ظروفاً جديدة لجذب السياح إلى المدينة وتنمية ريادة الأعمال».\n\nولم تُعلن تكلفة المشروعين رسمياً. وقدّر مشروع برنامج التنمية الاجتماعية والاقتصادية لمدينة أوش للفترة 2027–2030، الذي قُدّم في 15 ديسمبر، تكلفة بناء خطي تلفريك في المدينة، أحدهما على طول نهر آق بورا، بنحو 31 مليون يورو. وكانت بلدية أوش قد عرضت في نوفمبر تصوراً أولياً لخطين: يمتد الأول على طول نهر آق بورا حتى حديقة نوائي، ويبدأ الثاني من جبل كيرمي تو.",
+   "imageAlt": "أديلبيك كاسيمالييف يضع كبسولة الأساس لبناء تلفريك أوش",
+   "imageCaption": ""
+  }
+ }
+}
