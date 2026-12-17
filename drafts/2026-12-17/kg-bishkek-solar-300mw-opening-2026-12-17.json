@@ -1,0 +1,90 @@
+{
+ "newsKey": "kg-bishkek-solar-300mw-opening-2026-12-17",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Кабар",
+   "url": "https://ru.kabar.kg/news/v-issyk-kulskoj-oblasti-otkryli-solnechnuyu-elektrostanciyu-moshhnostyu-300-mvt/"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/v-issyk-kulskoj-oblasti-otkryli-solnechnuyu-elektrostanciyu-moshnostyu-300-megavatt"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/enierghietika/2026/12/07/bishkek-solar-planiruet-vvesti-dopolnitelnye-200-mvt-solnechnoi-generatsii-glava-minenergo/"
+  },
+  {
+   "name": "Инвест-Форсайт (ТАСС)",
+   "url": "https://investfuture.ru/articles/v-kirgizii-zapustili-pervuyu-ochered-solnechnoy-elektrostantsii-bishkek-solar-37943978"
+  },
+  {
+   "name": "pv magazine",
+   "url": "https://www.pv-magazine.com/2024/05/27/eurasian-development-bank-to-finance-300-mw-of-solar-in-kyrgyzstan/"
+  },
+  {
+   "name": "Kaktus.media",
+   "url": "https://kaktus.media/doc/537280_solnechnaia_stanciia_na_issyk_kyle._pervyy_etap_proekta_zavershaetsia.html"
+  }
+ ],
+ "relatedProjects": [
+  "IACA-083",
+  "IACA-114",
+  "IACA-140",
+  "IACA-156",
+  "IACA-201"
+ ],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-17/kg-bishkek-solar-toru-aigyr-kabar.jpg",
+   "credit": "Кабар",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://ru.kabar.kg/news/v-issyk-kulskoj-oblasti-otkryli-solnechnuyu-elektrostanciyu-moshhnostyu-300-mvt/",
+   "illustrative": false
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "На Иссык-Куле открыли солнечную электростанцию «Бишкек Солар» на 300 МВт",
+   "summary": "16 декабря в селе Тору-Айгыр Иссык-Кульской области открыли солнечную электростанцию «Бишкек Солар» мощностью 300 МВт. Проект финансировали ЕАБР, РКФР и Газпромбанк, всю выработку на 25 лет выкупает «НЭС Кыргызстана».",
+   "body": "В селе Тору-Айгыр Иссык-Кульской области 16 декабря открыли солнечную электростанцию «Бишкек Солар» мощностью 300 МВт. В церемонии участвовали первый заместитель председателя Кабинета министров Кыргызстана Данияр Амангельдиев и заместитель председателя правительства России Алексей Оверчук, сообщили в Кабмине.\n\nСтанция вводилась в две очереди. Первую, на 100 МВт, запустили 12 сентября 2026 года. О вводе еще 200 МВт 16 декабря министр энергетики Алтынбек Рысбеков объявлял 7 декабря; проект также предусматривал строительство около 30 км линии электропередачи 220 кВ до подстанции «Иссык-Куль».\n\nИнвестиционное соглашение о строительстве подписали в марте 2023 года в рамках российско-кыргызской межправительственной комиссии; его сторонами стали Кабинет министров, российская компания «Юнигрин Энерджи» и местная «Бишкек Солар». В мае 2024 года Евразийский банк развития, Российско-Кыргызский фонд развития и Газпромбанк заключили соглашения о финансировании. ЕАБР тогда сообщал о долгосрочном финансировании до $210 млн сроком на 15 лет. ОАО «НЭС Кыргызстана» гарантировало выкуп всей вырабатываемой электроэнергии в течение 25 лет. Активное строительство на участке площадью 407 га началось в августе 2025 года.\n\nСтоимость проекта на церемонии не называлась. В декабре 2025 года заместитель председателя правления ЕАБР Руслан Даленов оценивал ее в $180 млн и сообщал, что к тому моменту банк выделил $117 млн.\n\nАмангельдиев назвал запуск станции шагом к укреплению энергетической независимости страны. По его словам, за последние пять лет в Кыргызстане введено около 37 малых ГЭС, еще около 50 строятся; всего действуют 57 малых ГЭС общей мощностью около 249 МВт. Первая солнечная электростанция страны мощностью 100 МВт заработала в 2025 году. Оверчук назвал проект примером взаимодействия госорганов двух стран и институтов развития.\n\nВвод дополнительных мощностей, как отмечал Минэнерго, должен частично сократить дефицит электроэнергии в стране.",
+   "imageAlt": "Ряды солнечных панелей станции «Бишкек Солар» у села Тору-Айгыр на фоне гор",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Ысык-Көлдө кубаттуулугу 300 МВт болгон «Бишкек Солар» күн электр станциясы ачылды",
+   "summary": "16-декабрда Ысык-Көл облусунун Тору-Айгыр айылында кубаттуулугу 300 МВт болгон «Бишкек Солар» күн электр станциясы ачылды. Долбоорду ЕАӨБ, РККӨФ жана Газпромбанк каржылаган, бардык өндүрүлгөн энергияны 25 жыл бою «Кыргызстандын УЭТ» сатып алат.",
+   "body": "Ысык-Көл облусунун Тору-Айгыр айылында 16-декабрда кубаттуулугу 300 МВт болгон «Бишкек Солар» күн электр станциясы ачылды. Аземге Кыргызстандын Министрлер Кабинетинин төрагасынын биринчи орун басары Данияр Амангелдиев жана Россия өкмөтүнүн төрагасынын орун басары Алексей Оверчук катышты, деп билдирди Министрлер Кабинети.\n\nСтанция эки кезекте ишке киргизилди. Кубаттуулугу 100 МВт болгон биринчи кезеги 2026-жылдын 12-сентябрында ишке кирген. Дагы 200 МВт 16-декабрда ишке кире турганын энергетика министри Алтынбек Рысбеков 7-декабрда жарыялаган; долбоор ошондой эле «Ысык-Көл» подстанциясына чейин болжол менен 30 км узундуктагы 220 кВ электр берүү линиясын курууну караган.\n\nКурулуш боюнча инвестициялык келишимге 2023-жылдын мартында Кыргыз-Орус өкмөттөр аралык комиссиясынын алкагында кол коюлган; анын тараптары Министрлер Кабинети, орусиялык «Юнигрин Энерджи» компаниясы жана жергиликтүү «Бишкек Солар» болгон. 2024-жылдын май айында Евразия өнүктүрүү банкы, Орус-Кыргыз өнүктүрүү фонду жана Газпромбанк каржылоо боюнча келишимдерди түзүшкөн. ЕАӨБ ал кезде 15 жылдык мөөнөткө $210 млнго чейин узак мөөнөттүү каржылоо тууралуу билдирген. «Кыргызстандын улуттук электр тармагы» ААКы өндүрүлгөн бардык электр энергиясын 25 жыл бою сатып алууга кепилдик берген. Аянты 407 гектар болгон участокто активдүү курулуш 2025-жылдын августунда башталган.\n\nДолбоордун наркы аземде аталган жок. 2025-жылдын декабрында ЕАӨБ башкармасынын төрагасынын орун басары Руслан Даленов аны $180 млнго баалап, ошол убакка чейин банк $117 млн бөлгөнүн билдирген.\n\nАмангелдиев станциянын ишке кириши өлкөнүн энергетикалык көз карандысыздыгын бекемдөө жолундагы кадам экенин айтты. Анын сөзүнө караганда, акыркы беш жылда Кыргызстанда 37ге жакын чакан ГЭС ишке киргизилген, дагы 50гө жакыны курулуп жатат; бардыгы болуп жалпы кубаттуулугу 249 МВтка жакын 57 чакан ГЭС иштейт. Өлкөнүн кубаттуулугу 100 МВт болгон биринчи күн электр станциясы 2025-жылы ишке кирген. Оверчук долбоорду эки өлкөнүн мамлекеттик органдары менен өнүктүрүү институттарынын өз ара аракеттенүүсүнүн үлгүсү деп атады.\n\nЭнергетика министрлигинин маалыматы боюнча, кошумча кубаттуулуктардын ишке кириши өлкөдөгү электр энергиясынын тартыштыгын жарым-жартылай кыскартууга тийиш.",
+   "imageAlt": "Тору-Айгыр айылынын жанындагы «Бишкек Солар» станциясынын күн панелдери, артында тоолор",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Kyrgyzstan opens 300 MW Bishkek Solar power plant at Lake Issyk-Kul",
+   "summary": "The 300 MW Bishkek Solar plant opened on 16 December in Toru-Aigyr, Issyk-Kul region. It was financed by the EDB, the Russian-Kyrgyz Development Fund and Gazprombank, and the National Electric Grid of Kyrgyzstan will buy all its output for 25 years.",
+   "body": "The 300 MW Bishkek Solar power plant opened on 16 December in the village of Toru-Aigyr in Kyrgyzstan's Issyk-Kul region. The ceremony was attended by First Deputy Chairman of the Cabinet of Ministers Daniyar Amangeldiev and Russian Deputy Prime Minister Alexei Overchuk, the Cabinet said.\n\nThe plant was brought online in two phases. The first, of 100 MW, was launched on 12 September 2026. Energy Minister Altynbek Rysbekov announced on 7 December that a further 200 MW would be commissioned on 16 December; the project also included about 30 km of 220 kV transmission line to the Issyk-Kul substation.\n\nThe investment agreement for the plant was signed in March 2023 within the Russian-Kyrgyz intergovernmental commission; its parties were the Cabinet of Ministers, Russian company Unigreen Energy and local company Bishkek Solar. In May 2024 the Eurasian Development Bank, the Russian-Kyrgyz Development Fund and Gazprombank signed financing agreements. The EDB said at the time it would provide long-term financing of up to $210 million for 15 years. National Electric Grid of Kyrgyzstan guaranteed to buy all of the plant's electricity for 25 years. Full-scale construction on the 407-hectare site began in August 2025.\n\nThe cost of the project was not disclosed at the ceremony. In December 2025, EDB Deputy Chairman of the Management Board Ruslan Dalenov put it at $180 million and said the bank had disbursed $117 million by then.\n\nAmangeldiev described the launch as a step towards strengthening the country's energy independence. He said about 37 small hydropower plants had been commissioned in Kyrgyzstan over the past five years and about 50 more were under construction; 57 small hydropower plants with a combined capacity of about 249 MW are now in operation. The country's first solar power plant, of 100 MW, came online in 2025. Overchuk called the project an example of cooperation between the two countries' government bodies and development institutions.\n\nAccording to the Energy Ministry, the additional capacity is expected to partly reduce the country's electricity deficit.",
+   "imageAlt": "Rows of solar panels at the Bishkek Solar plant near Toru-Aigyr with mountains behind",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "吉尔吉斯斯坦伊塞克湖州300兆瓦“比什凯克太阳能”电站投运",
+   "summary": "12月16日，装机容量300兆瓦的“比什凯克太阳能”电站在伊塞克湖州托鲁-艾吉尔村投运。项目由欧亚开发银行、俄吉发展基金和俄罗斯天然气工业银行融资，吉尔吉斯斯坦国家电网公司将在25年内收购其全部发电量。",
+   "body": "12月16日，装机容量300兆瓦的“比什凯克太阳能”（Bishkek Solar）电站在吉尔吉斯斯坦伊塞克湖州托鲁-艾吉尔村举行投运仪式。据吉尔吉斯斯坦内阁消息，内阁第一副主席达尼亚尔·阿曼格尔季耶夫和俄罗斯副总理阿列克谢·奥韦尔丘克出席了仪式。\n\n电站分两期投运。一期100兆瓦已于2026年9月12日启动。能源部长阿尔滕别克·雷斯别科夫12月7日宣布，另外200兆瓦将于12月16日投运；项目还包括建设约30公里、通往“伊塞克湖”变电站的220千伏输电线路。\n\n电站建设投资协议于2023年3月在俄吉政府间委员会框架内签署，协议方为吉尔吉斯斯坦内阁、俄罗斯Unigreen Energy公司和当地的Bishkek Solar公司。2024年5月，欧亚开发银行、俄吉发展基金和俄罗斯天然气工业银行签署了融资协议。欧亚开发银行当时表示将提供最高2.1亿美元、期限15年的长期融资。吉尔吉斯斯坦国家电网公司承诺在25年内收购电站的全部发电量。占地407公顷的项目于2025年8月全面开工。\n\n仪式上未公布项目造价。2025年12月，欧亚开发银行管理委员会副主席鲁斯兰·达连诺夫曾表示项目总成本为1.8亿美元，截至当时银行已拨付1.17亿美元。\n\n阿曼格尔季耶夫表示，电站投运是加强国家能源独立的又一步。他说，过去五年吉尔吉斯斯坦投运了约37座小水电站，另有约50座在建；目前共有57座小水电站运行，总装机约249兆瓦。该国首座100兆瓦太阳能电站于2025年投运。奥韦尔丘克称，该项目是两国政府部门与开发机构合作的范例。\n\n据能源部介绍，新增装机预计将部分缓解该国的电力短缺。",
+   "imageAlt": "托鲁-艾吉尔村附近“比什凯克太阳能”电站成排的光伏板，背景为群山",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Kırgızistan'da 300 MW'lık Bishkek Solar güneş santrali açıldı",
+   "summary": "300 MW kurulu güce sahip Bishkek Solar güneş santrali 16 Aralık'ta Isık Göl bölgesindeki Toru-Aygır köyünde açıldı. Projeyi Avrasya Kalkınma Bankası, Rusya-Kırgızistan Kalkınma Fonu ve Gazprombank finanse etti; üretimin tamamını 25 yıl boyunca ulusal şebeke satın alacak.",
+   "body": "300 MW kurulu güce sahip Bishkek Solar güneş enerjisi santrali 16 Aralık'ta Kırgızistan'ın Isık Göl bölgesindeki Toru-Aygır köyünde açıldı. Bakanlar Kurulu'nun açıklamasına göre törene Bakanlar Kurulu Birinci Başkan Yardımcısı Daniyar Amangeldiyev ve Rusya Başbakan Yardımcısı Aleksey Overçuk katıldı.\n\nSantral iki aşamada devreye alındı. 100 MW'lık ilk aşama 12 Eylül 2026'da işletmeye girdi. Enerji Bakanı Altınbek Rısbekov 7 Aralık'ta ek 200 MW'ın 16 Aralık'ta devreye alınacağını açıklamıştı; proje ayrıca Isık Göl trafo merkezine uzanan yaklaşık 30 km'lik 220 kV enerji nakil hattını da kapsıyordu.\n\nSantralin yapımına ilişkin yatırım anlaşması Mart 2023'te Rusya-Kırgızistan hükümetlerarası komisyonu çerçevesinde imzalandı; taraflar Bakanlar Kurulu, Rus Unigreen Energy şirketi ve yerel Bishkek Solar şirketiydi. Mayıs 2024'te Avrasya Kalkınma Bankası, Rusya-Kırgızistan Kalkınma Fonu ve Gazprombank finansman anlaşmaları imzaladı. Avrasya Kalkınma Bankası o dönemde 15 yıl vadeli, 210 milyon dolara kadar uzun vadeli finansman sağlayacağını açıklamıştı. Kırgızistan Ulusal Elektrik Şebekesi, santralin ürettiği elektriğin tamamını 25 yıl boyunca satın almayı garanti etti. 407 hektarlık sahada kapsamlı inşaat çalışmaları Ağustos 2025'te başladı.\n\nTörende projenin maliyeti açıklanmadı. Avrasya Kalkınma Bankası Yönetim Kurulu Başkan Yardımcısı Ruslan Dalenov Aralık 2025'te maliyeti 180 milyon dolar olarak vermiş ve bankanın o tarihe kadar 117 milyon dolar kullandırdığını söylemişti.\n\nAmangeldiyev, santralin açılışını ülkenin enerji bağımsızlığını güçlendirme yolunda bir adım olarak nitelendirdi. Amangeldiyev'e göre son beş yılda Kırgızistan'da yaklaşık 37 küçük hidroelektrik santrali devreye alındı, yaklaşık 50'si daha inşa ediliyor; toplam kurulu gücü yaklaşık 249 MW olan 57 küçük HES faaliyette. Ülkenin 100 MW'lık ilk güneş santrali 2025'te işletmeye girmişti. Overçuk ise projeyi iki ülkenin kamu kurumları ile kalkınma kuruluşları arasındaki iş birliğinin bir örneği olarak değerlendirdi.\n\nEnerji Bakanlığı'na göre ek kapasitenin ülkedeki elektrik açığını kısmen azaltması bekleniyor.",
+   "imageAlt": "Toru-Aygır köyü yakınındaki Bishkek Solar santralinde dağların önünde sıralanan güneş panelleri",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "قرغيزستان تفتتح محطة «بيشكيك سولار» للطاقة الشمسية بقدرة 300 ميغاواط",
+   "summary": "افتُتحت في 16 ديسمبر محطة «بيشكيك سولار» للطاقة الشمسية بقدرة 300 ميغاواط في قرية تورو-أيغير بمنطقة إيسيك-كول. وموّل المشروع بنك التنمية الأوراسي والصندوق الروسي القرغيزي للتنمية و«غازبروم بنك»، وستشتري الشبكة الكهربائية الوطنية في قرغيزستان كامل إنتاجها لمدة 25 عامًا.",
+   "body": "افتُتحت في 16 ديسمبر محطة «بيشكيك سولار» للطاقة الشمسية بقدرة 300 ميغاواط في قرية تورو-أيغير بمنطقة إيسيك-كول في قرغيزستان. وحضر المراسم النائب الأول لرئيس مجلس الوزراء دانيار أمانغيلدييف ونائب رئيس الحكومة الروسية أليكسي أوفرتشوك، بحسب مجلس الوزراء.\n\nوجرى تشغيل المحطة على مرحلتين. فقد بدأ تشغيل المرحلة الأولى بقدرة 100 ميغاواط في 12 سبتمبر 2026. وكان وزير الطاقة ألتينبيك ريسبيكوف قد أعلن في 7 ديسمبر أن 200 ميغاواط إضافية ستدخل الخدمة في 16 ديسمبر، كما شمل المشروع إنشاء نحو 30 كيلومترًا من خطوط نقل الكهرباء بجهد 220 كيلوفولت حتى محطة التحويل «إيسيك-كول».\n\nووُقّعت اتفاقية الاستثمار لبناء المحطة في مارس 2023 في إطار اللجنة الحكومية الروسية القرغيزية، وأطرافها مجلس الوزراء وشركة «يونيغرين إنرجي» الروسية وشركة «بيشكيك سولار» المحلية. وفي مايو 2024 وقّع بنك التنمية الأوراسي والصندوق الروسي القرغيزي للتنمية و«غازبروم بنك» اتفاقيات التمويل. وأعلن بنك التنمية الأوراسي آنذاك تقديم تمويل طويل الأجل يصل إلى 210 ملايين دولار لمدة 15 عامًا. وضمنت شركة الشبكة الكهربائية الوطنية في قرغيزستان شراء كامل الكهرباء المنتجة لمدة 25 عامًا. وبدأ البناء الفعلي على موقع مساحته 407 هكتارات في أغسطس 2025.\n\nولم تُعلن تكلفة المشروع خلال المراسم. وفي ديسمبر 2025 قدّر نائب رئيس مجلس إدارة بنك التنمية الأوراسي رسلان دالينوف التكلفة بـ180 مليون دولار، وقال إن البنك صرف حتى ذلك الحين 117 مليون دولار.\n\nووصف أمانغيلدييف تشغيل المحطة بأنه خطوة نحو تعزيز استقلال البلاد في مجال الطاقة. وقال إن نحو 37 محطة كهرومائية صغيرة دخلت الخدمة في قرغيزستان خلال السنوات الخمس الماضية، ونحو 50 محطة أخرى قيد الإنشاء، فيما تعمل حاليًا 57 محطة كهرومائية صغيرة بقدرة إجمالية تبلغ نحو 249 ميغاواط. وكانت أول محطة للطاقة الشمسية في البلاد بقدرة 100 ميغاواط قد بدأت العمل في 2025. ووصف أوفرتشوك المشروع بأنه نموذج للتعاون بين الأجهزة الحكومية ومؤسسات التنمية في البلدين.\n\nوبحسب وزارة الطاقة، يُتوقع أن تسهم القدرات الإضافية في تقليص عجز الكهرباء في البلاد جزئيًا.",
+   "imageAlt": "صفوف من الألواح الشمسية في محطة «بيشكيك سولار» قرب تورو-أيغير وخلفها الجبال",
+   "imageCaption": ""
+  }
+ }
+}
