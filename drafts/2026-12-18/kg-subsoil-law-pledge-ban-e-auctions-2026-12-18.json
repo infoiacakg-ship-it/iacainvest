@@ -1,0 +1,72 @@
+{
+ "newsKey": "kg-subsoil-law-pledge-ban-e-auctions-2026-12-18",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/ekonomika/2026/12/17/zapret-zaloga-litsenzii-i-elektronnye-auktsiony-zhk-prinial-popravki-o-nedrakh-v-tretem-chtenii/"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/kabmin-zapretil-peredavat-licenzii-na-nedra-v-zalog-deputaty-prinyali-zakon"
+  }
+ ],
+ "relatedProjects": [
+  "IACA-046",
+  "IACA-089",
+  "IACA-160"
+ ],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-18/kg-sand-gravel-unsplash.jpg",
+   "credit": "engin akyurt / Unsplash",
+   "license": "Unsplash License",
+   "pageUrl": "https://economist.kg/ekonomika/2026/12/17/zapret-zaloga-litsenzii-i-elektronnye-auktsiony-zhk-prinial-popravki-o-nedrakh-v-tretem-chtenii/",
+   "illustrative": true
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Парламент Кыргызстана запретил залог лицензий на недра и ввел электронные аукционы",
+   "summary": "Жогорку Кенеш 17 декабря принял в третьем чтении поправки о недропользовании: права пользования недрами больше нельзя передавать в залог, а предоставлять их будут через электронные аукционы. Добыча песчано-гравийной смеси и суглинков переходит на лицензии.",
+   "body": "Жогорку Кенеш 17 декабря принял в третьем чтении поправки в законы «О залоге», «О недрах» и «Об отходах производства и потребления». Законопроект, внесенный председателем кабинета министров Адылбеком Касымалиевым, запрещает передавать права пользования недрами в залог и переводит предоставление этих прав на электронные аукционы. За документ проголосовали 82 депутата.\n\nИз закона исключена норма, позволявшая передавать лицензии в залог. Как отмечалось ранее, на практике лицензии в результате оказывались у третьих лиц, которые не участвовали в конкурсах и не несли прямой ответственности перед государством. Лицензия на недропользование больше не может служить обеспечением по кредитам.\n\nМеняется порядок добычи песчано-гравийной смеси и суглинков: местные государственные администрации больше не будут выдавать свидетельства о регистрации прав на их добычу, вместо этого вводится лицензионный порядок. Поправки также регулируют переработку хвостохранилищ, отвалов и вскрышных пород, предусматривают гибкие сроки освоения месторождений и контроль средств на рекультивацию.\n\nЗаконопроект прошел парламент не с первой попытки. 23 сентября 2026 года депутаты сняли его с повестки после замечаний о возможных коррупционных рисках и дополнительных препятствиях для бизнеса. Первое чтение документ прошел 15 октября, второе — 26 ноября. Инициатива выносилась на общественное обсуждение в декабре 2025 года, и уже тогда отказ от использования лицензий в качестве залога был одним из ключевых изменений.\n\nВ ходе обсуждения депутаты говорили об экологических последствиях добычи: воздействии россыпной золотодобычи на водные ресурсы, пыли при разработке месторождений в Кичи-Алае, Чогоне, Кайынды и Капчыгае, состоянии фильтров цементного завода в Кызыл-Кие. Ряд депутатов призвал Министерство природных ресурсов усилить проверки соблюдения экологических норм на месторождениях.",
+   "imageAlt": "Песчано-гравийная смесь на фоне облачного неба",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Кыргызстандын парламенти жер казынасына лицензияларды күрөөгө берүүнү тыйды",
+   "summary": "Жогорку Кеңеш 17-декабрда жер казынасын пайдалануу боюнча түзөтүүлөрдү үчүнчү окууда кабыл алды: жер казынасын пайдалануу укугун күрөөгө берүүгө болбойт, ал укуктар электрондук аукциондор аркылуу берилет. Кум-шагыл аралашмасын жана чопо топуракты казып алуу лицензиялык тартипке өтөт.",
+   "body": "Жогорку Кеңеш 17-декабрда «Күрөө жөнүндө», «Жер казынасы жөнүндө» жана «Өндүрүш жана керектөө калдыктары жөнүндө» мыйзамдарга түзөтүүлөрдү үчүнчү окууда кабыл алды. Министрлер кабинетинин төрагасы Адылбек Касымалиев демилгелеген мыйзам долбоору жер казынасын пайдалануу укугун күрөөгө берүүнү тыят жана бул укуктарды берүүнү электрондук аукциондорго которот. Документти 82 депутат колдоду.\n\nМыйзамдан лицензияларды күрөөгө берүүгө уруксат берген норма алынып салынды. Буга чейин белгиленгендей, иш жүзүндө лицензиялар сынактарга катышпаган жана мамлекет алдында түз жоопкерчилик тартпаган үчүнчү жактардын колуна өтүп кеткен. Жер казынасын пайдаланууга лицензия мындан ары кредит боюнча камсыздоо боло албайт.\n\nКум-шагыл аралашмасын жана чопо топуракты казып алуу тартиби да өзгөрөт: жергиликтүү мамлекеттик администрациялар аларды казып алуу укугун каттоо тууралуу күбөлүк бербей калат, анын ордуна лицензиялык тартип киргизилет. Түзөтүүлөр ошондой эле калдык сактагычтарды, үймөктөрдү жана ачылыш тектерин кайра иштетүүнү жөнгө салат, кендерди өздөштүрүүнүн ийкемдүү мөөнөттөрүн жана рекультивацияга каралган каражаттарды көзөмөлдөөнү карайт.\n\nМыйзам долбоору парламенттен биринчи жолу эле өткөн жок. 2026-жылдын 23-сентябрында депутаттар аны мүмкүн болгон коррупциялык тобокелдиктер жана бизнес үчүн кошумча тоскоолдуктар тууралуу сын-пикирлерден кийин күн тартибинен алып салышкан. Документ биринчи окуудан 15-октябрда, экинчи окуудан 26-ноябрда өткөн. Демилге 2025-жылдын декабрында коомдук талкууга коюлган, ошол кезде эле лицензияларды күрөө катары колдонуудан баш тартуу негизги өзгөрүүлөрдүн бири болгон.\n\nТалкуу учурунда депутаттар казып алуунун экологиялык кесепеттери тууралуу сөз кылышты: чачыранды алтынды казып алуунун суу ресурстарына тийгизген таасири, Кичи-Алай, Чогон, Кайыңды жана Капчыгай кендерин иштетүүдө чыккан чаң, Кызыл-Кыядагы цемент заводунун чыпкаларынын абалы. Бир катар депутаттар Жаратылыш ресурстары министрлигин кендерде экологиялык ченемдердин сакталышын текшерүүнү күчөтүүгө чакырышты.",
+   "imageAlt": "Булуттуу асмандын фонунда кум-шагыл аралашмасы",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Kyrgyz parliament bans pledging of subsoil licences, moves to electronic auctions",
+   "summary": "On 17 December the Jogorku Kenesh passed subsoil amendments in the third reading: subsoil use rights can no longer be pledged and will be granted through electronic auctions. Extraction of sand-gravel mix and loam moves to a licensing regime.",
+   "body": "On 17 December the Jogorku Kenesh, Kyrgyzstan's parliament, passed in the third reading amendments to the laws \"On Pledge\", \"On Subsoil\" and \"On Production and Consumption Waste\". The bill, submitted by Chairman of the Cabinet of Ministers Adylbek Kasymaliev, prohibits pledging subsoil use rights and moves the granting of these rights to electronic auctions. It was supported by 82 deputies.\n\nThe provision that allowed licences to be pledged has been removed from the law. As previously noted, in practice licences ended up with third parties that had not taken part in tenders and bore no direct responsibility to the state. A subsoil licence can no longer serve as collateral for loans.\n\nThe procedure for extracting sand-gravel mix and loam also changes: local state administrations will no longer issue certificates registering extraction rights, and a licensing regime is introduced instead. The amendments also regulate the processing of tailings, waste dumps and overburden, provide for flexible deadlines for field development and introduce control over funds set aside for land reclamation.\n\nThe bill did not pass on the first attempt. On 23 September 2026 deputies removed it from the agenda after objections over possible corruption risks and additional obstacles for business. It passed the first reading on 15 October and the second on 26 November. The initiative was put to public consultation in December 2025, when abandoning the use of licences as collateral was already one of the key changes.\n\nDuring the debate deputies raised the environmental impact of mining: the effect of alluvial gold mining on water resources, dust from deposits in Kichi-Alai, Chogon, Kaiyndy and Kapchygai, and the condition of filters at the cement plant in Kyzyl-Kiya. Several deputies urged the Ministry of Natural Resources to step up inspections of compliance with environmental standards at deposits.",
+   "imageAlt": "Sand and gravel mix against a cloudy sky",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "吉尔吉斯斯坦议会禁止矿产许可证抵押并改行电子拍卖",
+   "summary": "12月17日，吉尔吉斯斯坦议会三读通过矿产资源使用修正案：矿产资源使用权不得再用于抵押，今后将通过电子拍卖授予。砂石混合料和亚黏土开采改为许可证制度。",
+   "body": "12月17日，吉尔吉斯斯坦议会（最高议会）三读通过了《抵押法》《矿产资源法》和《生产与消费废弃物法》修正案。该法案由内阁主席阿迪尔别克·卡瑟马利耶夫提交，禁止将矿产资源使用权用于抵押，并规定今后通过电子拍卖授予此类权利。共有82名议员投票支持。\n\n允许将许可证用于抵押的条款已从法律中删除。此前有报道指出，在实践中，许可证最终落入未参加招标、对国家不承担直接责任的第三方手中。矿产资源使用许可证今后不能再作为贷款担保。\n\n砂石混合料和亚黏土的开采程序也随之改变：地方国家行政机关将不再颁发开采权登记证书，改为实行许可证制度。修正案还对尾矿库、废石堆和剥离物的加工作出规定，引入灵活的矿床开发期限，并对复垦资金实施监管。\n\n该法案并非一次获得通过。2026年9月23日，议员们因可能存在腐败风险及给企业增加额外障碍等意见，将其从议程中撤下。法案于10月15日通过一读，11月26日通过二读。该倡议曾于2025年12月公开征求意见，当时放弃以许可证作为抵押就已是主要变化之一。\n\n审议期间，议员们谈及采矿的环境影响：砂金开采对水资源的影响，基奇-阿莱、乔贡、凯因迪和卡普奇盖矿床开发产生的粉尘，以及克孜勒-基亚水泥厂过滤设备的状况。多名议员呼吁自然资源部加强对矿床遵守环保标准情况的检查。",
+   "imageAlt": "多云天空下的砂石混合料",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Kırgızistan parlamentosu maden lisanslarının rehnini yasakladı, e-ihaleye geçti",
+   "summary": "Jogorku Kenesh 17 Aralık'ta maden kullanımına ilişkin değişiklikleri üçüncü okumada kabul etti: maden kullanım hakları artık rehin verilemeyecek ve elektronik açık artırmalarla tahsis edilecek. Kum-çakıl karışımı ve balçık çıkarımı lisans rejimine geçiyor.",
+   "body": "Kırgızistan parlamentosu Jogorku Kenesh, 17 Aralık'ta \"Rehin Hakkında\", \"Yer Altı Kaynakları Hakkında\" ve \"Üretim ve Tüketim Atıkları Hakkında\" kanunlarda yapılan değişiklikleri üçüncü okumada kabul etti. Bakanlar Kurulu Başkanı Adılbek Kasımaliyev tarafından sunulan tasarı, maden kullanım haklarının rehin verilmesini yasaklıyor ve bu hakların tahsisini elektronik açık artırmalara taşıyor. Tasarı 82 milletvekilinin oyuyla kabul edildi.\n\nLisansların rehin verilmesine izin veren hüküm kanundan çıkarıldı. Daha önce belirtildiği gibi, uygulamada lisanslar ihalelere katılmamış ve devlete karşı doğrudan sorumluluk taşımayan üçüncü kişilerin eline geçiyordu. Maden kullanım lisansı artık kredilerde teminat olarak kullanılamayacak.\n\nKum-çakıl karışımı ve balçık çıkarımına ilişkin usul de değişiyor: yerel devlet idareleri artık bunların çıkarım haklarının tescil belgesini düzenlemeyecek, bunun yerine lisans rejimi getiriliyor. Değişiklikler ayrıca atık barajları, döküm sahaları ve dekapaj malzemesinin işlenmesini düzenliyor, sahaların geliştirilmesi için esnek süreler öngörüyor ve rehabilitasyon için ayrılan fonlara denetim getiriyor.\n\nTasarı parlamentodan ilk denemede geçmedi. Milletvekilleri 23 Eylül 2026'da olası yolsuzluk riskleri ve iş dünyası için ek engeller yönündeki itirazlar üzerine tasarıyı gündemden çıkarmıştı. Tasarı birinci okumayı 15 Ekim'de, ikinci okumayı 26 Kasım'da geçti. Girişim Aralık 2025'te kamuoyu görüşüne sunulmuştu ve lisansların teminat olarak kullanılmasından vazgeçilmesi o dönemde de temel değişikliklerden biriydi.\n\nGörüşmeler sırasında milletvekilleri madenciliğin çevresel etkilerine değindi: alüvyal altın madenciliğinin su kaynaklarına etkisi, Kiçi-Alay, Çogon, Kayındı ve Kapçıgay sahalarındaki işletmelerden kaynaklanan toz ve Kızıl-Kıya'daki çimento fabrikasının filtrelerinin durumu. Bazı milletvekilleri Doğal Kaynaklar Bakanlığı'nı sahalarda çevre standartlarına uyum denetimlerini sıklaştırmaya çağırdı.",
+   "imageAlt": "Bulutlu gökyüzü önünde kum-çakıl karışımı",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "برلمان قيرغيزستان يحظر رهن تراخيص باطن الأرض ويعتمد المزادات الإلكترونية",
+   "summary": "أقر البرلمان القيرغيزي في 17 ديسمبر بالقراءة الثالثة تعديلات قانون باطن الأرض: لم يعد يجوز رهن حقوق استخدام باطن الأرض، وستُمنح هذه الحقوق عبر مزادات إلكترونية. ويخضع استخراج خليط الرمل والحصى والطين الطفلي لنظام التراخيص.",
+   "body": "أقر البرلمان القيرغيزي (جوغوركو كينيش) في 17 ديسمبر بالقراءة الثالثة تعديلات على قوانين \"الرهن\" و\"باطن الأرض\" و\"نفايات الإنتاج والاستهلاك\". ويحظر مشروع القانون، الذي قدمه رئيس مجلس الوزراء أديلبيك قاسمالييف، رهن حقوق استخدام باطن الأرض، وينقل منح هذه الحقوق إلى المزادات الإلكترونية. وصوّت لصالحه 82 نائبًا.\n\nوحُذف من القانون النص الذي كان يجيز رهن التراخيص. وكما أُشير سابقًا، كانت التراخيص تنتهي عمليًا في أيدي أطراف ثالثة لم تشارك في المناقصات ولا تتحمل مسؤولية مباشرة أمام الدولة. ولم يعد بالإمكان استخدام ترخيص استغلال باطن الأرض ضمانًا للقروض.\n\nكما يتغير نظام استخراج خليط الرمل والحصى والطين الطفلي: إذ لن تصدر الإدارات الحكومية المحلية بعد الآن شهادات تسجيل حقوق الاستخراج، ويُستعاض عنها بنظام التراخيص. وتنظم التعديلات أيضًا معالجة أحواض المخلفات وأكوام النفايات الصخرية والطبقات المزاحة، وتنص على مواعيد مرنة لتطوير الحقول ورقابة على الأموال المخصصة لاستصلاح الأراضي.\n\nولم يمر مشروع القانون من المحاولة الأولى. ففي 23 سبتمبر 2026 سحبه النواب من جدول الأعمال بعد ملاحظات بشأن مخاطر فساد محتملة وعقبات إضافية أمام الأعمال. وأُقر بالقراءة الأولى في 15 أكتوبر وبالثانية في 26 نوفمبر. وكانت المبادرة قد طُرحت للنقاش العام في ديسمبر 2025، وكان التخلي عن استخدام التراخيص ضمانًا آنذاك أحد أبرز التغييرات.\n\nوخلال النقاش تناول النواب الآثار البيئية للتعدين: تأثير استخراج الذهب الغريني على الموارد المائية، والغبار الناتج عن تطوير رواسب كيتشي-ألاي وتشوغون وكاينْدي وكابتشيغاي، وحالة المرشحات في مصنع الأسمنت في قيزيل-كيا. ودعا عدد من النواب وزارة الموارد الطبيعية إلى تشديد الرقابة على الالتزام بالمعايير البيئية في الحقول.",
+   "imageAlt": "خليط من الرمل والحصى تحت سماء غائمة",
+   "imageCaption": ""
+  }
+ }
+}
