@@ -1,0 +1,76 @@
+{
+ "newsKey": "kg-gdp-jan-nov-10-2-percent-2026-12-19",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/vvp-kyrgyzstana-prevysil-21-trilliona-somov"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/ekonomika-kyrgyzstana-pochti-polovina-vvp-prihoditsya-na-sferu-uslug"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/ekonomika/2026/12/16/vvp-kyrgyzstana-prevysil-2-1-trln-somov-chto-izmenilos-v-ekonomike/"
+  },
+  {
+   "name": "Xinhua / The Star",
+   "url": "https://www.thestar.com.my/news/world/2026/12/16/kyrgyzstan039s-gdp-grows-102-pct-in-first-11-months-of-2026"
+  }
+ ],
+ "relatedProjects": [],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-19/kg-bishkek-aerial-dudin-unsplash.jpg",
+   "credit": "Mike Dudin / Unsplash",
+   "license": "Unsplash License",
+   "pageUrl": "https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-oFXyWtZ2cDU",
+   "illustrative": true
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "ВВП Кыргызстана за 11 месяцев 2026 года вырос на 10,2%",
+   "summary": "ВВП Кыргызстана в январе–ноябре 2026 года составил 2,11 трлн сомов и вырос на 10,2%. Главный драйвер — строительство (+54,2%), инвестиции в основной капитал выросли на 65,6%. Годовая инфляция замедлилась до 10,9%.",
+   "body": "Валовой внутренний продукт Кыргызстана в январе–ноябре 2026 года, по предварительной оценке Национального статистического комитета, составил 2,11 трлн сомов, что на 10,2% больше, чем за тот же период 2025 года. По пересчету агентства Синьхуа, это около $24,1 млрд.\n\nТемпы роста постепенно снижаются: по итогам января–октября они составляли 10,5%, по итогам всего 2025 года — 11,1%.\n\nОсновной вклад в рост вносит строительство. Добавленная стоимость отрасли в реальном выражении увеличилась на 54,2%, ее доля в ВВП выросла с 7,4% до 9,7%. Инвестиции в основной капитал за 11 месяцев достигли 495,3 млрд сомов — на 65,6% больше, чем годом ранее.\n\nОбъем промышленного производства вырос на 5%, до 855,9 млрд сомов; добавленная стоимость промышленности в реальном выражении — на 4,1%. Выпуск химической продукции увеличился в 2,2 раза, нефтепродуктов — в 1,6 раза, транспортных средств — на 34,1%, строительных материалов — на 27,5%. Производство основных металлов сократилось на 8,7%. Сельское хозяйство прибавило 4,8%.\n\nНа сферу услуг приходится 49,7% ВВП, но за год ее доля снизилась на 1,3 процентного пункта; добавленная стоимость услуг выросла на 6,7%. Розничная торговля увеличилась на 15%, услуги гостиниц и ресторанов — на 12,8%, грузоперевозки — на 15,9%. Доля товаропроизводящих отраслей составляет 35,6% ВВП, чистых налогов на продукты — 14,7%.\n\nРост сопровождается высокой инфляцией. С начала года потребительские цены выросли на 9,8%, годовая инфляция в ноябре замедлилась до 10,9% с 11,1% в октябре. Тарифы на услуги подорожали на 13%, продукты питания и безалкогольные напитки — на 8,9%.\n\nМеждународные финансовые институты ожидают роста экономики Кыргызстана по итогам 2026 года на 8,7–9,7%: Азиатский банк развития повысил прогноз до 9,5%, Всемирный банк дает 9,6%, Евразийский банк развития — 9,7%, ЕБРР — 8,7%.",
+   "imageAlt": "Вид с высоты на центр Бишкека: площадь у мэрии и здание Международного университета",
+   "imageCaption": "Бишкек"
+  },
+  "ky": {
+   "title": "Кыргызстандын ИДПсы 2026-жылдын 11 айында 10,2% өстү",
+   "summary": "2026-жылдын январь–ноябрь айларында Кыргызстандын ИДПсы 2,11 трлн сомду түзүп, 10,2% өстү. Негизги кыймылдаткыч — курулуш (+54,2%), негизги капиталга инвестициялар 65,6% көбөйдү. Жылдык инфляция 10,9%га чейин басаңдады.",
+   "body": "Улуттук статистика комитетинин алдын ала баалоосу боюнча, 2026-жылдын январь–ноябрь айларында Кыргызстандын ички дүң продукциясы 2,11 трлн сомду түздү. Бул 2025-жылдын ушул мезгилине салыштырмалуу 10,2% көп. Синьхуа агенттигинин эсебинде бул болжол менен $24,1 млрд.\n\nӨсүү темпи акырындап басаңдап жатат: январь–октябрдын жыйынтыгында ал 10,5%, 2025-жылдын жыйынтыгында 11,1% болгон.\n\nӨсүүгө негизги салымды курулуш кошууда. Тармактын реалдуу кошумча наркы 54,2% өсүп, анын ИДПдагы үлүшү 7,4%дан 9,7%га жогорулады. 11 айда негизги капиталга инвестициялар 495,3 млрд сомго жетти — бул былтыркыдан 65,6% көп.\n\nӨнөр жай өндүрүшүнүн көлөмү 5% өсүп, 855,9 млрд сомду түздү; өнөр жайдын реалдуу кошумча наркы 4,1% өстү. Химиялык продукцияны чыгаруу 2,2 эсе, мунай продуктылары 1,6 эсе, транспорт каражаттары 34,1%, курулуш материалдары 27,5% көбөйдү. Негизги металлдарды өндүрүү 8,7% кыскарды. Айыл чарбасы 4,8% өстү.\n\nКызмат көрсөтүү тармагына ИДПнын 49,7% туура келет, бирок бир жылда анын үлүшү 1,3 пайыздык пунктка азайды; кызматтардын кошумча наркы 6,7% өстү. Чекене соода 15%, мейманканалар жана ресторандардын кызматтары 12,8%, жүк ташуу 15,9% көбөйдү. Товар өндүрүүчү тармактардын үлүшү ИДПнын 35,6%ын, продукцияларга таза салыктар 14,7%ын түзөт.\n\nӨсүү жогорку инфляция менен коштолууда. Жыл башынан бери керектөө баалары 9,8% өстү, ноябрда жылдык инфляция октябрдагы 11,1%дан 10,9%га чейин басаңдады. Кызмат көрсөтүүлөрдүн тарифтери 13%, азык-түлүк жана алкоголсуз суусундуктар 8,9% кымбаттады.\n\nЭл аралык финансы институттары 2026-жылдын жыйынтыгында Кыргызстандын экономикасы 8,7–9,7% өсөт деп күтүүдө: Азия өнүктүрүү банкы божомолун 9,5%га чейин жогорулатты, Дүйнөлүк банк 9,6%, Евразиялык өнүктүрүү банкы 9,7%, ЕРӨБ 8,7% деп баалайт.",
+   "imageAlt": "Бишкектин борборунун бийиктиктен көрүнүшү: мэриянын жанындагы аянт жана Эл аралык университеттин имараты",
+   "imageCaption": "Бишкек"
+  },
+  "en": {
+   "title": "Kyrgyzstan's GDP grows 10.2% in first 11 months of 2026",
+   "summary": "Kyrgyzstan's GDP reached 2.11 trillion soms in January–November 2026, up 10.2%. Construction is the main driver (+54.2%), and fixed capital investment rose 65.6%. Annual inflation eased to 10.9%.",
+   "body": "Kyrgyzstan's gross domestic product reached 2.11 trillion soms in January–November 2026, up 10.2% from the same period of 2025, according to a preliminary estimate by the National Statistical Committee. Xinhua news agency put the figure at about $24.1 billion.\n\nGrowth continues to slow gradually: it stood at 10.5% for January–October and 11.1% for the whole of 2025.\n\nConstruction remains the main driver. Real value added in the sector rose 54.2%, lifting its share of GDP from 7.4% to 9.7%. Fixed capital investment over the eleven months reached 495.3 billion soms, 65.6% more than a year earlier.\n\nIndustrial output grew 5% to 855.9 billion soms, while real value added in industry rose 4.1%. Output of chemical products increased 2.2 times, refined petroleum products 1.6 times, transport vehicles 34.1% and construction materials 27.5%. Production of basic metals fell 8.7%. Agriculture expanded 4.8%.\n\nServices account for 49.7% of GDP, although their share fell 1.3 percentage points over the year; value added in services rose 6.7%. Retail trade increased 15%, hotel and restaurant services 12.8% and freight transport 15.9%. Goods-producing sectors account for 35.6% of GDP and net taxes on products for 14.7%.\n\nGrowth is accompanied by high inflation. Consumer prices have risen 9.8% since the start of the year, while annual inflation eased to 10.9% in November from 11.1% in October. Service tariffs rose 13%, and food and non-alcoholic beverages 8.9%.\n\nInternational financial institutions expect Kyrgyzstan's economy to grow 8.7–9.7% in 2026: the Asian Development Bank raised its forecast to 9.5%, the World Bank projects 9.6%, the Eurasian Development Bank 9.7% and the EBRD 8.7%.",
+   "imageAlt": "Aerial view of central Bishkek: the square near city hall and the International University building",
+   "imageCaption": "Bishkek"
+  },
+  "zh": {
+   "title": "吉尔吉斯斯坦2026年前11个月GDP增长10.2%",
+   "summary": "2026年1月至11月吉尔吉斯斯坦GDP为2.11万亿索姆，增长10.2%。建筑业是主要动力（增长54.2%），固定资产投资增长65.6%。年通胀率回落至10.9%。",
+   "body": "据吉尔吉斯斯坦国家统计委员会初步估算，2026年1月至11月吉尔吉斯斯坦国内生产总值为2.11万亿索姆，较2025年同期增长10.2%。据新华社折算，约合241亿美元。\n\n增速正逐步放缓：1月至10月为10.5%，2025年全年为11.1%。\n\n建筑业仍是主要增长动力。该行业实际增加值增长54.2%，占GDP比重由7.4%升至9.7%。前11个月固定资产投资达4953亿索姆，同比增长65.6%。\n\n工业产值增长5%，达8559亿索姆；工业实际增加值增长4.1%。化工产品产量增长至2.2倍，石油制品增长至1.6倍，交通运输设备增长34.1%，建筑材料增长27.5%。基本金属产量下降8.7%。农业增长4.8%。\n\n服务业占GDP的49.7%，但其比重一年内下降1.3个百分点；服务业增加值增长6.7%。零售贸易增长15%，酒店和餐饮服务增长12.8%，货运量增长15.9%。商品生产部门占GDP的35.6%，产品净税占14.7%。\n\n经济增长伴随较高通胀。年初以来消费价格上涨9.8%，11月年通胀率由10月的11.1%回落至10.9%。服务收费上涨13%，食品和非酒精饮料上涨8.9%。\n\n国际金融机构预计吉尔吉斯斯坦2026年经济增长8.7%至9.7%：亚洲开发银行将预测上调至9.5%，世界银行预测为9.6%，欧亚开发银行为9.7%，欧洲复兴开发银行为8.7%。",
+   "imageAlt": "比什凯克市中心鸟瞰：市政厅附近广场与国际大学大楼",
+   "imageCaption": "比什凯克"
+  },
+  "tr": {
+   "title": "Kırgızistan'ın GSYH'si 2026'nın ilk 11 ayında yüzde 10,2 büyüdü",
+   "summary": "Kırgızistan'ın GSYH'si 2026'nın ocak–kasım döneminde 2,11 trilyon som oldu ve yüzde 10,2 büyüdü. Ana itici güç inşaat (yüzde 54,2), sabit sermaye yatırımları yüzde 65,6 arttı. Yıllık enflasyon yüzde 10,9'a geriledi.",
+   "body": "Kırgızistan'ın gayrisafi yurt içi hasılası, Ulusal İstatistik Komitesi'nin ön tahminine göre 2026 yılının ocak–kasım döneminde 2,11 trilyon som oldu. Bu, 2025'in aynı dönemine göre yüzde 10,2'lik artışa karşılık geliyor. Xinhua ajansının hesaplamasına göre bu tutar yaklaşık 24,1 milyar dolar.\n\nBüyüme hızı kademeli olarak yavaşlıyor: ocak–ekim döneminde yüzde 10,5, 2025 yılının tamamında ise yüzde 11,1 olmuştu.\n\nBüyümenin ana itici gücü inşaat sektörü. Sektörün reel katma değeri yüzde 54,2 artarken GSYH içindeki payı yüzde 7,4'ten yüzde 9,7'ye yükseldi. On bir ayda sabit sermaye yatırımları 495,3 milyar soma ulaştı; bu, bir önceki yılın aynı dönemine göre yüzde 65,6 fazla.\n\nSanayi üretimi yüzde 5 artarak 855,9 milyar soma çıktı; sanayinin reel katma değeri yüzde 4,1 yükseldi. Kimyasal ürün üretimi 2,2 kat, petrol ürünleri 1,6 kat, taşıt araçları yüzde 34,1, inşaat malzemeleri yüzde 27,5 arttı. Ana metal üretimi yüzde 8,7 geriledi. Tarım yüzde 4,8 büyüdü.\n\nHizmetler GSYH'nin yüzde 49,7'sini oluşturuyor, ancak bu pay bir yılda 1,3 puan azaldı; hizmetlerin katma değeri yüzde 6,7 arttı. Perakende ticaret yüzde 15, otel ve restoran hizmetleri yüzde 12,8, yük taşımacılığı yüzde 15,9 büyüdü. Mal üreten sektörlerin GSYH'deki payı yüzde 35,6, ürünler üzerindeki net vergilerin payı yüzde 14,7.\n\nBüyümeye yüksek enflasyon eşlik ediyor. Yılbaşından bu yana tüketici fiyatları yüzde 9,8 arttı; yıllık enflasyon kasımda ekimdeki yüzde 11,1'den yüzde 10,9'a geriledi. Hizmet tarifeleri yüzde 13, gıda ve alkolsüz içecekler yüzde 8,9 zamlandı.\n\nUluslararası finans kuruluşları Kırgızistan ekonomisinin 2026'da yüzde 8,7–9,7 büyümesini bekliyor: Asya Kalkınma Bankası tahminini yüzde 9,5'e yükseltti, Dünya Bankası yüzde 9,6, Avrasya Kalkınma Bankası yüzde 9,7, EBRD ise yüzde 8,7 öngörüyor.",
+   "imageAlt": "Bişkek merkezinin havadan görünümü: belediye binası yanındaki meydan ve Uluslararası Üniversite binası",
+   "imageCaption": "Bişkek"
+  },
+  "ar": {
+   "title": "نمو الناتج المحلي الإجمالي لقيرغيزستان 10.2% في أول 11 شهرًا من 2026",
+   "summary": "بلغ الناتج المحلي الإجمالي لقيرغيزستان في الفترة من يناير إلى نوفمبر 2026 نحو 2.11 تريليون سوم بنمو 10.2%. والبناء هو المحرك الرئيسي (+54.2%)، وارتفعت الاستثمارات في رأس المال الثابت 65.6%. وتباطأ التضخم السنوي إلى 10.9%.",
+   "body": "بلغ الناتج المحلي الإجمالي لقيرغيزستان في الفترة من يناير إلى نوفمبر 2026 نحو 2.11 تريليون سوم، بزيادة قدرها 10.2% مقارنة بالفترة نفسها من عام 2025، وفقًا للتقديرات الأولية للجنة الإحصاء الوطنية. وبحسب حساب وكالة شينخوا، يعادل ذلك نحو 24.1 مليار دولار.\n\nويتباطأ النمو تدريجيًا: فقد بلغ 10.5% في الفترة من يناير إلى أكتوبر، و11.1% في عام 2025 بأكمله.\n\nويظل قطاع البناء المحرك الرئيسي للنمو، إذ ارتفعت قيمته المضافة الحقيقية بنسبة 54.2%، وزادت حصته في الناتج المحلي الإجمالي من 7.4% إلى 9.7%. وبلغت الاستثمارات في رأس المال الثابت خلال الأشهر الأحد عشر 495.3 مليار سوم، بزيادة 65.6% على أساس سنوي.\n\nونما الإنتاج الصناعي بنسبة 5% ليصل إلى 855.9 مليار سوم، فيما ارتفعت القيمة المضافة الحقيقية للصناعة بنسبة 4.1%. وتضاعف إنتاج المنتجات الكيميائية 2.2 مرة، والمنتجات النفطية 1.6 مرة، وارتفع إنتاج وسائل النقل بنسبة 34.1%، ومواد البناء بنسبة 27.5%. وتراجع إنتاج المعادن الأساسية بنسبة 8.7%. ونمت الزراعة بنسبة 4.8%.\n\nويستحوذ قطاع الخدمات على 49.7% من الناتج المحلي الإجمالي، وإن تراجعت حصته بمقدار 1.3 نقطة مئوية خلال عام؛ وارتفعت القيمة المضافة للخدمات بنسبة 6.7%. وزادت تجارة التجزئة بنسبة 15%، وخدمات الفنادق والمطاعم بنسبة 12.8%، ونقل البضائع بنسبة 15.9%. وتبلغ حصة القطاعات المنتجة للسلع 35.6% من الناتج المحلي الإجمالي، وصافي الضرائب على المنتجات 14.7%.\n\nويترافق النمو مع تضخم مرتفع، إذ ارتفعت أسعار المستهلكين منذ بداية العام بنسبة 9.8%، وتباطأ التضخم السنوي في نوفمبر إلى 10.9% من 11.1% في أكتوبر. وارتفعت تعريفات الخدمات بنسبة 13%، وأسعار الأغذية والمشروبات غير الكحولية بنسبة 8.9%.\n\nوتتوقع المؤسسات المالية الدولية أن ينمو اقتصاد قيرغيزستان في عام 2026 بنسبة تتراوح بين 8.7% و9.7%: فقد رفع بنك التنمية الآسيوي توقعاته إلى 9.5%، ويتوقع البنك الدولي 9.6%، وبنك التنمية الأوراسي 9.7%، والبنك الأوروبي لإعادة الإعمار والتنمية 8.7%.",
+   "imageAlt": "منظر جوي لوسط بيشكيك: الساحة قرب مبنى البلدية ومبنى الجامعة الدولية",
+   "imageCaption": "بيشكيك"
+  }
+ }
+}
