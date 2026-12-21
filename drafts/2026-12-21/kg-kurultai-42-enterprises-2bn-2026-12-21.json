@@ -1,0 +1,76 @@
+{
+ "newsKey": "kg-kurultai-42-enterprises-2bn-2026-12-21",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/vo-vremya-narodnogo-kurultaya-otkryli-42-predpriyatiya-polnyj-spisok-po-regionam"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/ekonomika/2026/12/18/v-kyrgyzstane-za-11-mesiatsev-sozdali-bolee-136-7-tysiachi-rabochikh-mest-kasymaliev/"
+  },
+  {
+   "name": "Open.kg",
+   "url": "https://open.kg/news/exclusive/148191-v-kyrgyzstane-53-iz-75-zapuschennyh-predprijatij-rabotajut-v-pererabatyvajuschej-otrasli.html"
+  },
+  {
+   "name": "Time.kg",
+   "url": "https://time.kg/todaynews/ekonomika/386292-ot-pererabotki-nefti-do-proizvodstva-akkumuljatorov-v-kr-otkryli-42-predprijatija.html"
+  }
+ ],
+ "relatedProjects": [],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-21/kg-kasymaliev-kurultai-economist.jpg",
+   "credit": "Economist.kg",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://economist.kg/ekonomika/2026/12/18/v-kyrgyzstane-za-11-mesiatsev-sozdali-bolee-136-7-tysiachi-rabochikh-mest-kasymaliev/",
+   "illustrative": false
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Кыргызстан запустил еще 42 предприятия: инвестиции по программе превысили $2 млрд",
+   "summary": "18 декабря к V Народному курултаю в Кыргызстане онлайн запустили 42 промышленных предприятия. До этого по проекту «100 промышленных предприятий — 2026» ввели 75 предприятий с инвестициями более $2 млрд и 4 925 рабочими местами.",
+   "body": "Председатель Кабинета министров Кыргызстана Адылбек Касымалиев 18 декабря в онлайн-формате дал старт работе 42 промышленных предприятий. Запуск приурочили к V Народному курултаю и провели по поручению президента Садыра Жапарова в рамках проекта «100 промышленных предприятий».\n\nВыступая на курултае, Касымалиев сообщил, что по проекту «100 промышленных предприятий — 2026» до этого в эксплуатацию ввели 75 предприятий, 53 из них — в перерабатывающей отрасли. Объем привлеченных инвестиций превысил $2 млрд, на новых производствах создано 4 925 рабочих мест. «Эта работа продолжится. Сегодня к курултаю приурочено открытие еще 42», — сказал глава кабмина. По его данным, инвестиции в основной капитал за 11 месяцев 2026 года выросли на 65,6%.\n\nБольше всего новых предприятий — по девять — открылось в Чуйской и Джалал-Абадской областях. В Ошской области запущено восемь объектов, в городе Ош и Нарынской области — по четыре, в Иссык-Кульской — три, в Бишкеке и Таласской области — по два, в Баткенской — один.\n\nСреди новых производств — первая очередь нефтеперерабатывающего завода в Ноокатском районе, обогатительная фабрика угля в Таш-Кумыре, завод аккумуляторов и солнечных панелей в Кара-Суйском районе, заводы минеральных удобрений и арматуры. В энергетике в списке — солнечная электростанция T-Energy мощностью 20 МВт в Нарынском районе, ГЭС «Кайнама-2» в Токтогульском районе, ГЭС «Баарин» в Таласской области и малая ГЭС в Джети-Огузском районе. Большую часть списка составляют предприятия строительных материалов — бетона, кирпича, газоблоков и щебня, — а также переработка сельхозпродукции, хранилища картофеля и овощей, рыбные хозяйства, текстильные производства и логистические склады.\n\nСтоимость, мощности и число рабочих мест по отдельным объектам, запущенным 18 декабря, в официальных сообщениях не приводятся.",
+   "imageAlt": "Председатель Кабмина Адылбек Касымалиев выступает на V Народном курултае",
+   "imageCaption": "Адылбек Касымалиев на V Народном курултае, 18 декабря 2026 года"
+  },
+  "ky": {
+   "title": "Кыргызстанда дагы 42 ишкана ишке кирди: программа боюнча инвестиция $2 млрддан ашты",
+   "summary": "18-декабрда V Элдик курултайга карата Кыргызстанда онлайн форматта 42 өнөр жай ишканасы ишке киргизилди. Буга чейин «100 өнөр жай ишканасы — 2026» долбоору боюнча $2 млрддан ашык инвестиция тартылган жана 4 925 жумуш орду түзүлгөн 75 ишкана пайдаланууга берилген.",
+   "body": "Кыргызстандын Министрлер Кабинетинин төрагасы Адылбек Касымалиев 18-декабрда онлайн форматта 42 өнөр жай ишканасынын ишин баштады. Ишке киргизүү V Элдик курултайга карата Президент Садыр Жапаровдун тапшырмасы менен «100 өнөр жай ишканасы» долбоорунун алкагында өттү.\n\nКурултайда сүйлөгөн Касымалиев «100 өнөр жай ишканасы — 2026» долбоору боюнча буга чейин 75 ишкана пайдаланууга берилгенин, алардын 53ү кайра иштетүү тармагында экенин билдирди. Тартылган инвестициялардын көлөмү $2 млрддан ашты, жаңы өндүрүштөрдө 4 925 жумуш орду түзүлдү. «Бул иш уланат. Бүгүн курултайга карата дагы 42 ишкана ачылат», — деди Министрлер Кабинетинин төрагасы. Анын маалыматы боюнча, 2026-жылдын 11 айында негизги капиталга инвестициялар 65,6% өстү.\n\nЖаңы ишканалардын эң көбү — тогуздан — Чүй жана Жалал-Абад облустарында ачылды. Ош облусунда сегиз, Ош шаарында жана Нарын облусунда төрттөн, Ысык-Көл облусунда үч, Бишкекте жана Талас облусунда экиден, Баткен облусунда бир объект ишке киргизилди.\n\nЖаңы өндүрүштөрдүн арасында Ноокат районундагы мунай иштетүүчү заводдун биринчи кезеги, Таш-Көмүрдөгү көмүр байытуучу фабрика, Кара-Суу районундагы аккумулятор жана күн панелдерин чыгаруучу завод, минералдык жер семирткич жана арматура заводдору бар. Энергетика тармагынан тизмеде Нарын районундагы кубаттуулугу 20 МВт болгон T-Energy күн электр станциясы, Токтогул районундагы «Кайнама-2» ГЭСи, Талас облусундагы «Баарин» ГЭСи жана Жети-Өгүз районундагы чакан ГЭС бар. Тизменин басымдуу бөлүгүн курулуш материалдарын — бетон, кыш, газоблок жана шагыл — чыгарган ишканалар, ошондой эле айыл чарба продукциясын кайра иштетүү, картошка жана жашылча сактоочу жайлар, балык чарбалары, текстиль өндүрүшү жана логистикалык кампалар түзөт.\n\n18-декабрда ишке киргизилген объекттердин ар биринин наркы, кубаттуулугу жана жумуш орундарынын саны расмий билдирүүлөрдө көрсөтүлгөн эмес.",
+   "imageAlt": "Министрлер Кабинетинин төрагасы Адылбек Касымалиев V Элдик курултайда сүйлөп жатат",
+   "imageCaption": "Адылбек Касымалиев V Элдик курултайда, 2026-жылдын 18-декабры"
+  },
+  "en": {
+   "title": "Kyrgyzstan launches 42 more plants as programme investment tops $2 billion",
+   "summary": "Kyrgyzstan launched 42 industrial enterprises online on 18 December to coincide with the 5th People's Kurultai. Earlier, 75 enterprises with more than $2 billion of investment and 4,925 jobs were commissioned under the \"100 Industrial Enterprises – 2026\" project.",
+   "body": "Kyrgyzstan's Chairman of the Cabinet of Ministers Adylbek Kasymaliev launched 42 industrial enterprises online on 18 December. The launch was timed to the 5th People's Kurultai and held on the instructions of President Sadyr Japarov as part of the \"100 Industrial Enterprises\" project.\n\nSpeaking at the Kurultai, Kasymaliev said that 75 enterprises had previously been commissioned under the \"100 Industrial Enterprises – 2026\" project, 53 of them in the processing industry. Investment attracted exceeded $2 billion, and the new plants created 4,925 jobs. \"This work will continue. Today another 42 are being opened to coincide with the Kurultai,\" the head of the Cabinet said. According to him, fixed-capital investment rose by 65.6% in the first 11 months of 2026.\n\nThe largest number of new enterprises, nine each, opened in the Chui and Jalal-Abad regions. Eight facilities were launched in Osh region, four each in Osh city and Naryn region, three in Issyk-Kul region, two each in Bishkek and Talas region, and one in Batken region.\n\nThe new facilities include the first phase of an oil refinery in Nookat district, a coal beneficiation plant in Tash-Kumyr, a battery and solar panel plant in Kara-Suu district, and mineral fertiliser and rebar plants. In energy, the list includes the 20 MW T-Energy solar power plant in Naryn district, the Kainama-2 hydropower plant in Toktogul district, the Baarin hydropower plant in Talas region and a small hydropower plant in Jeti-Oguz district. Most of the list consists of construction materials producers making concrete, bricks, gas blocks and crushed stone, along with agricultural processing, potato and vegetable storage, fish farms, textile production and logistics warehouses.\n\nOfficial reports do not give the cost, capacity or number of jobs for the individual facilities launched on 18 December.",
+   "imageAlt": "Cabinet Chairman Adylbek Kasymaliev speaks at the 5th People's Kurultai",
+   "imageCaption": "Adylbek Kasymaliev at the 5th People's Kurultai, 18 December 2026"
+  },
+  "zh": {
+   "title": "吉尔吉斯斯坦再投产42家企业 项目吸引投资超20亿美元",
+   "summary": "12月18日，吉尔吉斯斯坦配合第五届人民大会以线上方式投产42家工业企业。此前，“100家工业企业—2026”项目已投产75家企业，吸引投资超过20亿美元，创造4925个就业岗位。",
+   "body": "吉尔吉斯斯坦内阁主席阿迪尔别克·卡瑟马利耶夫于12月18日以线上方式宣布42家工业企业投产。此次投产与第五届人民大会同期举行，系根据总统萨德尔·扎帕罗夫的指示，在\"100家工业企业\"项目框架下实施。\n\n卡瑟马利耶夫在人民大会上表示，\"100家工业企业—2026\"项目此前已有75家企业投入运营，其中53家属于加工业。吸引投资超过20亿美元，新企业创造了4925个就业岗位。他说：\"这项工作将继续推进。今天为配合人民大会，又有42家企业开业。\"据他介绍，2026年前11个月固定资产投资增长65.6%。\n\n新投产企业最多的是楚河州和贾拉拉巴德州，各9家。奥什州投产8家，奥什市和纳伦州各4家，伊塞克湖州3家，比什凯克市和塔拉斯州各2家，巴特肯州1家。\n\n新投产项目包括诺奥卡特区炼油厂一期、塔什库姆尔选煤厂、卡拉苏区蓄电池和太阳能电池板工厂，以及矿物肥料厂和钢筋厂。能源领域包括纳伦区装机20兆瓦的T-Energy太阳能电站、托克托古尔区的\"凯纳马-2\"水电站、塔拉斯州的\"巴林\"水电站以及杰提奥古兹区的一座小型水电站。清单中大部分为建材企业，生产混凝土、砖、加气砌块和碎石，此外还有农产品加工、马铃薯和蔬菜仓储、渔场、纺织生产和物流仓库。\n\n官方通报未公布12月18日投产的各个项目的投资额、产能和就业人数。",
+   "imageAlt": "内阁主席阿迪尔别克·卡瑟马利耶夫在第五届人民大会上发言",
+   "imageCaption": "阿迪尔别克·卡瑟马利耶夫在第五届人民大会上，2026年12月18日"
+  },
+  "tr": {
+   "title": "Kırgızistan 42 işletme daha açtı: programdaki yatırım 2 milyar doları aştı",
+   "summary": "Kırgızistan'da 18 Aralık'ta 5. Halk Kurultayı'na denk getirilerek 42 sanayi işletmesi çevrim içi olarak faaliyete geçirildi. Daha önce \"100 Sanayi İşletmesi – 2026\" projesi kapsamında 2 milyar doları aşan yatırımla 75 işletme açılmış ve 4.925 kişiye istihdam sağlanmıştı.",
+   "body": "Kırgızistan Bakanlar Kurulu Başkanı Adılbek Kasımaliyev, 18 Aralık'ta çevrim içi olarak 42 sanayi işletmesinin faaliyetini başlattı. Açılışlar 5. Halk Kurultayı'na denk getirildi ve Cumhurbaşkanı Sadır Caparov'un talimatıyla \"100 Sanayi İşletmesi\" projesi kapsamında gerçekleştirildi.\n\nKurultay'da konuşan Kasımaliyev, \"100 Sanayi İşletmesi – 2026\" projesi kapsamında daha önce 75 işletmenin faaliyete geçtiğini, bunların 53'ünün işleme sanayisinde yer aldığını söyledi. Çekilen yatırım 2 milyar doları aştı, yeni tesislerde 4.925 kişiye istihdam sağlandı. Kabine başkanı, \"Bu çalışma sürecek. Bugün Kurultay'a denk getirilerek 42 işletme daha açılıyor\" dedi. Kasımaliyev'in verdiği bilgiye göre 2026'nın ilk 11 ayında sabit sermaye yatırımları yüzde 65,6 arttı.\n\nEn fazla yeni işletme, dokuzar adetle Çüy ve Celalabat bölgelerinde açıldı. Oş bölgesinde sekiz, Oş şehri ile Narın bölgesinde dörder, Issık-Göl bölgesinde üç, Bişkek ile Talas bölgesinde ikişer, Batken bölgesinde bir tesis faaliyete geçti.\n\nYeni tesisler arasında Nookat ilçesindeki petrol rafinerisinin ilk etabı, Taş-Kömür'deki kömür zenginleştirme tesisi, Kara-Suu ilçesindeki akü ve güneş paneli fabrikası ile mineral gübre ve inşaat demiri fabrikaları bulunuyor. Enerji alanında listede Narın ilçesindeki 20 MW gücündeki T-Energy güneş enerjisi santrali, Toktogul ilçesindeki Kaynama-2 HES, Talas bölgesindeki Baarin HES ve Ceti-Oğuz ilçesindeki küçük bir HES yer alıyor. Listenin büyük bölümünü beton, tuğla, gaz beton blok ve kırma taş üreten yapı malzemesi işletmeleri ile tarımsal ürün işleme, patates ve sebze depoları, balık çiftlikleri, tekstil üretimi ve lojistik depolar oluşturuyor.\n\nResmî açıklamalarda 18 Aralık'ta faaliyete geçen tesislerin her birinin maliyeti, kapasitesi ve istihdam sayısı belirtilmedi.",
+   "imageAlt": "Bakanlar Kurulu Başkanı Adılbek Kasımaliyev 5. Halk Kurultayı'nda konuşuyor",
+   "imageCaption": "Adılbek Kasımaliyev 5. Halk Kurultayı'nda, 18 Aralık 2026"
+  },
+  "ar": {
+   "title": "قيرغيزستان تشغّل 42 منشأة جديدة واستثمارات البرنامج تتجاوز ملياري دولار",
+   "summary": "شغّلت قيرغيزستان في 18 ديسمبر عبر الاتصال المرئي 42 منشأة صناعية تزامناً مع الكورولتاي الشعبي الخامس. وكانت 75 منشأة قد دخلت الخدمة سابقاً ضمن مشروع \"100 منشأة صناعية – 2026\" باستثمارات تتجاوز ملياري دولار و4925 فرصة عمل.",
+   "body": "أطلق رئيس مجلس الوزراء في قيرغيزستان أديلبيك قاسمالييف في 18 ديسمبر، عبر الاتصال المرئي، تشغيل 42 منشأة صناعية. وتزامن الإطلاق مع انعقاد الكورولتاي الشعبي الخامس، وجرى بتكليف من الرئيس صدر جباروف في إطار مشروع \"100 منشأة صناعية\".\n\nوقال قاسمالييف في كلمته أمام الكورولتاي إن 75 منشأة دخلت الخدمة سابقاً ضمن مشروع \"100 منشأة صناعية – 2026\"، منها 53 في الصناعات التحويلية. وتجاوز حجم الاستثمارات المستقطبة ملياري دولار، ووفّرت المنشآت الجديدة 4925 فرصة عمل. وأضاف رئيس الحكومة: \"سيستمر هذا العمل. واليوم يُفتتح 42 منشأة أخرى تزامناً مع الكورولتاي\". ووفقاً له، ارتفعت الاستثمارات في رأس المال الثابت بنسبة 65.6% خلال الأشهر الأحد عشر الأولى من عام 2026.\n\nوافتُتح العدد الأكبر من المنشآت الجديدة في مقاطعتي تشوي وجلال آباد، بواقع تسع منشآت في كل منهما. وجرى تشغيل ثماني منشآت في مقاطعة أوش، وأربع في كل من مدينة أوش ومقاطعة نارين، وثلاث في مقاطعة إيسيك كول، واثنتين في كل من بيشكيك ومقاطعة طلاس، ومنشأة واحدة في مقاطعة باتكين.\n\nومن بين المنشآت الجديدة المرحلة الأولى من مصفاة نفط في منطقة نوكات، ومصنع لتخصيب الفحم في تاش كومير، ومصنع للبطاريات والألواح الشمسية في منطقة قره سو، ومصنعان للأسمدة المعدنية وحديد التسليح. وفي قطاع الطاقة تضم القائمة محطة \"تي-إنرجي\" للطاقة الشمسية بقدرة 20 ميغاواط في منطقة نارين، ومحطة \"كايناما-2\" الكهرومائية في منطقة توكتوغول، ومحطة \"بارين\" الكهرومائية في مقاطعة طلاس، ومحطة كهرومائية صغيرة في منطقة جيتي أوغوز. ويتألف معظم القائمة من منشآت لمواد البناء تنتج الخرسانة والطوب والكتل الخرسانية الخلوية والحصى المكسّر، إلى جانب تصنيع المنتجات الزراعية ومستودعات البطاطس والخضروات ومزارع الأسماك والإنتاج النسيجي والمستودعات اللوجستية.\n\nولم تتضمن البيانات الرسمية تكلفة كل منشأة جرى تشغيلها في 18 ديسمبر أو قدرتها أو عدد الوظائف فيها.",
+   "imageAlt": "رئيس مجلس الوزراء أديلبيك قاسمالييف يلقي كلمة في الكورولتاي الشعبي الخامس",
+   "imageCaption": "أديلبيك قاسمالييف في الكورولتاي الشعبي الخامس، 18 ديسمبر 2026"
+  }
+ }
+}
