@@ -1,0 +1,76 @@
+{
+  "newsKey": "kg-bank-assets-1455bn-loans-33-percent-2026-12-22",
+  "sector": "news",
+  "sources": [
+    {
+      "name": "Национальный банк Кыргызской Республики",
+      "url": "https://www.nbkr.kg/index1.jsp?item=80&lang=RUS"
+    },
+    {
+      "name": "24.kg",
+      "url": "https://24.kg/article/aktivy-bankov-kyrgyzstana-vyrosli-pochti-do-15-trilliona-somov"
+    },
+    {
+      "name": "Кабар",
+      "url": "https://ru.kabar.kg/news/bankovskie-aktivy-v-kyrgyzstane-s-nachala-goda-vyrosli-na-302/"
+    },
+    {
+      "name": "Кабар",
+      "url": "https://ru.kabar.kg/news/aktivy-bankovskogo-sektora-kyrgyzstana-vyrosli-na-242/"
+    }
+  ],
+  "relatedProjects": [],
+  "photos": [
+    {
+      "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-22/kg-nbkr-new-building-kabar.jpg",
+      "credit": "Кабар",
+      "license": "Использовано с указанием источника",
+      "pageUrl": "https://ru.kabar.kg/news/novoe-zdanie-nacbanka-kyrgyzstana-vyderzhit-zemletryasenie-siloj-do-12-ballov/",
+      "illustrative": true
+    }
+  ],
+  "items": {
+    "ru": {
+      "title": "Активы банков Кыргызстана за 10 месяцев выросли на 20,2%, кредиты — на 33,1%",
+      "summary": "На 31 октября 2026 года активы банковского сектора Кыргызстана составили 1 455,3 млрд сомов, кредитный портфель — 674,7 млрд сомов. Депозиты выросли лишь на 6,9%, рентабельность капитала снизилась до 14,9%, следует из данных Нацбанка.",
+      "body": "Суммарные активы банковского сектора Кыргызстана на 31 октября 2026 года составили 1 455,3 млрд сомов — на 20,2% больше, чем на конец 2025 года (1 211,2 млрд сомов), следует из обзора Национального банка. Кредитный портфель вырос на 33,1%, до 674,7 млрд сомов. Чистая прибыль банков с начала года составила 30,1 млрд сомов. В стране работали 26 коммерческих банков и 309 филиалов.\n\nРост активов в течение года был неравномерным. На конец июня они достигали 1 577,3 млрд сомов, на конец августа — 1 504,8 млрд, в сентябре сократились на 5,3%. В октябре активы прибавили 30,3 млрд сомов, или 2,1%, но к августовскому уровню не вернулись.\n\nДепозиты растут заметно медленнее кредитов. Депозитная база с начала года увеличилась на 6,9%, до 926,3 млрд сомов, обязательства банков — на 16%, до 1 148,8 млрд сомов. Отношение депозитов к ВВП снизилось до 39,5% с 43,8% на конец 2025 года, отношение кредитов к ВВП выросло до 28,7% с 25,7% годом ранее, активов — до 62% с 61,3%.\n\nЧистый суммарный капитал сектора вырос на 40,7%, до 304,5 млрд сомов. Достаточность капитала составила 30,9% при нормативе 12%, левередж — 17,2% при нормативе 6%, ликвидность — 82,2% при нормативе 45%. Доля классифицированных кредитов увеличилась до 11,3% (76,4 млрд сомов) с 10,5% на начало года, просроченные кредиты выросли на 42%, до 12,4 млрд сомов, или 1,8% портфеля. Доходность активов снизилась до 2,5% с 3,3%, доходность капитала — до 14,9% с 22% на конец 2025 года.\n\nДолларизация кредитного портфеля снизилась на 0,5 п.п., до 17,8%, депозитов — на 3,5 п.п., до 31,2%. Финансирование по исламским принципам выросло на 75,2%, до 33,7 млрд сомов; такие услуги оказывали шесть банков. Доля иностранного участия в оплаченном уставном капитале сектора снизилась до 14,2% (35 млрд сомов) с 16,5%.",
+      "imageAlt": "Здание Национального банка Кыргызской Республики в Бишкеке",
+      "imageCaption": "Новое здание Национального банка Кыргызской Республики в Бишкеке"
+    },
+    "ky": {
+      "title": "Кыргызстандын банктарынын активдери 10 айда 20,2%га, кредиттери 33,1%га өстү",
+      "summary": "2026-жылдын 31-октябрына карата Кыргызстандын банк секторунун активдери 1 455,3 млрд сомду, кредиттик портфели 674,7 млрд сомду түздү. Улуттук банктын маалыматы боюнча, депозиттер 6,9%га гана өсүп, капиталдын кирешелүүлүгү 14,9%га чейин төмөндөдү.",
+      "body": "Улуттук банктын сереп-маалыматына ылайык, 2026-жылдын 31-октябрына карата Кыргызстандын банк секторунун жалпы активдери 1 455,3 млрд сомду түздү, бул 2025-жылдын аягындагыдан (1 211,2 млрд сом) 20,2%га көп. Кредиттик портфель 33,1%га өсүп, 674,7 млрд сомго жетти. Жыл башынан бери банктардын таза пайдасы 30,1 млрд сомду түздү. Өлкөдө 26 коммерциялык банк жана 309 филиал иштеген.\n\nАктивдердин өсүшү жыл ичинде бир калыпта болгон жок. Июндун аягында алар 1 577,3 млрд сомго, августтун аягында 1 504,8 млрд сомго жеткен, сентябрда 5,3%га кыскарган. Октябрда активдер 30,3 млрд сомго, же 2,1%га көбөйгөн, бирок августтагы деңгээлге кайтып келген жок.\n\nДепозиттер кредиттерге караганда кыйла жай өсүүдө. Депозиттик база жыл башынан бери 6,9%га көбөйүп, 926,3 млрд сомду, банктардын милдеттенмелери 16%га өсүп, 1 148,8 млрд сомду түздү. Депозиттердин ИДПга катышы 2025-жылдын аягындагы 43,8%дан 39,5%га төмөндөдү, кредиттердин ИДПга катышы бир жыл мурунку 25,7%дан 28,7%га, активдердики 61,3%дан 62%га өстү.\n\nСектордун таза жалпы капиталы 40,7%га өсүп, 304,5 млрд сомго жетти. Капиталдын шайкештиги 12% ченемде 30,9%ды, левередж 6% ченемде 17,2%ды, ликвиддүүлүк 45% ченемде 82,2%ды түздү. Классификацияланган кредиттердин үлүшү жыл башындагы 10,5%дан 11,3%га (76,4 млрд сом) көбөйдү, мөөнөтү өткөн кредиттер 42%га өсүп, 12,4 млрд сомду, же портфелдин 1,8%ын түздү. Активдердин кирешелүүлүгү 3,3%дан 2,5%га, капиталдын кирешелүүлүгү 2025-жылдын аягындагы 22%дан 14,9%га төмөндөдү.\n\nКредиттик портфелдин долларлашуусу 0,5 пайыздык пунктка азайып, 17,8%ды, депозиттердики 3,5 пайыздык пунктка азайып, 31,2%ды түздү. Ислам принциптери боюнча каржылоо 75,2%га өсүп, 33,7 млрд сомго жетти; мындай кызматтарды алты банк көрсөткөн. Сектордун төлөнгөн уставдык капиталындагы чет элдик катышуунун үлүшү 16,5%дан 14,2%га (35 млрд сом) төмөндөдү.",
+      "imageAlt": "Бишкектеги Кыргыз Республикасынын Улуттук банкынын имараты",
+      "imageCaption": "Бишкектеги Кыргыз Республикасынын Улуттук банкынын жаңы имараты"
+    },
+    "en": {
+      "title": "Kyrgyz bank assets up 20.2% in 10 months, loans up 33.1%",
+      "summary": "As of October 31, 2026, Kyrgyzstan's banking sector assets stood at 1,455.3 billion soms and the loan portfolio at 674.7 billion soms. Deposits grew only 6.9% and return on equity fell to 14.9%, National Bank data show.",
+      "body": "Total assets of Kyrgyzstan's banking sector stood at 1,455.3 billion soms as of October 31, 2026, up 20.2% from the end of 2025 (1,211.2 billion soms), according to a National Bank review. The loan portfolio grew 33.1% to 674.7 billion soms. Banks' net profit since the start of the year reached 30.1 billion soms. The country had 26 commercial banks and 309 branches.\n\nAsset growth was uneven over the year. Assets reached 1,577.3 billion soms at the end of June and 1,504.8 billion at the end of August, then fell 5.3% in September. In October they added 30.3 billion soms, or 2.1%, but did not return to the August level.\n\nDeposits are growing much more slowly than loans. The deposit base rose 6.9% since the start of the year to 926.3 billion soms, while banks' liabilities rose 16% to 1,148.8 billion soms. The deposits-to-GDP ratio fell to 39.5% from 43.8% at the end of 2025, the loans-to-GDP ratio rose to 28.7% from 25.7% a year earlier, and assets to GDP rose to 62% from 61.3%.\n\nThe sector's net total capital increased 40.7% to 304.5 billion soms. The capital adequacy ratio was 30.9% against a 12% requirement, leverage 17.2% against 6%, and liquidity 82.2% against 45%. The share of classified loans rose to 11.3% (76.4 billion soms) from 10.5% at the start of the year, and overdue loans grew 42% to 12.4 billion soms, or 1.8% of the portfolio. Return on assets declined to 2.5% from 3.3%, and return on equity to 14.9% from 22% at the end of 2025.\n\nLoan dollarization fell 0.5 percentage points to 17.8%, and deposit dollarization 3.5 points to 31.2%. Islamic financing grew 75.2% to 33.7 billion soms; six banks offered such services. The share of foreign participation in the sector's paid-in charter capital fell to 14.2% (35 billion soms) from 16.5%.",
+      "imageAlt": "Building of the National Bank of the Kyrgyz Republic in Bishkek",
+      "imageCaption": "The new building of the National Bank of the Kyrgyz Republic in Bishkek"
+    },
+    "zh": {
+      "title": "吉尔吉斯斯坦银行资产10个月增长20.2%，贷款增长33.1%",
+      "summary": "截至2026年10月31日，吉尔吉斯斯坦银行业资产为14553亿索姆，贷款组合为6747亿索姆。国家银行数据显示，存款仅增长6.9%，净资产收益率降至14.9%。",
+      "body": "根据吉尔吉斯斯坦国家银行的综述，截至2026年10月31日，该国银行业总资产为14553亿索姆，较2025年底（12112亿索姆）增长20.2%。贷款组合增长33.1%，达到6747亿索姆。年初以来银行净利润为301亿索姆。全国共有26家商业银行和309家分行。\n\n全年资产增长并不均衡。6月底资产曾达到15773亿索姆，8月底为15048亿索姆，9月下降5.3%。10月资产增加303亿索姆，即2.1%，但未恢复到8月水平。\n\n存款增速明显低于贷款。年初以来存款基数增长6.9%，达到9263亿索姆；银行负债增长16%，达到11488亿索姆。存款与GDP之比从2025年底的43.8%降至39.5%，贷款与GDP之比从一年前的25.7%升至28.7%，资产与GDP之比从61.3%升至62%。\n\n银行业净总资本增长40.7%，达到3045亿索姆。资本充足率为30.9%（监管要求12%），杠杆率为17.2%（要求6%），流动性比率为82.2%（要求45%）。分类贷款占比从年初的10.5%升至11.3%（764亿索姆），逾期贷款增长42%，达到124亿索姆，占贷款组合的1.8%。资产收益率从3.3%降至2.5%，净资产收益率从2025年底的22%降至14.9%。\n\n贷款美元化率下降0.5个百分点至17.8%，存款美元化率下降3.5个百分点至31.2%。按伊斯兰原则提供的融资增长75.2%，达到337亿索姆；共有六家银行提供此类服务。外资在银行业实缴法定资本中的占比从16.5%降至14.2%（350亿索姆）。",
+      "imageAlt": "位于比什凯克的吉尔吉斯共和国国家银行大楼",
+      "imageCaption": "位于比什凯克的吉尔吉斯共和国国家银行新大楼"
+    },
+    "tr": {
+      "title": "Kırgızistan'da banka aktifleri 10 ayda yüzde 20,2, krediler yüzde 33,1 arttı",
+      "summary": "31 Ekim 2026 itibarıyla Kırgızistan bankacılık sektörünün aktifleri 1.455,3 milyar som, kredi portföyü 674,7 milyar som oldu. Ulusal Banka verilerine göre mevduatlar yalnızca yüzde 6,9 artarken özkaynak kârlılığı yüzde 14,9'a geriledi.",
+      "body": "Ulusal Banka'nın değerlendirmesine göre Kırgızistan bankacılık sektörünün toplam aktifleri 31 Ekim 2026 itibarıyla 1.455,3 milyar som olarak gerçekleşti ve 2025 sonuna (1.211,2 milyar som) göre yüzde 20,2 arttı. Kredi portföyü yüzde 33,1 artışla 674,7 milyar soma ulaştı. Bankaların yıl başından bu yana net kârı 30,1 milyar som oldu. Ülkede 26 ticari banka ve 309 şube faaliyet gösteriyordu.\n\nAktiflerdeki artış yıl içinde dengesiz seyretti. Aktifler haziran sonunda 1.577,3 milyar soma, ağustos sonunda 1.504,8 milyar soma ulaştı, eylülde ise yüzde 5,3 azaldı. Ekimde aktifler 30,3 milyar som, yani yüzde 2,1 arttı ancak ağustos düzeyine dönmedi.\n\nMevduatlar kredilere göre belirgin şekilde daha yavaş büyüyor. Mevduat tabanı yıl başından bu yana yüzde 6,9 artarak 926,3 milyar soma, bankaların yükümlülükleri yüzde 16 artarak 1.148,8 milyar soma yükseldi. Mevduatların GSYH'ye oranı 2025 sonundaki yüzde 43,8'den yüzde 39,5'e geriledi; kredilerin GSYH'ye oranı bir yıl önceki yüzde 25,7'den yüzde 28,7'ye, aktiflerinki yüzde 61,3'ten yüzde 62'ye çıktı.\n\nSektörün net toplam sermayesi yüzde 40,7 artışla 304,5 milyar soma ulaştı. Sermaye yeterlilik oranı yüzde 12 yasal sınıra karşı yüzde 30,9, kaldıraç oranı yüzde 6'ya karşı yüzde 17,2, likidite oranı yüzde 45'e karşı yüzde 82,2 oldu. Sınıflandırılmış kredilerin payı yıl başındaki yüzde 10,5'ten yüzde 11,3'e (76,4 milyar som) yükseldi; vadesi geçmiş krediler yüzde 42 artarak 12,4 milyar soma, yani portföyün yüzde 1,8'ine ulaştı. Aktif kârlılığı yüzde 3,3'ten yüzde 2,5'e, özkaynak kârlılığı ise 2025 sonundaki yüzde 22'den yüzde 14,9'a geriledi.\n\nKredi portföyündeki dolarizasyon 0,5 puan düşüşle yüzde 17,8'e, mevduattaki dolarizasyon 3,5 puan düşüşle yüzde 31,2'ye indi. İslami ilkelere göre finansman yüzde 75,2 artarak 33,7 milyar soma ulaştı; bu hizmetleri altı banka sundu. Sektörün ödenmiş sermayesindeki yabancı payı yüzde 16,5'ten yüzde 14,2'ye (35 milyar som) geriledi.",
+      "imageAlt": "Kırgız Cumhuriyeti Ulusal Bankası'nın Bişkek'teki binası",
+      "imageCaption": "Kırgız Cumhuriyeti Ulusal Bankası'nın Bişkek'teki yeni binası"
+    },
+    "ar": {
+      "title": "أصول بنوك قيرغيزستان ترتفع 20.2% في 10 أشهر والقروض 33.1%",
+      "summary": "بلغت أصول القطاع المصرفي في قيرغيزستان 1,455.3 مليار سوم حتى 31 أكتوبر 2026، ومحفظة القروض 674.7 مليار سوم. وتُظهر بيانات البنك الوطني أن الودائع نمت بنسبة 6.9% فقط وأن العائد على حقوق الملكية تراجع إلى 14.9%.",
+      "body": "بلغ إجمالي أصول القطاع المصرفي في قيرغيزستان 1,455.3 مليار سوم حتى 31 أكتوبر 2026، بزيادة 20.2% عن نهاية عام 2025 (1,211.2 مليار سوم)، وفقا لمراجعة البنك الوطني. ونمت محفظة القروض بنسبة 33.1% إلى 674.7 مليار سوم. وبلغ صافي أرباح البنوك منذ بداية العام 30.1 مليار سوم. وكان يعمل في البلاد 26 بنكا تجاريا و309 فروع.\n\nوجاء نمو الأصول متفاوتا خلال العام، إذ بلغت 1,577.3 مليار سوم في نهاية يونيو و1,504.8 مليار في نهاية أغسطس، ثم تراجعت بنسبة 5.3% في سبتمبر. وفي أكتوبر زادت الأصول بمقدار 30.3 مليار سوم، أي بنسبة 2.1%، لكنها لم تعد إلى مستوى أغسطس.\n\nوتنمو الودائع بوتيرة أبطأ بكثير من القروض. فقد ارتفعت قاعدة الودائع منذ بداية العام بنسبة 6.9% إلى 926.3 مليار سوم، والتزامات البنوك بنسبة 16% إلى 1,148.8 مليار سوم. وتراجعت نسبة الودائع إلى الناتج المحلي الإجمالي إلى 39.5% من 43.8% في نهاية 2025، بينما ارتفعت نسبة القروض إلى الناتج إلى 28.7% من 25.7% قبل عام، ونسبة الأصول إلى 62% من 61.3%.\n\nوارتفع صافي إجمالي رأس مال القطاع بنسبة 40.7% إلى 304.5 مليار سوم. وبلغت نسبة كفاية رأس المال 30.9% مقابل حد أدنى 12%، ونسبة الرافعة 17.2% مقابل 6%، ونسبة السيولة 82.2% مقابل 45%. وارتفعت حصة القروض المصنفة إلى 11.3% (76.4 مليار سوم) من 10.5% في بداية العام، ونمت القروض المتأخرة بنسبة 42% إلى 12.4 مليار سوم، أي 1.8% من المحفظة. وتراجع العائد على الأصول إلى 2.5% من 3.3%، والعائد على حقوق الملكية إلى 14.9% من 22% في نهاية 2025.\n\nوانخفضت دولرة محفظة القروض بمقدار 0.5 نقطة مئوية إلى 17.8%، ودولرة الودائع بمقدار 3.5 نقطة إلى 31.2%. ونما التمويل وفق المبادئ الإسلامية بنسبة 75.2% إلى 33.7 مليار سوم، وقدمت ستة بنوك هذه الخدمات. وتراجعت حصة المشاركة الأجنبية في رأس المال المدفوع للقطاع إلى 14.2% (35 مليار سوم) من 16.5%.",
+      "imageAlt": "مبنى البنك الوطني لجمهورية قيرغيزستان في بيشكيك",
+      "imageCaption": "المبنى الجديد للبنك الوطني لجمهورية قيرغيزستان في بيشكيك"
+    }
+  }
+}

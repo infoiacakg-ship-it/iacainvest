@@ -1,0 +1,77 @@
+{
+  "newsKey": "kg-mailuu-suu-hpp-26mw-chmc-2026-12-22",
+  "sector": "news",
+  "sources": [
+    {
+      "name": "Кабар",
+      "url": "https://ru.kabar.kg/news/k-stroitelstvu-ges-v-majluu-suu-pristupyat-vesnoj-2027-goda/"
+    },
+    {
+      "name": "24.kg",
+      "url": "https://24.kg/article/v-majluu-suu-planiruyut-postroit-ges-i-obespechit-gorozhan-pitevoj-vodoj"
+    },
+    {
+      "name": "Economist.kg",
+      "url": "https://economist.kg/enierghietika/2026/11/19/eldik-banku-rekomendovali-vydat-kredit-na-stroitelstvo-ges-v-mailuu-suu/"
+    }
+  ],
+  "relatedProjects": [
+    "IACA-131",
+    "IACA-132",
+    "IACA-139",
+    "IACA-162"
+  ],
+  "photos": [
+    {
+      "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-22/kg-mailuu-suu-hpp-chmc-meeting-kabar.jpg",
+      "credit": "Кабар",
+      "license": "Использовано с указанием источника",
+      "pageUrl": "https://kabar.kg/news/chakan-ges-zhana-taza-suu-majluu-suuda-iri-dolboor-bashtalat/",
+      "illustrative": false
+    }
+  ],
+  "items": {
+    "ru": {
+      "title": "Малую ГЭС в Майлуу-Суу на 26,4 МВт начнут строить в начале 2027 года",
+      "summary": "Строительство малой ГЭС мощностью 26,4 МВт в Майлуу-Суу планируют начать в феврале–марте 2027 года и завершить до конца 2028-го. Проект реализуется при участии Национального инвестиционного фонда; 21 декабря его обсудили с китайской CHMC.",
+      "body": "Председатель Кабинета министров Кыргызстана Адылбек Касымалиев 21 декабря встретился с председателем правления китайской China National Heavy Machinery Corporation (CHMC), входящей в группу SINOMACH, Сяо Пином. Стороны обсудили ряд инвестиционных проектов, в том числе строительство малой ГЭС в городе Майлуу-Суу Джалал-Абадской области, которое ведется при участии Национального инвестиционного фонда Кыргызстана.\n\nПо данным кабмина, мощность станции составит 26,4 МВт, среднегодовая выработка — около 109 млн кВт·ч. Строительство планируется начать в феврале–марте 2027 года, ввести ГЭС в эксплуатацию — до конца 2028 года. К этому же сроку проект должен обеспечить жителей Майлуу-Суу чистой питьевой водой. Касымалиев подчеркнул необходимость высокого качества работ и соблюдения сроков. Стоимость проекта и роль CHMC в нем в официальном сообщении не приводятся.\n\nСхема финансирования была определена в ноябре. Распоряжением главы кабмина № 865-т от 18 ноября «Элдик Банку» рекомендовано кредитовать проектную компанию, созданную Национальным инвестиционным фондом. Банк может профинансировать 70% стоимости EPC-контракта в китайских юанях под 6% годовых на 10 лет с льготным периодом 12 месяцев. Гарантом выступает фонд, после ввода станции в залог передается ее имущественный комплекс. Подрядчика выбирает Национальный инвестиционный фонд; распоряжение носит рекомендательный характер.\n\nВ 2023 году стоимость строительства ГЭС в Майлуу-Суу предварительно оценивалась в $35,6 млн. CHMC основана в 1980 году, проектирует, поставляет оборудование и строит промышленные и энергетические объекты. В Кыргызстане компания является генеральным подрядчиком реконструкции Лебединовской ГЭС.",
+      "imageAlt": "Адылбек Касымалиев на встрече с делегацией китайской корпорации CHMC в Бишкеке",
+      "imageCaption": "Встреча Адылбека Касымалиева с руководством CHMC, 21 декабря 2026 года"
+    },
+    "ky": {
+      "title": "Майлуу-Суудагы 26,4 МВт кубаттуулуктагы чакан ГЭСтин курулушу 2027-жылы башталат",
+      "summary": "Майлуу-Сууда 26,4 МВт кубаттуулуктагы чакан ГЭСтин курулушун 2027-жылдын февраль–март айларында баштап, 2028-жылдын аягына чейин бүтүрүү пландалууда. Долбоор Улуттук инвестициялык фонддун катышуусу менен ишке ашырылып, 21-декабрда кытайлык CHMC менен талкууланды.",
+      "body": "Кыргызстандын Министрлер Кабинетинин төрагасы Адылбек Касымалиев 21-декабрда SINOMACH тобуна кирген кытайлык China National Heavy Machinery Corporation (CHMC) компаниясынын башкармалыгынын төрагасы Сяо Пин менен жолукту. Тараптар бир катар инвестициялык долбоорлорду, анын ичинде Жалал-Абад облусундагы Майлуу-Суу шаарында Кыргызстандын Улуттук инвестициялык фондунун катышуусу менен курулуп жаткан чакан ГЭСти талкуулашты.\n\nМинистрлер Кабинетинин маалыматы боюнча, станциянын кубаттуулугу 26,4 МВт, орточо жылдык өндүрүшү болжол менен 109 млн кВт·саат болот. Курулушту 2027-жылдын февраль–март айларында баштап, ГЭСти 2028-жылдын аягына чейин пайдаланууга берүү пландалууда. Ушул эле мөөнөткө чейин долбоор Майлуу-Суунун тургундарын таза ичүүчү суу менен камсыз кылышы керек. Касымалиев иштин сапаттуу аткарылышы жана мөөнөттөрдүн сакталышы зарыл экенин баса белгиледи. Долбоордун наркы жана андагы CHMCнин ролу расмий билдирүүдө көрсөтүлгөн эмес.\n\nКаржылоо схемасы ноябрда аныкталган. Министрлер Кабинетинин төрагасынын 18-ноябрдагы № 865-т тескемеси менен «Элдик Банкка» Улуттук инвестициялык фонд түзгөн долбоордук компанияны кредиттөө сунушталган. Банк EPC-келишимдин наркынын 70% кытай юанында жылдык 6% менен 10 жылга, 12 айлык жеңилдетилген мезгил менен каржылай алат. Кепилдик берүүчү катары фонд чыгат, станция ишке киргенден кийин анын мүлктүк комплекси күрөөгө өтөт. Мердигерди Улуттук инвестициялык фонд тандайт; тескеме сунуштама мүнөзүндө.\n\n2023-жылы Майлуу-Суудагы ГЭСтин курулуш наркы алдын ала $35,6 млн деп бааланган. CHMC 1980-жылы негизделген, өнөр жай жана энергетикалык объекттерди долбоорлойт, жабдуулар менен камсыз кылат жана курат. Кыргызстанда компания Лебединовка ГЭСин реконструкциялоонун башкы мердигери болуп саналат.",
+      "imageAlt": "Адылбек Касымалиев Бишкекте кытайлык CHMC корпорациясынын делегациясы менен жолугушууда",
+      "imageCaption": "Адылбек Касымалиевдин CHMC жетекчилиги менен жолугушуусу, 2026-жылдын 21-декабры"
+    },
+    "en": {
+      "title": "Kyrgyzstan to start building 26.4 MW Mailuu-Suu small hydropower plant in early 2027",
+      "summary": "Construction of a 26.4 MW small hydropower plant in Mailuu-Suu is scheduled to start in February–March 2027 and finish by the end of 2028. The project involves Kyrgyzstan's National Investment Fund and was discussed with China's CHMC on December 21.",
+      "body": "Kyrgyzstan's Chairman of the Cabinet of Ministers Adylbek Kasymaliev met on December 21 with Xiao Ping, chairman of the board of China National Heavy Machinery Corporation (CHMC), part of the SINOMACH group. The sides discussed several investment projects, including a small hydropower plant in the town of Mailuu-Suu in Jalal-Abad region, which is being developed with the participation of the National Investment Fund of Kyrgyzstan.\n\nAccording to the Cabinet, the plant will have a capacity of 26.4 MW and average annual output of about 109 million kWh. Construction is planned to begin in February–March 2027, with commissioning by the end of 2028. By the same date the project is expected to supply Mailuu-Suu residents with clean drinking water. Kasymaliev stressed the need for high-quality work and adherence to deadlines. The official statement did not disclose the project cost or CHMC's role in it.\n\nThe financing scheme was set in November. Under order No. 865-t of November 18 signed by the head of the Cabinet, Eldik Bank was recommended to lend to a project company set up by the National Investment Fund. The bank may finance 70% of the EPC contract value in Chinese yuan at 6% a year for 10 years with a 12-month grace period. The fund acts as guarantor, and after commissioning the plant's property complex is to be pledged as collateral. The contractor is selected by the National Investment Fund; the order is a recommendation.\n\nIn 2023, the cost of building the Mailuu-Suu plant was preliminarily estimated at $35.6 million. CHMC, founded in 1980, designs, supplies equipment for and builds industrial and energy facilities. In Kyrgyzstan the company is the general contractor for the reconstruction of the Lebedinovka hydropower plant.",
+      "imageAlt": "Adylbek Kasymaliev meets a delegation of China's CHMC corporation in Bishkek",
+      "imageCaption": "Adylbek Kasymaliev meets CHMC management, December 21, 2026"
+    },
+    "zh": {
+      "title": "吉尔吉斯斯坦26.4兆瓦迈卢苏小水电站将于2027年初开工",
+      "summary": "迈卢苏26.4兆瓦小水电站计划于2027年2月至3月开工，2028年底前建成。该项目由吉尔吉斯斯坦国家投资基金参与实施，12月21日与中国重型机械有限公司（CHMC）进行了讨论。",
+      "body": "12月21日，吉尔吉斯斯坦内阁主席阿德尔别克·卡瑟马利耶夫会见了国机集团（SINOMACH）旗下中国重型机械有限公司（CHMC）董事长肖平。双方讨论了多个投资项目，其中包括在贾拉拉巴德州迈卢苏市建设的小水电站，该项目由吉尔吉斯斯坦国家投资基金参与实施。\n\n据内阁消息，电站装机容量为26.4兆瓦，年均发电量约1.09亿千瓦时。计划于2027年2月至3月开工，2028年底前投入运营。项目还应在同一期限内为迈卢苏居民提供清洁饮用水。卡瑟马利耶夫强调，必须确保工程质量并遵守工期。官方通报未披露项目造价及CHMC在项目中的角色。\n\n融资方案已于11月确定。根据内阁主席11月18日签署的第865-t号指令，建议Eldik银行向国家投资基金设立的项目公司提供贷款。该银行可以人民币为EPC合同金额的70%提供融资，年利率6%，期限10年，宽限期12个月。基金担任担保人，电站投运后其资产将作为抵押。承包商由国家投资基金选定；该指令属建议性质。\n\n2023年，迈卢苏水电站的建设成本初步估算为3560万美元。CHMC成立于1980年，从事工业和能源设施的设计、设备供应和建设。在吉尔吉斯斯坦，该公司是列别季诺夫卡水电站改造项目的总承包商。",
+      "imageAlt": "阿德尔别克·卡瑟马利耶夫在比什凯克会见中国重型机械有限公司代表团",
+      "imageCaption": "阿德尔别克·卡瑟马利耶夫会见CHMC管理层，2026年12月21日"
+    },
+    "tr": {
+      "title": "Kırgızistan'da 26,4 MW'lık Mailuu-Suu küçük HES'inin inşaatı 2027 başında başlıyor",
+      "summary": "Mailuu-Suu'da 26,4 MW kapasiteli küçük hidroelektrik santralinin inşaatına Şubat–Mart 2027'de başlanması ve 2028 sonuna kadar tamamlanması planlanıyor. Ulusal Yatırım Fonu'nun katılımıyla yürütülen proje, 21 Aralık'ta Çinli CHMC ile görüşüldü.",
+      "body": "Kırgızistan Bakanlar Kurulu Başkanı Adılbek Kasımaliyev, 21 Aralık'ta SINOMACH grubuna bağlı China National Heavy Machinery Corporation (CHMC) Yönetim Kurulu Başkanı Xiao Ping ile görüştü. Taraflar, aralarında Celalabad bölgesindeki Mailuu-Suu kentinde Kırgızistan Ulusal Yatırım Fonu'nun katılımıyla yürütülen küçük hidroelektrik santrali projesinin de bulunduğu çeşitli yatırım projelerini ele aldı.\n\nBakanlar Kurulu'nun verilerine göre santralin kurulu gücü 26,4 MW, yıllık ortalama üretimi yaklaşık 109 milyon kWh olacak. İnşaatın Şubat–Mart 2027'de başlaması, santralin 2028 sonuna kadar işletmeye alınması planlanıyor. Proje aynı tarihe kadar Mailuu-Suu sakinlerine temiz içme suyu sağlayacak. Kasımaliyev, işlerin yüksek kalitede yapılması ve sürelere uyulması gerektiğini vurguladı. Resmi açıklamada projenin maliyeti ve CHMC'nin projedeki rolü belirtilmedi.\n\nFinansman yapısı kasım ayında belirlendi. Bakanlar Kurulu Başkanı'nın 18 Kasım tarihli 865-t sayılı kararıyla Eldik Bank'a, Ulusal Yatırım Fonu'nun kurduğu proje şirketine kredi vermesi tavsiye edildi. Banka, EPC sözleşme bedelinin yüzde 70'ini Çin yuanı cinsinden yıllık yüzde 6 faizle, 12 ay ödemesiz dönemli 10 yıl vadeyle finanse edebilecek. Fon garantör olacak, santral devreye girdikten sonra mülk kompleksi teminat olarak rehnedilecek. Yükleniciyi Ulusal Yatırım Fonu seçecek; karar tavsiye niteliğinde.\n\n2023'te Mailuu-Suu HES'inin inşaat maliyeti ön tahminle 35,6 milyon dolar olarak hesaplanmıştı. 1980'de kurulan CHMC, sanayi ve enerji tesislerinin tasarımı, ekipman tedariki ve inşaatı alanında faaliyet gösteriyor. Şirket, Kırgızistan'da Lebedinovka HES'inin yenilenmesi projesinin ana yüklenicisi.",
+      "imageAlt": "Adılbek Kasımaliyev, Bişkek'te Çinli CHMC şirketinin heyetiyle görüşüyor",
+      "imageCaption": "Adılbek Kasımaliyev ile CHMC yönetimi arasındaki görüşme, 21 Aralık 2026"
+    },
+    "ar": {
+      "title": "قيرغيزستان تبدأ مطلع 2027 بناء محطة مايلوو-سو الكهرومائية الصغيرة بقدرة 26.4 ميغاواط",
+      "summary": "من المقرر أن يبدأ بناء محطة كهرومائية صغيرة بقدرة 26.4 ميغاواط في مايلوو-سو في فبراير–مارس 2027 وأن يكتمل بحلول نهاية 2028. ويُنفَّذ المشروع بمشاركة صندوق الاستثمار الوطني، وجرت مناقشته في 21 ديسمبر مع شركة CHMC الصينية.",
+      "body": "التقى رئيس مجلس الوزراء في قيرغيزستان أديلبيك قاسمالييف في 21 ديسمبر شياو بينغ، رئيس مجلس إدارة الشركة الصينية China National Heavy Machinery Corporation (CHMC) التابعة لمجموعة SINOMACH. وناقش الجانبان عددا من المشاريع الاستثمارية، من بينها بناء محطة كهرومائية صغيرة في مدينة مايلوو-سو بمقاطعة جلال آباد، يجري تنفيذها بمشاركة صندوق الاستثمار الوطني في قيرغيزستان.\n\nووفقا لمجلس الوزراء، ستبلغ قدرة المحطة 26.4 ميغاواط، ومتوسط إنتاجها السنوي نحو 109 ملايين كيلوواط ساعة. ومن المخطط أن يبدأ البناء في فبراير–مارس 2027، وأن تدخل المحطة الخدمة بحلول نهاية 2028. وبحلول الموعد نفسه يُفترض أن يوفر المشروع مياه شرب نظيفة لسكان مايلوو-سو. وشدد قاسمالييف على ضرورة الالتزام بجودة الأعمال والمواعيد المحددة. ولم يذكر البيان الرسمي تكلفة المشروع ولا دور CHMC فيه.\n\nوقد تحدد مخطط التمويل في نوفمبر. فبموجب الأمر رقم 865-t الصادر عن رئيس مجلس الوزراء في 18 نوفمبر، أوصي بنك Eldik Bank بإقراض شركة المشروع التي أسسها صندوق الاستثمار الوطني. ويمكن للبنك تمويل 70% من قيمة عقد الهندسة والمشتريات والبناء (EPC) باليوان الصيني بفائدة 6% سنويا لمدة 10 سنوات مع فترة سماح مدتها 12 شهرا. ويتولى الصندوق دور الضامن، وبعد تشغيل المحطة يُرهن مجمعها العقاري ضمانا للقرض. ويختار صندوق الاستثمار الوطني المقاول، والأمر ذو طابع توصيتي.\n\nفي عام 2023 قُدّرت تكلفة بناء محطة مايلوو-سو مبدئيا بنحو 35.6 مليون دولار. وتعمل CHMC، التي تأسست عام 1980، في تصميم المنشآت الصناعية ومنشآت الطاقة وتوريد معداتها وبنائها، وهي في قيرغيزستان المقاول العام لإعادة تأهيل محطة ليبيدينوفكا الكهرومائية.",
+      "imageAlt": "أديلبيك قاسمالييف يلتقي وفد شركة CHMC الصينية في بيشكيك",
+      "imageCaption": "لقاء أديلبيك قاسمالييف مع إدارة CHMC، 21 ديسمبر 2026"
+    }
+  }
+}
