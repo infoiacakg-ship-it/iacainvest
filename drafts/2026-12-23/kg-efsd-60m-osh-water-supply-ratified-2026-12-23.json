@@ -1,0 +1,78 @@
+{
+ "newsKey": "kg-efsd-60m-osh-water-supply-ratified-2026-12-23",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/potok-grantov-i-kreditov/2026/12/22/kyrgyzstan-ratifitsiroval-soglashenie-s-efsr-o-kredite-na-60-mln/"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/zhk-odobril-kredit-na-dollar60-millionov-dlya-uluchsheniya-vodosnabzheniya-v-oshskoj-oblasti"
+  },
+  {
+   "name": "ЕФСР",
+   "url": "https://efsd.org/en/news/1928"
+  },
+  {
+   "name": "Кабар",
+   "url": "https://en.kabar.kg/news/efsd-to-allocate-60-million-for-water-supply-project-in-osh-oblast/"
+  }
+ ],
+ "relatedProjects": [
+  "IACA-059"
+ ],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-23/kg-efsd-osh-water-project-kabar.jpg",
+   "credit": "Кабар",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://en.kabar.kg/news/efsd-to-allocate-60-million-for-water-supply-project-in-osh-oblast/",
+   "illustrative": true
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Кыргызстан ратифицировал кредит ЕФСР на $60 млн для водоснабжения 32 сел Ошской области",
+   "summary": "Президент Садыр Жапаров подписал закон о ратификации соглашения с ЕФСР о кредите $60 млн на 20 лет под 1% годовых. Средства направят на водоснабжение и санитарию в 32 селах Кара-Суйского и Узгенского районов; общая стоимость проекта — $66,7 млн.",
+   "body": "Президент Кыргызстана Садыр Жапаров 18 декабря подписал закон о ратификации соглашения с Евразийским фондом стабилизации и развития (ЕФСР) о финансировании проекта по улучшению водоснабжения и санитарии в сельских населенных пунктах Ошской области. Фонд предоставит кредит $60 млн сроком на 20 лет, включая восьмилетний льготный период, под 1% годовых.\n\nОбщая стоимость проекта — $66,7 млн. Вклад Кыргызстана составит $6,7 млн за счет налогов и обязательных платежей. Работы охватят 26 сел Кара-Суйского и 6 сел Узгенского районов. Согласно закону, предусмотрены реконструкция около 600 км водопроводов, строительство или восстановление санитарных объектов в 114 социальных учреждениях, закупка спецтехники, лабораторного и IT-оборудования, а также поддержка организаций, которые будут обслуживать водопроводы. Исполнителем назначен департамент развития питьевого водоснабжения и водоотведения при Министерстве водных ресурсов, сельского хозяйства и перерабатывающей промышленности. По оценке ЕФСР, водоснабжение улучшится для более чем 150 тыс. жителей региона.\n\nСоглашение подписано 16 июля в Бишкеке, Жогорку Кенеш одобрил его в третьем чтении 3 декабря. Закон вступает в силу через 10 дней после официального опубликования, после чего Министерство финансов должно уведомить фонд о выполнении внутригосударственных процедур. Проект рассчитан на пять лет с момента вступления соглашения в силу.\n\nПо данным ЕФСР, доступ к качественной питьевой воде в Ошской области, одном из самых густонаселенных регионов страны, составляет около 65%, а жители сел проекта пользуются устаревшими системами 1950–1980-х годов или небезопасными источниками. В ходе стартовой миссии представители фонда обсудили запуск проекта с заместителем министра финансов Нурбеком Акжоловым и провели для группы реализации обучение по закупочным процедурам и требованиям к финансовому управлению ЕФСР.\n\nЭто не первый внешний заем на сельское водоснабжение в 2026 году: в феврале Жапаров утвердил кредит Фонда ОПЕК на $20 млн для 126 сел Ошской, Чуйской и Иссык-Кульской областей.",
+   "imageAlt": "Представители Евразийского фонда стабилизации и развития на обсуждении проекта водоснабжения Ошской области",
+   "imageCaption": "Представители ЕФСР на обсуждении проекта водоснабжения сел Ошской области, июнь 2026 года"
+  },
+  "ky": {
+   "title": "Кыргызстан Ош облусунун 32 айылын суу менен камсыздоо үчүн ЕТӨФтүн $60 млн кредитин ратификациялады",
+   "summary": "Президент Садыр Жапаров ЕТӨФ менен 20 жылга жылдык 1% менен $60 млн кредит тууралуу келишимди ратификациялоо жөнүндө мыйзамга кол койду. Каражат Кара-Суу жана Өзгөн райондорунун 32 айылында суу менен камсыздоого жана санитарияга багытталат; долбоордун жалпы наркы — $66,7 млн.",
+   "body": "Кыргызстандын президенти Садыр Жапаров 18-декабрда Евразиялык туруктуулук жана өнүгүү фонду (ЕТӨФ) менен Ош облусунун айылдык калктуу конуштарында суу менен камсыздоону жана санитарияны жакшыртуу долбоорун каржылоо жөнүндө келишимди ратификациялоо тууралуу мыйзамга кол койду. Фонд 20 жылга, анын ичинде сегиз жылдык жеңилдетилген мөөнөт менен, жылдык 1% менен $60 млн кредит берет.\n\nДолбоордун жалпы наркы — $66,7 млн. Кыргызстандын салымы салыктар жана милдеттүү төлөмдөр эсебинен $6,7 млн түзөт. Иштер Кара-Суу районунун 26 жана Өзгөн районунун 6 айылын камтыйт. Мыйзамга ылайык, болжол менен 600 км суу түтүктөрүн реконструкциялоо, 114 социалдык мекемеде санитардык объекттерди куруу же калыбына келтирүү, атайын техника, лабораториялык жана IT-жабдууларды сатып алуу, ошондой эле суу түтүктөрүн тейлей турган уюмдарды колдоо каралган. Аткаруучу болуп Суу ресурстары, айыл чарба жана кайра иштетүү өнөр жайы министрлигине караштуу ичүүчү суу менен камсыздоону жана суу бурууну өнүктүрүү департаменти дайындалды. ЕТӨФтүн баалоосу боюнча, аймактын 150 миңден ашык тургунунун суу менен камсыздалышы жакшырат.\n\nКелишимге 16-июлда Бишкекте кол коюлган, Жогорку Кеңеш аны 3-декабрда үчүнчү окууда жактырган. Мыйзам расмий жарыяланган күндөн тартып 10 күндөн кийин күчүнө кирет, андан соң Финансы министрлиги фондго мамлекет ичиндеги жол-жоболор аткарылганы тууралуу кабарлашы керек. Долбоор келишим күчүнө кирген күндөн тартып беш жылга эсептелген.\n\nЕТӨФтүн маалыматы боюнча, өлкөнүн калк эң жыш жашаган аймактарынын бири болгон Ош облусунда сапаттуу ичүүчү сууга жетүү болжол менен 65% түзөт, ал эми долбоордогу айылдардын тургундары 1950–1980-жылдардагы эскирген системаларды же коопсуз эмес булактарды пайдаланышат. Баштапкы миссиянын жүрүшүндө фонддун өкүлдөрү долбоорду ишке киргизүүнү финансы министринин орун басары Нурбек Акжолов менен талкуулап, долбоорду ишке ашыруу тобуна ЕТӨФтүн сатып алуу жол-жоболору жана финансылык башкаруу талаптары боюнча окутуу өткөрүштү.\n\nБул 2026-жылы айылдарды суу менен камсыздоо үчүн алынган биринчи тышкы карыз эмес: февралда Жапаров Ош, Чүй жана Ысык-Көл облустарынын 126 айылы үчүн ОПЕК фондунун $20 млн кредитин бекиткен.",
+   "imageAlt": "Евразиялык туруктуулук жана өнүгүү фондунун өкүлдөрү Ош облусундагы суу долбоорун талкуулоодо",
+   "imageCaption": "ЕТӨФтүн өкүлдөрү Ош облусунун айылдарын суу менен камсыздоо долбоорун талкуулоодо, 2026-жылдын июну"
+  },
+  "en": {
+   "title": "Kyrgyzstan ratifies $60 million EFSD loan for water supply in 32 Osh region villages",
+   "summary": "President Sadyr Japarov signed a law ratifying an agreement with the EFSD on a $60 million loan for 20 years at 1% a year. The funds will go to water supply and sanitation in 32 villages of Kara-Suu and Uzgen districts; the total project cost is $66.7 million.",
+   "body": "Kyrgyz President Sadyr Japarov on December 18 signed a law ratifying an agreement with the Eurasian Fund for Stabilization and Development (EFSD) to finance a project to improve water supply and sanitation in rural settlements of Osh region. The fund will provide a $60 million loan for 20 years, including an eight-year grace period, at 1% a year.\n\nThe total project cost is $66.7 million. Kyrgyzstan's contribution of $6.7 million will come in the form of taxes and mandatory payments. The works will cover 26 villages in Kara-Suu district and 6 in Uzgen district. Under the law, the project provides for the reconstruction of about 600 km of water pipelines, construction or restoration of sanitation facilities in 114 social institutions, purchase of special vehicles, laboratory and IT equipment, and support for the organisations that will operate the pipelines. The implementing agency is the department for drinking water supply and sanitation development under the Ministry of Water Resources, Agriculture and Processing Industry. According to the EFSD, water supply will improve for more than 150,000 residents of the region.\n\nThe agreement was signed on July 16 in Bishkek, and the Jogorku Kenesh approved it in the third reading on December 3. The law takes effect 10 days after official publication, after which the Ministry of Finance is to notify the fund that domestic procedures are complete. The project is designed for five years from the agreement's entry into force.\n\nAccording to the EFSD, access to quality drinking water in Osh region, one of the most densely populated in the country, stands at about 65%, and residents of the project villages rely on outdated systems built in the 1950s–1980s or on unsafe sources. During an inception mission, fund officials discussed the project launch with Deputy Finance Minister Nurbek Akzholov and trained the project implementation unit in EFSD procurement procedures and financial management requirements.\n\nThis is not the first foreign loan for rural water supply in 2026: in February Japarov approved a $20 million OPEC Fund loan for 126 villages in Osh, Chui and Issyk-Kul regions.",
+   "imageAlt": "Representatives of the Eurasian Fund for Stabilization and Development discuss the Osh region water project",
+   "imageCaption": "EFSD representatives discuss the Osh region rural water supply project, June 2026"
+  },
+  "zh": {
+   "title": "吉尔吉斯斯坦批准欧亚稳定与发展基金6000万美元贷款，用于奥什州32个村庄供水",
+   "summary": "萨德尔·扎帕罗夫总统签署法律，批准与欧亚稳定与发展基金签订的6000万美元贷款协议，期限20年，年利率1%。资金将用于卡拉苏区和乌兹根区32个村庄的供水和卫生设施，项目总投资6670万美元。",
+   "body": "12月18日，吉尔吉斯斯坦总统萨德尔·扎帕罗夫签署法律，批准与欧亚稳定与发展基金（EFSD）关于资助奥什州农村居民点供水和卫生改善项目的协议。该基金将提供6000万美元贷款，期限20年，含8年宽限期，年利率1%。\n\n项目总投资6670万美元，其中吉尔吉斯斯坦以税收和强制性缴费形式出资670万美元。工程覆盖卡拉苏区26个村庄和乌兹根区6个村庄。根据该法律，项目包括改造约600公里供水管道，在114个社会机构新建或修复卫生设施，采购专用车辆、实验室和信息技术设备，并支持未来负责管道运营的机构。项目执行单位为水资源、农业和加工工业部下属的饮用水供应和排水发展局。据欧亚稳定与发展基金估计，该地区逾15万居民的供水条件将得到改善。\n\n该协议于7月16日在比什凯克签署，议会于12月3日三读通过。法律自正式公布之日起10天后生效，此后财政部须通知基金已完成国内程序。项目实施期为协议生效后五年。\n\n据欧亚稳定与发展基金介绍，奥什州是该国人口最稠密的地区之一，优质饮用水普及率约为65%，项目所涉村庄的居民仍在使用1950至1980年代建造的老旧供水系统或不安全水源。在启动考察期间，基金代表与财政部副部长努尔别克·阿克若洛夫讨论了项目启动事宜，并为项目执行团队提供了基金采购程序和财务管理要求方面的培训。\n\n这并非2026年第一笔用于农村供水的外部贷款：今年2月，扎帕罗夫批准了欧佩克基金为奥什州、楚河州和伊塞克湖州126个村庄提供的2000万美元贷款。",
+   "imageAlt": "欧亚稳定与发展基金代表讨论奥什州供水项目",
+   "imageCaption": "欧亚稳定与发展基金代表讨论奥什州农村供水项目，2026年6月"
+  },
+  "tr": {
+   "title": "Kırgızistan, Oş bölgesindeki 32 köyün su temini için EFSD'nin 60 milyon dolarlık kredisini onayladı",
+   "summary": "Cumhurbaşkanı Sadır Caparov, EFSD ile yıllık yüzde 1 faizli, 20 yıl vadeli 60 milyon dolarlık kredi anlaşmasını onaylayan yasayı imzaladı. Kaynak, Kara-Suu ve Özgen ilçelerindeki 32 köyde su temini ve sanitasyona yönlendirilecek; projenin toplam maliyeti 66,7 milyon dolar.",
+   "body": "Kırgızistan Cumhurbaşkanı Sadır Caparov, 18 Aralık'ta Avrasya İstikrar ve Kalkınma Fonu (EFSD) ile Oş bölgesindeki kırsal yerleşimlerde su temini ve sanitasyonun iyileştirilmesi projesinin finansmanına ilişkin anlaşmayı onaylayan yasayı imzaladı. Fon, sekiz yıl ödemesiz dönem dahil 20 yıl vadeli ve yıllık yüzde 1 faizli 60 milyon dolarlık kredi sağlayacak.\n\nProjenin toplam maliyeti 66,7 milyon dolar. Kırgızistan'ın 6,7 milyon dolarlık katkısı vergi ve zorunlu ödemeler yoluyla sağlanacak. Çalışmalar Kara-Suu ilçesindeki 26 ve Özgen ilçesindeki 6 köyü kapsayacak. Yasaya göre yaklaşık 600 km su şebekesinin yenilenmesi, 114 sosyal kurumda sıhhi tesislerin inşası veya onarımı, özel araç, laboratuvar ve bilişim ekipmanı alımı ile şebekeleri işletecek kuruluşlara destek öngörülüyor. Uygulayıcı kurum olarak Su Kaynakları, Tarım ve İşleme Sanayii Bakanlığı'na bağlı İçme Suyu Temini ve Atık Su Geliştirme Dairesi belirlendi. EFSD'nin tahminine göre bölgede 150 binden fazla kişinin su temini iyileşecek.\n\nAnlaşma 16 Temmuz'da Bişkek'te imzalanmış, Jogorku Keneş anlaşmayı 3 Aralık'ta üçüncü okumada kabul etmişti. Yasa resmi yayımından 10 gün sonra yürürlüğe giriyor; ardından Maliye Bakanlığı fona iç prosedürlerin tamamlandığını bildirecek. Proje, anlaşmanın yürürlüğe girmesinden itibaren beş yıl sürecek.\n\nEFSD verilerine göre ülkenin en yoğun nüfuslu bölgelerinden Oş'ta kaliteli içme suyuna erişim yaklaşık yüzde 65 düzeyinde; proje köylerinin sakinleri 1950–1980'lerde kurulan eskimiş sistemleri veya güvenli olmayan kaynakları kullanıyor. Başlangıç misyonu sırasında fon temsilcileri projenin başlatılmasını Maliye Bakan Yardımcısı Nurbek Akcolov ile görüştü ve proje uygulama birimine EFSD satın alma prosedürleri ve finansal yönetim gereklilikleri konusunda eğitim verdi.\n\nBu, 2026'da kırsal su temini için alınan ilk dış kredi değil: Caparov şubatta Oş, Çüy ve Issık-Göl bölgelerindeki 126 köy için OPEC Fonu'nun 20 milyon dolarlık kredisini onaylamıştı.",
+   "imageAlt": "Avrasya İstikrar ve Kalkınma Fonu temsilcileri Oş bölgesi su projesini görüşüyor",
+   "imageCaption": "EFSD temsilcileri Oş bölgesi kırsal su temini projesini görüşüyor, Haziran 2026"
+  },
+  "ar": {
+   "title": "قيرغيزستان تصادق على قرض بقيمة 60 مليون دولار من الصندوق الأوراسي لإمداد 32 قرية في أوش بالمياه",
+   "summary": "وقّع الرئيس صادر جاباروف قانون المصادقة على اتفاقية قرض بقيمة 60 مليون دولار من الصندوق الأوراسي للاستقرار والتنمية لمدة 20 عاما بفائدة 1% سنويا. وستُوجَّه الأموال إلى إمدادات المياه والصرف الصحي في 32 قرية بمنطقتي كارا-سو وأوزغن، بتكلفة إجمالية للمشروع تبلغ 66.7 مليون دولار.",
+   "body": "وقّع رئيس قيرغيزستان صادر جاباروف في 18 ديسمبر قانون المصادقة على اتفاقية مع الصندوق الأوراسي للاستقرار والتنمية لتمويل مشروع تحسين إمدادات المياه والصرف الصحي في التجمعات الريفية بمقاطعة أوش. وسيقدم الصندوق قرضا بقيمة 60 مليون دولار لمدة 20 عاما، تشمل فترة سماح مدتها ثماني سنوات، بفائدة 1% سنويا.\n\nتبلغ التكلفة الإجمالية للمشروع 66.7 مليون دولار، وتسهم قيرغيزستان بمبلغ 6.7 مليون دولار في شكل ضرائب ومدفوعات إلزامية. وتشمل الأعمال 26 قرية في منطقة كارا-سو و6 قرى في منطقة أوزغن. ووفقا للقانون، يتضمن المشروع إعادة تأهيل نحو 600 كيلومتر من شبكات المياه، وبناء أو ترميم مرافق صحية في 114 مؤسسة اجتماعية، وشراء معدات خاصة ومعدات مختبرية وتقنية، ودعم الجهات التي ستتولى تشغيل الشبكات. وعُيّنت إدارة تطوير إمدادات مياه الشرب والصرف الصحي التابعة لوزارة الموارد المائية والزراعة والصناعات التحويلية جهةً منفذة. وبحسب تقديرات الصندوق، ستتحسن إمدادات المياه لأكثر من 150 ألف نسمة في المنطقة.\n\nوُقّعت الاتفاقية في 16 يوليو في بيشكيك، ووافق عليها البرلمان (جوغوركو كينيش) بالقراءة الثالثة في 3 ديسمبر. ويدخل القانون حيز التنفيذ بعد 10 أيام من نشره رسميا، وبعدها تُخطر وزارة المالية الصندوق باستكمال الإجراءات الداخلية. ومدة المشروع خمس سنوات من تاريخ دخول الاتفاقية حيز التنفيذ.\n\nووفقا للصندوق، تبلغ نسبة الوصول إلى مياه الشرب الجيدة في مقاطعة أوش، وهي من أكثر مناطق البلاد كثافة سكانية، نحو 65%، ويعتمد سكان قرى المشروع على شبكات قديمة أُنشئت بين خمسينيات وثمانينيات القرن الماضي أو على مصادر غير آمنة. وخلال بعثة الانطلاق، ناقش ممثلو الصندوق بدء المشروع مع نائب وزير المالية نوربيك أكجولوف، ونظموا تدريبا لوحدة تنفيذ المشروع على إجراءات المشتريات ومتطلبات الإدارة المالية الخاصة بالصندوق.\n\nوليس هذا أول قرض خارجي لإمدادات المياه الريفية في 2026، إذ وافق جاباروف في فبراير على قرض بقيمة 20 مليون دولار من صندوق أوبك لصالح 126 قرية في مقاطعات أوش وتشوي وإيسيك-كول.",
+   "imageAlt": "ممثلو الصندوق الأوراسي للاستقرار والتنمية يناقشون مشروع المياه في مقاطعة أوش",
+   "imageCaption": "ممثلو الصندوق الأوراسي يناقشون مشروع إمدادات المياه الريفية في أوش، يونيو 2026"
+  }
+ }
+}
