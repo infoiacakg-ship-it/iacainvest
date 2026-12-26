@@ -1,0 +1,82 @@
+{
+ "newsKey": "kg-kambarata-2-spillway-efsd-50m-law-2026-12-26",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/vlast/2026/12/25/zhaparov-podpisal-zakony-ob-agroproektakh-eaes-i-kredite-na-50-mln-dlia-kambar-atinskoi-ges-2/"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/potok-grantov-i-kreditov/2026/12/03/komitet-zhk-odobril-zakonoproekty-o-privlechenii-131-mln-na-energetiku-vodosnabzhenie-i-zhivotnovodstvo/"
+  },
+  {
+   "name": "ЕФСР",
+   "url": "https://efsd.org/en/projects/138"
+  },
+  {
+   "name": "Евразийская экономическая комиссия",
+   "url": "https://eec.eaeunion.org/news/vysshiy-sovet-rasshiril-na-apk-mekhanizm-finansovogo-sodeystviya-pri-realizatsii-kooperatsionnykh-pr/"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/enierghietika/2026/04/22/kambar-atinskaia-ges-2-udvoit-moshchnost-do-240-mvt-k-2029-godu/"
+  }
+ ],
+ "relatedProjects": [
+  "IACA-165"
+ ],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-26/kg-kambarata-2-headworks-economist.jpg",
+   "credit": "Economist.kg",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://economist.kg/enierghietika/2026/02/18/vtoroi-ghidroaghrieghat-kambar-atinskoi-ges-2-stroika-pierieshla-v-aktivnuiu-fazu/",
+   "illustrative": true
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Жапаров подписал закон о кредите ЕФСР на $50 млн для водосброса Камбар-Атинской ГЭС-2",
+   "summary": "Президент Кыргызстана ратифицировал соглашение с ЕФСР о кредите $50 млн на 20 лет под 1% годовых на строительство поверхностного водосброса Камбар-Атинской ГЭС-2. Подписан и протокол о субсидировании агропромышленных кооперационных проектов ЕАЭС.",
+   "body": "Президент Кыргызстана Садыр Жапаров подписал закон № 174 о ратификации соглашения с Евразийским фондом стабилизации и развития (ЕФСР) об инвестиционном кредите на строительство поверхностного водосброса Камбар-Атинской ГЭС-2, сообщил 25 декабря Economist.kg. Кредит в $50 млн предоставляется на срок до 20 лет, включая льготный период до пяти лет, под 1% годовых.\n\nСоглашение стороны подписали в Бишкеке 16 июля 2026 года, профильный комитет Жогорку Кенеша одобрил законопроект 3 декабря. Дополнительный водосброс должен увеличить пропускную способность гидротехнических сооружений и снизить риск аварий во время паводков. Проект планируется реализовать в 2026–2029 годах. По данным ЕФСР, помимо строительных работ он включает дополнительные инженерно-геологические изыскания и направлен на повышение надежности электроснабжения и эффективности использования гидропотенциала реки Нарын. Закон вступает в силу через 10 дней после официального опубликования, после чего МИД и Минфин уведомят стороны о завершении внутригосударственных процедур.\n\nКамбар-Атинская ГЭС-2 работает с одним гидроагрегатом мощностью 120 МВт. По данным Минэнерго, после ввода второго агрегата, намеченного на начало 2029 года, мощность станции удвоится до 240 МВт. В декабре парламент также одобрил другой кредит ЕФСР — $60 млн на водоснабжение 32 сел Ошской области также под 1% годовых.\n\nОдновременно президент подписал закон № 173 о ратификации протокола о внесении изменений в Договор о ЕАЭС, подписанного в Астане 29 мая 2026 года. Документ вводит финансовое содействие совместным кооперационным проектам стран союза в агропромышленном комплексе в форме субсидирования процентных ставок по кредитам. Субсидия может покрывать до 100% ключевой ставки в валюте кредита, но не более 350 млн российских рублей на один проект в год. В проекте должны участвовать компании минимум из трех государств ЕАЭС; поддержка распространяется на совместное производство, поставки оборудования и материалов, инженерные и строительные услуги и сельскохозяйственные проекты.\n\nПо данным Евразийской экономической комиссии, аналогичный механизм действует для промышленной кооперации с 2024 года. Документы по агропромышленному комплексу вступят в силу после ратификации протокола всеми государствами — членами союза.",
+   "imageAlt": "Плотина Камбар-Атинской ГЭС-2 на реке Нарын с козловым краном и водохранилищем",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Жапаров Камбар-Ата ГЭС-2нин суу ыргыткычына ЕТӨФтүн $50 млн насыясы боюнча мыйзамга кол койду",
+   "summary": "Кыргызстандын президенти Камбар-Ата ГЭС-2нин үстүңкү суу ыргыткычын курууга ЕТӨФтөн 20 жылга жылдык 1% менен $50 млн насыя алуу боюнча келишимди ратификациялады. ЕАЭБдин агроөнөр жай кооперациялык долбоорлорун субсидиялоо тууралуу протоколго да кол коюлду.",
+   "body": "Кыргызстандын президенти Садыр Жапаров Евразиялык турукташтыруу жана өнүктүрүү фонду (ЕТӨФ) менен Камбар-Ата ГЭС-2нин үстүңкү суу ыргыткычын курууга инвестициялык насыя тууралуу келишимди ратификациялоо жөнүндө № 174 мыйзамга кол койду, деп кабарлады 25-декабрда Economist.kg. $50 млн өлчөмүндөгү насыя жеңилдетилген беш жылга чейинки мөөнөттү кошо алганда 20 жылга чейин жылдык 1% менен берилет.\n\nКелишимге тараптар 2026-жылдын 16-июлунда Бишкекте кол коюшкан, Жогорку Кеңештин тармактык комитети мыйзам долбоорун 3-декабрда жактырган. Кошумча суу ыргыткыч гидротехникалык курулмалардын өткөрүү жөндөмдүүлүгүн жогорулатып, суу ташкындары учурунда кырсыктардын коркунучун азайтышы керек. Долбоорду 2026–2029-жылдары ишке ашыруу пландалууда. ЕТӨФтүн маалыматы боюнча, курулуш иштеринен тышкары ал кошумча инженердик-геологиялык изилдөөлөрдү камтыйт жана электр менен жабдуунун ишенимдүүлүгүн жана Нарын дарыясынын гидропотенциалын пайдалануунун натыйжалуулугун жогорулатууга багытталган. Мыйзам расмий жарыяланган күндөн тартып 10 күндөн кийин күчүнө кирет, андан соң ТИМ жана Финансы министрлиги тараптарга мамлекеттик ички жол-жоболор аяктагандыгы тууралуу кабарлайт.\n\nКамбар-Ата ГЭС-2 кубаттуулугу 120 МВт болгон бир гидроагрегат менен иштейт. Энергетика министрлигинин маалыматы боюнча, 2029-жылдын башына пландалган экинчи агрегат ишке киргенден кийин станциянын кубаттуулугу эки эсеге, 240 МВтка чейин көбөйөт. Декабрда парламент ЕТӨФтүн дагы бир насыясын — Ош облусунун 32 айылын суу менен камсыз кылууга $60 млн да жылдык 1% чен менен жактырган.\n\nОшол эле учурда президент 2026-жылдын 29-майында Астанада кол коюлган ЕАЭБ жөнүндө Келишимге өзгөртүүлөрдү киргизүү тууралуу протоколду ратификациялоо жөнүндө № 173 мыйзамга кол койду. Документ биримдик өлкөлөрүнүн агроөнөр жай комплексиндеги биргелешкен кооперациялык долбоорлоруна насыялар боюнча пайыздык чендерди субсидиялоо түрүндө каржылык көмөк көрсөтүүнү киргизет. Субсидия насыянын валютасындагы негизги ченин 100%ке чейин жабышы мүмкүн, бирок бир долбоорго жылына 350 млн орус рублинен ашпайт. Долбоорго ЕАЭБдин кеминде үч мамлекетинен компаниялар катышышы керек; колдоо биргелешкен өндүрүшкө, жабдууларды жана материалдарды жеткирүүгө, инженердик жана курулуш кызматтарына жана айыл чарба долбоорлоруна жайылтылат.\n\nЕвразиялык экономикалык комиссиянын маалыматы боюнча, ушундай механизм өнөр жай кооперациясы үчүн 2024-жылдан бери иштейт. Агроөнөр жай комплекси боюнча документтер протоколду биримдиктин бардык мүчө мамлекеттери ратификациялагандан кийин күчүнө кирет.",
+   "imageAlt": "Нарын дарыясындагы Камбар-Ата ГЭС-2нин плотинасы, порталдык кран жана суу сактагыч",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Japarov signs law on $50m EFSD loan for Kambar-Ata HPP-2 spillway",
+   "summary": "Kyrgyzstan's president has ratified an agreement with the EFSD on a $50 million, 20-year loan at 1% a year to build a surface spillway at Kambar-Ata HPP-2. A protocol on subsidising EAEU agro-industrial cooperation projects was also signed.",
+   "body": "Kyrgyz President Sadyr Japarov has signed Law No. 174 ratifying an agreement with the Eurasian Fund for Stabilization and Development (EFSD) on an investment loan to build a surface spillway at the Kambar-Ata HPP-2 hydropower plant, Economist.kg reported on 25 December. The $50 million loan is provided for up to 20 years, including a grace period of up to five years, at 1% a year.\n\nThe parties signed the agreement in Bishkek on 16 July 2026, and the relevant committee of the Jogorku Kenesh approved the bill on 3 December. The additional spillway is intended to increase the discharge capacity of the hydraulic structures and reduce the risk of accidents during floods. The project is scheduled for 2026–2029. According to the EFSD, in addition to construction it includes further engineering and geological surveys and aims to improve the reliability of power supply and the efficiency of using the hydropower potential of the Naryn River. The law enters into force 10 days after official publication, after which the foreign and finance ministries will notify the parties that domestic procedures are complete.\n\nKambar-Ata HPP-2 operates one 120 MW unit. According to the Ministry of Energy, the commissioning of a second unit, scheduled for early 2029, will double the plant's capacity to 240 MW. In December parliament also approved another EFSD loan — $60 million for water supply to 32 villages in Osh Region, likewise at 1% a year.\n\nAt the same time, the president signed Law No. 173 ratifying a protocol amending the EAEU Treaty, signed in Astana on 29 May 2026. The document introduces financial support for joint cooperation projects of member states in the agro-industrial sector in the form of interest rate subsidies on loans. The subsidy may cover up to 100% of the key rate in the loan currency, capped at 350 million Russian roubles per project per year. Companies from at least three EAEU states must take part; support covers joint production, supply of equipment and materials, engineering and construction services, and agricultural projects.\n\nAccording to the Eurasian Economic Commission, a similar mechanism has been in place for industrial cooperation since 2024. The agro-industrial documents will take effect after all member states ratify the protocol.",
+   "imageAlt": "Kambar-Ata HPP-2 dam on the Naryn River with a gantry crane and reservoir",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "扎帕罗夫签署欧亚稳定与发展基金5000万美元贷款法案，用于坎巴拉塔2号水电站溢洪道",
+   "summary": "吉尔吉斯斯坦总统批准与欧亚稳定与发展基金签署的协议，获得5000万美元、期限20年、年利率1%的贷款，用于建设坎巴拉塔2号水电站地表溢洪道。总统同时签署了关于补贴欧亚经济联盟农工合作项目的议定书。",
+   "body": "据Economist.kg 12月25日报道，吉尔吉斯斯坦总统萨德尔·扎帕罗夫签署第174号法律，批准与欧亚稳定与发展基金（EFSD）签署的关于建设坎巴拉塔2号水电站地表溢洪道投资贷款的协议。该笔贷款金额为5000万美元，期限最长20年，含最长5年宽限期，年利率1%。\n\n双方于2026年7月16日在比什凯克签署协议，议会相关委员会于12月3日批准了该法案。新增溢洪道旨在提高水工建筑物的泄流能力，降低汛期事故风险。项目计划于2026—2029年实施。据欧亚稳定与发展基金介绍，除施工外，项目还包括补充工程地质勘察，旨在提高供电可靠性和纳伦河水能资源利用效率。该法律自正式公布之日起10天后生效，之后外交部和财政部将通知各方国内程序已完成。\n\n坎巴拉塔2号水电站目前运行一台120兆瓦机组。据能源部介绍，第二台机组计划于2029年初投产，届时电站装机容量将翻番至240兆瓦。12月，议会还批准了欧亚稳定与发展基金的另一笔贷款——6000万美元，用于奥什州32个村庄供水，年利率同为1%。\n\n与此同时，总统签署第173号法律，批准2026年5月29日在阿斯塔纳签署的《欧亚经济联盟条约》修订议定书。该文件以贷款利率补贴的形式，为联盟成员国在农工综合体领域的联合合作项目提供资金支持。补贴最高可覆盖贷款货币基准利率的100%，但每个项目每年不超过3.5亿俄罗斯卢布。项目须有来自至少三个欧亚经济联盟成员国的企业参与；支持范围包括联合生产、设备和材料供应、工程和建筑服务以及农业项目。\n\n据欧亚经济委员会介绍，工业合作领域自2024年起已实行类似机制。农工综合体相关文件将在所有成员国批准议定书后生效。",
+   "imageAlt": "纳伦河上的坎巴拉塔2号水电站大坝、门式起重机和水库",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Caparov, Kambar-Ata HES-2 dolusavağı için AİSK'nin 50 milyon dolarlık kredisine onay verdi",
+   "summary": "Kırgızistan Cumhurbaşkanı, Kambar-Ata HES-2'de yüzey dolusavağı inşası için AİSK ile 20 yıl vadeli, yıllık %1 faizli 50 milyon dolarlık kredi anlaşmasını onayladı. AEB tarımsal-sanayi işbirliği projelerinin desteklenmesine ilişkin protokol de imzalandı.",
+   "body": "Kırgızistan Cumhurbaşkanı Sadır Caparov, Avrasya İstikrar ve Kalkınma Fonu (AİSK) ile Kambar-Ata HES-2'de yüzey dolusavağı inşası için yatırım kredisi anlaşmasının onaylanmasına ilişkin 174 sayılı kanunu imzaladı. Haberi 25 Aralık'ta Economist.kg duyurdu. 50 milyon dolarlık kredi, beş yıla kadar ödemesiz dönem dahil 20 yıla kadar vadeyle ve yıllık %1 faizle veriliyor.\n\nTaraflar anlaşmayı 16 Temmuz 2026'da Bişkek'te imzalamış, Jogorku Kenesh'in ilgili komisyonu tasarıyı 3 Aralık'ta onaylamıştı. Ek dolusavağın hidroteknik yapıların deşarj kapasitesini artırması ve taşkınlar sırasında kaza riskini azaltması bekleniyor. Projenin 2026–2029 yıllarında hayata geçirilmesi planlanıyor. AİSK'ye göre proje, inşaat çalışmalarının yanı sıra ek mühendislik-jeolojik etütleri de kapsıyor ve elektrik arzının güvenilirliğini ve Narın Nehri'nin hidroelektrik potansiyelinin kullanım verimliliğini artırmayı amaçlıyor. Kanun resmi olarak yayımlanmasından 10 gün sonra yürürlüğe girecek; ardından Dışişleri ve Maliye bakanlıkları iç prosedürlerin tamamlandığını taraflara bildirecek.\n\nKambar-Ata HES-2, 120 MW gücünde tek bir türbin-jeneratör ünitesiyle çalışıyor. Enerji Bakanlığı'na göre 2029 başında devreye alınması planlanan ikinci ünitenin ardından santralin kurulu gücü iki katına çıkarak 240 MW'a ulaşacak. Parlamento aralık ayında AİSK'nin bir başka kredisini de onayladı: Oş bölgesindeki 32 köyün su temini için yine yıllık %1 faizli 60 milyon dolar.\n\nCumhurbaşkanı aynı zamanda 29 Mayıs 2026'da Astana'da imzalanan, Avrasya Ekonomik Birliği Antlaşması'nda değişiklik yapan protokolün onaylanmasına ilişkin 173 sayılı kanunu da imzaladı. Belge, birlik ülkelerinin tarım-sanayi sektöründeki ortak işbirliği projelerine kredi faizlerinin sübvansiyonu şeklinde finansal destek getiriyor. Sübvansiyon, kredi para birimindeki politika faizinin %100'üne kadarını karşılayabilecek, ancak proje başına yıllık 350 milyon Rus rublesini aşamayacak. Projelere en az üç AEB ülkesinden şirketlerin katılması gerekiyor; destek ortak üretim, ekipman ve malzeme tedariki, mühendislik ve inşaat hizmetleri ile tarım projelerini kapsıyor.\n\nAvrasya Ekonomik Komisyonu'na göre benzer bir mekanizma 2024'ten bu yana sanayi işbirliği için uygulanıyor. Tarım-sanayi alanına ilişkin belgeler, protokolün tüm üye devletlerce onaylanmasının ardından yürürlüğe girecek.",
+   "imageAlt": "Narın Nehri üzerindeki Kambar-Ata HES-2 barajı, portal vinç ve rezervuar",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "جباروف يوقع قانون قرض بقيمة 50 مليون دولار لمفيض محطة كامبار-آتا-2 الكهرومائية",
+   "summary": "صادق رئيس قيرغيزستان على اتفاقية مع الصندوق الأوراسي للاستقرار والتنمية لقرض بقيمة 50 مليون دولار لمدة 20 عاماً بفائدة 1% سنوياً لبناء مفيض سطحي في محطة كامبار-آتا-2. كما وقّع بروتوكولاً بشأن دعم مشاريع التعاون الزراعي الصناعي في الاتحاد الاقتصادي الأوراسي.",
+   "body": "وقّع رئيس قيرغيزستان صادر جباروف القانون رقم 174 بشأن المصادقة على اتفاقية مع الصندوق الأوراسي للاستقرار والتنمية حول قرض استثماري لبناء مفيض سطحي في محطة كامبار-آتا-2 الكهرومائية، وفق ما أفاد موقع Economist.kg في 25 ديسمبر. ويُمنح القرض البالغ 50 مليون دولار لمدة تصل إلى 20 عاماً، تشمل فترة سماح تصل إلى خمس سنوات، بفائدة 1% سنوياً.\n\nووقّع الطرفان الاتفاقية في بيشكيك في 16 يوليو 2026، ووافقت اللجنة المختصة في البرلمان (جوغوركو كينيش) على مشروع القانون في 3 ديسمبر. ومن المقرر أن يزيد المفيض الإضافي القدرة التصريفية للمنشآت الهيدروتقنية ويقلل مخاطر الحوادث أثناء الفيضانات. ويُخطط لتنفيذ المشروع في الفترة 2026–2029. ووفقاً للصندوق، يشمل المشروع إلى جانب أعمال البناء مسوحات هندسية وجيولوجية إضافية، ويهدف إلى تعزيز موثوقية إمدادات الكهرباء وكفاءة استغلال الإمكانات الكهرومائية لنهر نارين. ويدخل القانون حيز التنفيذ بعد 10 أيام من نشره رسمياً، لتبلغ بعدها وزارتا الخارجية والمالية الأطراف باستكمال الإجراءات الداخلية.\n\nوتعمل محطة كامبار-آتا-2 بوحدة توليد واحدة بقدرة 120 ميغاواط. وبحسب وزارة الطاقة، ستتضاعف قدرة المحطة إلى 240 ميغاواط بعد تشغيل الوحدة الثانية المقرر في مطلع عام 2029. ووافق البرلمان في ديسمبر أيضاً على قرض آخر من الصندوق بقيمة 60 مليون دولار لتزويد 32 قرية في منطقة أوش بالمياه، بفائدة 1% سنوياً كذلك.\n\nوفي الوقت نفسه، وقّع الرئيس القانون رقم 173 بشأن المصادقة على بروتوكول تعديل معاهدة الاتحاد الاقتصادي الأوراسي الموقع في أستانا في 29 مايو 2026. وتستحدث الوثيقة دعماً مالياً لمشاريع التعاون المشتركة بين دول الاتحاد في القطاع الزراعي الصناعي في شكل دعم أسعار الفائدة على القروض. ويمكن أن يغطي الدعم ما يصل إلى 100% من سعر الفائدة الأساسي بعملة القرض، على ألا يتجاوز 350 مليون روبل روسي للمشروع الواحد سنوياً. ويُشترط أن تشارك في المشروع شركات من ثلاث دول أعضاء على الأقل، ويشمل الدعم الإنتاج المشترك وتوريد المعدات والمواد والخدمات الهندسية والإنشائية والمشاريع الزراعية.\n\nووفقاً للجنة الاقتصادية الأوراسية، تعمل آلية مماثلة للتعاون الصناعي منذ عام 2024. وستدخل الوثائق الخاصة بالقطاع الزراعي الصناعي حيز التنفيذ بعد مصادقة جميع الدول الأعضاء على البروتوكول.",
+   "imageAlt": "سد محطة كامبار-آتا-2 الكهرومائية على نهر نارين مع رافعة جسرية وخزان المياه",
+   "imageCaption": ""
+  }
+ }
+}
