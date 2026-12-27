@@ -1,0 +1,76 @@
+{
+ "newsKey": "uz-omsk-bukhara-oil-pipeline-20mt-2026-12-27",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Интерфакс",
+   "url": "https://www.interfax.ru/business/1138885"
+  },
+  {
+   "name": "Фергана",
+   "url": "https://fergana.agency/news/152149/"
+  },
+  {
+   "name": "Spot.uz",
+   "url": "https://www.spot.uz/ru/2026/12/25/fuel-projects/"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/uzbekistan-planiruet-postroit-nefteprovod-iz-rossijskogo-omska-v-buharu"
+  }
+ ],
+ "relatedProjects": [],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-27/uz-mirziyoyev-address-oliy-majlis-spot.jpg",
+   "credit": "Пресс-служба президента Узбекистана / Spot.uz",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://www.spot.uz/ru/2026/12/25/fuel-projects/",
+   "illustrative": false
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Узбекистан готовит нефтепровод Омск — Бухара мощностью 20 млн тонн в год",
+   "summary": "Президент Узбекистана Шавкат Мирзиёев 25 декабря объявил о проработке отдельного нефтепровода из Омска в Бухару мощностью 20 млн тонн нефти в год. Параллельно страна запускает проекты в нефтепереработке, включая расширение Бухарского НПЗ более чем за $2 млрд.",
+   "body": "Узбекистан прорабатывает проект отдельного нефтепровода из российского Омска в Бухару пропускной способностью 20 млн тонн нефти в год. Об этом президент Шавкат Мирзиёев заявил 25 декабря в ежегодном послании парламенту и народу. Сроки строительства, стоимость, источники финансирования и конкретный маршрут он не назвал.\n\nПо словам Мирзиёева, соседние страны выразили готовность проложить трубу через свою территорию. «Это позволит нам на 50 лет обеспечить стабильное снабжение электричеством, нефтью и нефтепродуктами», — заявил президент (цитата по «Фергане», которая ссылается на «Газету.uz»). Сейчас российская нефть поступает в Узбекистан транзитом через Казахстан: по трубопроводам от Омска через Павлодар и Шымкент до эстакады Шагыр, где ее перегружают в железнодорожные цистерны. По данным «КазТрансОйла», транзит в 2024 году составил 225 тыс. тонн, за январь — октябрь 2026 года — 81 тыс. тонн.\n\nОдновременно Ташкент расширяет нефтепереработку. Проекты стоимостью более $2 млрд по двукратному увеличению мощности Бухарского НПЗ и выпуску топлива стандарта «Евро-5» переходят в практическую стадию; по данным Spot, сейчас завод может перерабатывать до 2,5 млн тонн сырья в год. В 2027 году в Баяутском районе Сырдарьинской области начнется первый этап проекта стоимостью $1,8 млрд по переработке 2 млн тонн нефти в год в авиакеросин, бензин и дизельное топливо. Модернизация Ферганского НПЗ за $175 млн позволит выпускать бензин и дизельное топливо «Евро-5». В Тупраккалинском районе Хорезмской области запланирован проект по производству экологичного авиатоплива (SAF) с инвестициями $6 млрд. На плато Устюрт в 2027 году начнется бурение на шести инвестиционных блоках с участием азербайджанской SOCAR и британской BP.\n\nМирзиёев связал программу с нестабильностью мирового топливного рынка и снижением собственной добычи газа. «Нужно сказать открыто: на наших месторождениях добыча газа тоже из года в год снижается», — сказал он (цитата по Spot). В послании также названа пятилетняя программа увеличения добычи угля в 2,5 раза, до 25 млн тонн в год.",
+   "imageAlt": "Шавкат Мирзиёев выступает с посланием парламенту и народу Узбекистана",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Өзбекстан жылына 20 млн тонна кубаттуулуктагы Омск — Бухара мунай түтүгүн даярдап жатат",
+   "summary": "Өзбекстандын президенти Шавкат Мирзиёев 25-декабрда Омсктон Бухарага чейин жылына 20 млн тонна мунай өткөрүүчү өзүнчө мунай түтүгүнүн долбоору иштелип жатканын жарыялады. Ошол эле учурда өлкө мунай кайра иштетүү долбоорлорун ишке киргизүүдө, анын ичинде Бухара НКЗын $2 млрддан ашык каражатка кеңейтүү.",
+   "body": "Өзбекстан Россиянын Омск шаарынан Бухарага чейин жылына 20 млн тонна мунай өткөрүү кубаттуулугундагы өзүнчө мунай түтүгүнүн долбоорун иштеп жатат. Бул тууралуу президент Шавкат Мирзиёев 25-декабрда парламентке жана элге жылдык кайрылуусунда билдирди. Курулуштун мөөнөттөрүн, наркын, каржылоо булактарын жана так багытын ал атаган жок.\n\nМирзиёевдин айтымында, коңшу өлкөлөр түтүктү өз аймагы аркылуу тартууга даяр экенин билдиришкен. «Бул бизге 50 жыл бою электр энергиясы, мунай жана мунай продуктулары менен туруктуу камсыз болууга мүмкүндүк берет», — деди президент («Газета.uz» басылмасына шилтеме кылган «Фергананын» цитатасы боюнча). Учурда орусиялык мунай Өзбекстанга Казакстан аркылуу транзит менен келет: Омсктон Павлодар жана Шымкент аркылуу Шагыр эстакадасына чейин түтүк менен, андан ары темир жол цистерналарына жүктөлөт. «КазТрансОйлдун» маалыматы боюнча, транзит 2024-жылы 225 миң тоннаны, 2026-жылдын январь — октябрь айларында 81 миң тоннаны түзгөн.\n\nОшол эле учурда Ташкент мунай кайра иштетүүнү кеңейтүүдө. Бухара мунай кайра иштетүү заводунун (НКЗ) кубаттуулугун эки эсе көбөйтүү жана «Евро-5» стандартындагы күйүүчү май чыгаруу боюнча наркы $2 млрддан ашкан долбоорлор практикалык этапка өтүүдө; Spot басылмасынын маалыматы боюнча, азыр завод жылына 2,5 млн тоннага чейин чийки затты кайра иштете алат. 2027-жылы Сырдарыя облусунун Баяут районунда жылына 2 млн тонна мунайды авиакеросинге, бензинге жана дизель отунуна кайра иштетүүчү наркы $1,8 млрд болгон долбоордун биринчи этабы башталат. Фергана НКЗын $175 млнга модернизациялоо «Евро-5» стандартындагы бензин жана дизель отунун чыгарууга мүмкүндүк берет. Хорезм облусунун Тупраккала районунда $6 млрд инвестиция менен экологиялык авиаотун (SAF) өндүрүү долбоору пландалууда. Үстүрт платосунда 2027-жылы азербайжандык SOCAR жана британиялык BP компанияларынын катышуусу менен алты инвестициялык блокто бургулоо иштери башталат.\n\nМирзиёев программаны дүйнөлүк күйүүчү май рыногундагы туруксуздук жана өз газ өндүрүүсүнүн азайышы менен байланыштырды. «Ачык айтуу керек: биздин кендерде газ казып алуу да жылдан жылга азайып жатат», — деди ал (Spot басылмасынын цитатасы боюнча). Кайрылууда ошондой эле көмүр казып алууну 2,5 эсе, жылына 25 млн тоннага чейин көбөйтүү боюнча беш жылдык программа аталды.",
+   "imageAlt": "Шавкат Мирзиёев Өзбекстандын парламентине жана элине кайрылуу менен чыгып сүйлөп жатат",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Uzbekistan works on Omsk–Bukhara oil pipeline with 20 million tonnes a year capacity",
+   "summary": "Uzbek President Shavkat Mirziyoyev announced on December 25 that a dedicated oil pipeline from Omsk to Bukhara with a capacity of 20 million tonnes a year is being worked out. The country is also launching refining projects, including a more than $2 billion expansion of the Bukhara refinery.",
+   "body": "Uzbekistan is working on a project for a dedicated oil pipeline from the Russian city of Omsk to Bukhara with a throughput capacity of 20 million tonnes of crude a year. President Shavkat Mirziyoyev announced the plan on December 25 in his annual address to parliament and the nation. He did not give a construction timeline, cost, sources of financing or a specific route.\n\nAccording to Mirziyoyev, neighbouring countries have said they are ready to let the pipeline cross their territory. \"This will allow us to secure stable supplies of electricity, oil and oil products for 50 years,\" the president said, as quoted by Fergana citing Gazeta.uz. Russian oil currently reaches Uzbekistan in transit through Kazakhstan: by pipeline from Omsk via Pavlodar and Shymkent to the Shagyr loading terminal, where it is transferred to rail tank cars. According to KazTransOil, transit totalled 225,000 tonnes in 2024 and 81,000 tonnes in January–October 2026.\n\nAt the same time, Tashkent is expanding refining capacity. Projects worth more than $2 billion to double the capacity of the Bukhara refinery and produce Euro-5 fuel are moving to the implementation stage; according to Spot, the plant can currently process up to 2.5 million tonnes of feedstock a year. In 2027, the first phase of a $1.8 billion project to process 2 million tonnes of oil a year into jet fuel, gasoline and diesel will begin in Bayaut district of Syrdarya region. A $175 million upgrade of the Fergana refinery will enable production of Euro-5 gasoline and diesel. A $6 billion sustainable aviation fuel (SAF) project is planned in Tuprakkala district of Khorezm region. On the Ustyurt plateau, drilling will start in 2027 on six investment blocks with Azerbaijan's SOCAR and Britain's BP.\n\nMirziyoyev linked the programme to instability on the global fuel market and declining domestic gas output. \"It must be said openly: gas production at our fields is also falling year after year,\" he said, as quoted by Spot. The address also set out a five-year programme to raise coal output 2.5-fold, to 25 million tonnes a year.",
+   "imageAlt": "Shavkat Mirziyoyev delivers his address to the parliament and people of Uzbekistan",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "乌兹别克斯坦筹划年输量2000万吨的鄂木斯克—布哈拉输油管道",
+   "summary": "乌兹别克斯坦总统沙夫卡特·米尔济约耶夫12月25日宣布，正在研究建设从鄂木斯克至布哈拉、年输油能力2000万吨的专用输油管道。与此同时，该国正推进炼油项目，包括投资逾20亿美元扩建布哈拉炼油厂。",
+   "body": "乌兹别克斯坦正在研究建设一条从俄罗斯鄂木斯克至布哈拉的专用输油管道，年输油能力为2000万吨。总统沙夫卡特·米尔济约耶夫12月25日在向议会和人民发表的年度国情咨文中宣布了这一消息。他未透露建设期限、造价、资金来源和具体线路。\n\n米尔济约耶夫表示，邻国已表示愿意让管道经过其领土。“这将使我们在50年内稳定保障电力、石油和石油产品供应。”总统说（《费尔干纳》援引Gazeta.uz报道）。目前，俄罗斯石油经哈萨克斯坦过境运往乌兹别克斯坦：先经管道从鄂木斯克途经巴甫洛达尔和奇姆肯特运至沙吉尔装车站，再换装铁路罐车。据哈萨克斯坦国家石油运输公司（KazTransOil）数据，2024年过境量为22.5万吨，2026年1—10月为8.1万吨。\n\n与此同时，塔什干正在扩大炼油能力。总额逾20亿美元、旨在使布哈拉炼油厂产能翻番并生产欧5标准燃料的项目正进入实施阶段；据Spot报道，该厂目前年加工能力最高为250万吨原料。2027年，锡尔河州巴亚乌特区将启动一个投资18亿美元项目的第一期，每年将200万吨原油加工成航空煤油、汽油和柴油。投资1.75亿美元的费尔干纳炼油厂现代化改造将使其能够生产欧5标准汽油和柴油。花拉子模州图普拉卡拉区计划建设一个投资60亿美元的可持续航空燃料（SAF）项目。2027年，阿塞拜疆国家石油公司（SOCAR）和英国石油公司（BP）将参与在于斯蒂尔特高原六个投资区块开始钻探。\n\n米尔济约耶夫将这一计划与全球燃料市场不稳定和国内天然气产量下降联系起来。“必须坦率地说：我们气田的天然气产量也在逐年下降。”他说（据Spot报道）。咨文还提出一项五年计划，将煤炭产量提高至2.5倍，达到每年2500万吨。",
+   "imageAlt": "沙夫卡特·米尔济约耶夫向乌兹别克斯坦议会和人民发表国情咨文",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Özbekistan, yıllık 20 milyon ton kapasiteli Omsk–Buhara petrol boru hattını planlıyor",
+   "summary": "Özbekistan Cumhurbaşkanı Şevket Mirziyoyev 25 Aralık'ta, Omsk'tan Buhara'ya yıllık 20 milyon ton kapasiteli ayrı bir petrol boru hattı projesi üzerinde çalışıldığını açıkladı. Ülke ayrıca Buhara rafinerisinin 2 milyar doları aşan genişletmesi dahil rafinaj projelerini başlatıyor.",
+   "body": "Özbekistan, Rusya'nın Omsk kentinden Buhara'ya yıllık 20 milyon ton ham petrol taşıma kapasiteli ayrı bir petrol boru hattı projesi üzerinde çalışıyor. Cumhurbaşkanı Şevket Mirziyoyev bunu 25 Aralık'ta parlamentoya ve halka yaptığı yıllık konuşmada duyurdu. Mirziyoyev inşaat takvimini, maliyeti, finansman kaynaklarını ve kesin güzergâhı açıklamadı.\n\nMirziyoyev'e göre komşu ülkeler, boru hattının kendi topraklarından geçmesine hazır olduklarını bildirdi. Fergana'nın Gazeta.uz'a dayanarak aktardığına göre Cumhurbaşkanı, \"Bu, 50 yıl boyunca elektrik, petrol ve petrol ürünleri arzını istikrarlı biçimde sağlamamıza imkân verecek\" dedi. Rus petrolü şu anda Özbekistan'a Kazakistan üzerinden transit olarak ulaşıyor: Omsk'tan Pavlodar ve Şımkent üzerinden Şagır yükleme terminaline kadar boru hattıyla taşınıyor, ardından demiryolu tanker vagonlarına aktarılıyor. KazTransOil verilerine göre transit hacmi 2024'te 225 bin ton, Ocak–Ekim 2026'da ise 81 bin ton oldu.\n\nTaşkent aynı zamanda rafinaj kapasitesini genişletiyor. Buhara rafinerisinin kapasitesini iki katına çıkarmayı ve Euro-5 standardında yakıt üretimini öngören 2 milyar doları aşkın projeler uygulama aşamasına geçiyor; Spot'a göre tesis şu anda yılda 2,5 milyon tona kadar hammadde işleyebiliyor. 2027'de Sırderya bölgesinin Bayavut ilçesinde, yılda 2 milyon ton petrolü jet yakıtı, benzin ve dizele dönüştürecek 1,8 milyar dolarlık projenin ilk aşaması başlayacak. Fergana rafinerisinin 175 milyon dolarlık modernizasyonu Euro-5 benzin ve dizel üretimini mümkün kılacak. Harezm bölgesinin Tuprakkala ilçesinde 6 milyar dolar yatırımlı sürdürülebilir havacılık yakıtı (SAF) projesi planlanıyor. Üstyurt platosunda ise 2027'de Azerbaycan'ın SOCAR'ı ve İngiltere'nin BP'si ile altı yatırım bloğunda sondaja başlanacak.\n\nMirziyoyev programı küresel yakıt piyasasındaki istikrarsızlığa ve yerli gaz üretimindeki düşüşe bağladı. Spot'un aktardığına göre Mirziyoyev, \"Açıkça söylemek gerekir: sahalarımızda gaz üretimi de yıldan yıla azalıyor\" dedi. Konuşmada ayrıca kömür üretimini 2,5 kat artırarak yılda 25 milyon tona çıkaracak beş yıllık bir program da yer aldı.",
+   "imageAlt": "Şevket Mirziyoyev, Özbekistan parlamentosuna ve halkına yıllık konuşmasını yapıyor",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "أوزبكستان تعدّ لخط أنابيب نفط أومسك–بخارى بطاقة 20 مليون طن سنويًا",
+   "summary": "أعلن رئيس أوزبكستان شوكت ميرضيائيف في 25 ديسمبر أن العمل جارٍ على مشروع خط أنابيب نفط مخصص من أومسك إلى بخارى بطاقة 20 مليون طن سنويًا. وتطلق البلاد في الوقت نفسه مشروعات في التكرير، منها توسعة مصفاة بخارى بأكثر من ملياري دولار.",
+   "body": "تعمل أوزبكستان على مشروع خط أنابيب نفط مخصص من مدينة أومسك الروسية إلى بخارى بطاقة نقل تبلغ 20 مليون طن من النفط الخام سنويًا. وأعلن ذلك الرئيس شوكت ميرضيائيف في 25 ديسمبر في خطابه السنوي أمام البرلمان والشعب، من دون أن يحدد الجدول الزمني للبناء أو التكلفة أو مصادر التمويل أو المسار المحدد.\n\nوقال ميرضيائيف إن الدول المجاورة أبدت استعدادها لمرور الأنبوب عبر أراضيها. وأضاف: \"سيتيح لنا ذلك ضمان إمدادات مستقرة من الكهرباء والنفط والمنتجات النفطية لمدة 50 عامًا\"، بحسب ما نقلته وكالة \"فرغانة\" عن موقع Gazeta.uz. ويصل النفط الروسي حاليًا إلى أوزبكستان عبر كازاخستان: بالأنابيب من أومسك مرورًا ببافلودار وشيمكنت حتى محطة التحميل في شاغير، حيث يُنقل إلى صهاريج السكك الحديدية. ووفقًا لشركة KazTransOil، بلغ حجم العبور 225 ألف طن في عام 2024 و81 ألف طن في الفترة من يناير إلى أكتوبر 2026.\n\nوفي الوقت نفسه، توسّع طشقند قدرات التكرير. إذ تنتقل إلى مرحلة التنفيذ مشروعات تتجاوز قيمتها ملياري دولار لمضاعفة طاقة مصفاة بخارى وإنتاج وقود مطابق لمعيار \"يورو-5\"، وبحسب موقع Spot تستطيع المصفاة حاليًا معالجة ما يصل إلى 2.5 مليون طن من المواد الخام سنويًا. وفي عام 2027 ستبدأ في منطقة باياووت بولاية سيرداريا المرحلة الأولى من مشروع بقيمة 1.8 مليار دولار لتكرير مليوني طن من النفط سنويًا إلى وقود الطائرات والبنزين والديزل. كما سيتيح تحديث مصفاة فرغانة بتكلفة 175 مليون دولار إنتاج بنزين وديزل وفق معيار \"يورو-5\". ومن المخطط تنفيذ مشروع لإنتاج وقود الطيران المستدام (SAF) باستثمارات قدرها 6 مليارات دولار في منطقة توبراق قلعة بولاية خوارزم. وعلى هضبة أوستيورت ستبدأ أعمال الحفر في عام 2027 في ست كتل استثمارية بمشاركة شركة SOCAR الأذربيجانية وشركة BP البريطانية.\n\nوربط ميرضيائيف البرنامج بعدم استقرار سوق الوقود العالمية وتراجع إنتاج الغاز المحلي، وقال: \"يجب القول بصراحة: إن إنتاج الغاز في حقولنا يتراجع أيضًا عامًا بعد عام\"، بحسب ما نقله موقع Spot. وتضمّن الخطاب أيضًا برنامجًا خمسيًا لزيادة إنتاج الفحم 2.5 مرة ليصل إلى 25 مليون طن سنويًا.",
+   "imageAlt": "شوكت ميرضيائيف يلقي خطابه أمام برلمان أوزبكستان وشعبها",
+   "imageCaption": ""
+  }
+ }
+}
