@@ -1,0 +1,79 @@
+{
+  "newsKey": "kg-bishkek-waste-to-energy-220m-kwh-year-2026-12-28",
+  "sector": "news",
+  "sources": [
+    {
+      "name": "Кабар",
+      "url": "https://ru.kabar.kg/news/skolko-musora-pererabotal-zavod-v-bishkeke-za-pervyj-god-raboty/"
+    },
+    {
+      "name": "Economist.kg",
+      "url": "https://economist.kg/vlast/2025/12/27/sadyr-zhaparov-zapustil-v-bishkiekie-zavod-po-utilizatsii-tbo-i-vyrabotkie-eliektroenierghii/"
+    },
+    {
+      "name": "Kaktus.media",
+      "url": "https://kaktus.media/doc/547875_mysor_v_energiu._v_bishkeke_zalojili_kapsyly_pod_rasshirenie_zavoda_po_pererabotke_mysora.html"
+    },
+    {
+      "name": "24.kg",
+      "url": "https://24.kg/article/kazahstan-postavit-kyrgyzstanu-maksimalno-vozmozhnyj-obuem-elektroenergii"
+    }
+  ],
+  "relatedProjects": [
+    "IACA-014",
+    "IACA-022"
+  ],
+  "photos": [
+    {
+      "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-28/kg-bishkek-wte-plant-exterior-kabar.jpg",
+      "credit": "Кабар",
+      "license": "Использовано с указанием источника",
+      "pageUrl": "https://ru.kabar.kg/news/skolko-musora-pererabotal-zavod-v-bishkeke-za-pervyj-god-raboty/",
+      "illustrative": false
+    }
+  ],
+  "items": {
+    "ru": {
+      "title": "Мусороперерабатывающий завод в Бишкеке за год выдал в сеть более 220 млн кВт·ч",
+      "summary": "Завод по утилизации твердых бытовых отходов и выработке электроэнергии в Бишкеке за первый год работы принял более 417 тыс. тонн отходов и передал в сеть свыше 220 млн кВт·ч. Второй блок на 2 000 тонн в сутки и 60 МВт планируют запустить в октябре 2028 года.",
+      "body": "Экотехнологический завод по утилизации твердых бытовых отходов и производству электроэнергии на санитарном полигоне Бишкека к 25 декабря 2026 года принял более 417 тыс. тонн отходов и передал в электросети свыше 220 млн кВт·ч. Итоги первого года работы мэрия Бишкека подвела 27 декабря, в годовщину запуска предприятия, сообщило агентство «Кабар».\n\nСейчас завод принимает от 1 000 до 1 200 тонн отходов в сутки и может вырабатывать до 30 МВт. На предприятии работают 160 человек, из них 77 — граждане Кыргызстана.\n\nМэр Бишкека Айбек Джунушалиев сообщил, что второй блок завода планируется запустить в октябре 2028 года. Он рассчитан на переработку до 2 000 тонн отходов в сутки и выработку до 60 МВт. При закладке капсулы под второй этап 11 июня 2026 года его годовую выработку оценивали примерно в 307 млн кВт·ч. По словам мэра, ввод второго блока позволит сократить санитарно-защитную зону полигона; на его территории также рассматривают строительство стадиона на 5 тыс. зрителей и парка.\n\nОтходы на завод начали завозить в ноябре 2025 года, официально его открыли 27 декабря 2025 года с участием президента Садыра Жапарова. Проект реализует ОсОО «Цзюньсинь Хуаньбао Кей Жи Инвест» на средства инвестора; объем инвестиций составил $95 млн. Концессия рассчитана на 35 лет, после чего завод перейдет государству. Проектная мощность первой очереди — до 365 тыс. тонн отходов в год.\n\nДля страны выработка завода имеет значение на фоне дефицита электроэнергии. По прогнозу Минэнерго, потребление в Кыргызстане по итогам 2026 года составит 19,6 млрд кВт·ч при собственной выработке 15,5 млрд кВт·ч; разницу в 4,1 млрд кВт·ч покрывает импорт из Казахстана, России, Туркменистана и Узбекистана.",
+      "imageAlt": "Здание завода по утилизации отходов и выработке электроэнергии на полигоне Бишкека",
+      "imageCaption": ""
+    },
+    "ky": {
+      "title": "Бишкектеги таштанды заводу бир жылда тармакка 220 млн кВт·сааттан ашык энергия берди",
+      "summary": "Бишкектеги таштандыдан энергия өндүргөн завод биринчи жылында 417 миң тоннадан ашык таштанды кабыл алып, тармакка 220 млн кВт·сааттан ашык энергия берди. Суткасына 2 000 тонна жана 60 МВт кубаттуулуктагы экинчи блокту 2028-жылдын октябрында ишке киргизүү пландалууда.",
+      "body": "Бишкектин санитардык полигонундагы катуу тиричилик калдыктарын утилдештирүүчү жана электр энергиясын өндүрүүчү экотехнологиялык завод 2026-жылдын 25-декабрына карата 417 миң тоннадан ашык таштанды кабыл алып, электр тармактарына 220 млн кВт·сааттан ашык энергия берди. Биринчи жылдын жыйынтыгын Бишкек мэриясы 27-декабрда, ишкана ишке киргизилген күндүн бир жылдыгында чыгарды, деп кабарлады «Кабар» агенттиги.\n\nУчурда завод суткасына 1 000ден 1 200 тоннага чейин таштанды кабыл алат жана 30 МВтка чейин энергия өндүрө алат. Ишканада 160 адам иштейт, алардын 77си — Кыргызстандын жарандары.\n\nБишкек шаарынын мэри Айбек Жунушалиев заводдун экинчи блогун 2028-жылдын октябрында ишке киргизүү пландалып жатканын билдирди. Ал суткасына 2 000 тоннага чейин таштанды кайра иштетүүгө жана 60 МВтка чейин энергия өндүрүүгө эсептелген. 2026-жылдын 11-июнунда экинчи этаптын пайдубалына капсула салынганда анын жылдык өндүрүшү болжол менен 307 млн кВт·саат деп бааланган. Мэрдин айтымында, экинчи блоктун ишке кириши полигондун санитардык-коргоо зонасын кыскартууга мүмкүндүк берет; анын аймагында 5 миң көрүүчүгө ылайыкталган стадион жана парк куруу маселеси да каралып жатат.\n\nЗаводго таштанды 2025-жылдын ноябрында ташыла баштаган, ал 2025-жылдын 27-декабрында Президент Садыр Жапаровдун катышуусунда расмий ачылган. Долбоорду инвестордун каражатына «Цзюньсинь Хуаньбао Кей Жи Инвест» ЖЧКсы ишке ашырууда; инвестициянын көлөмү 95 млн долларды түздү. Концессия 35 жылга эсептелген, андан кийин завод мамлекетке өтөт. Биринчи кезектин долбоордук кубаттуулугу — жылына 365 миң тоннага чейин таштанды.\n\nӨлкө үчүн заводдун өндүрүшү электр энергиясынын тартыштыгынын шартында мааниге ээ. Энергетика министрлигинин болжолу боюнча, 2026-жылдын жыйынтыгында Кыргызстанда керектөө 19,6 млрд кВт·саатты, ал эми өз өндүрүшү 15,5 млрд кВт·саатты түзөт; 4,1 млрд кВт·сааттык айырма Казакстандан, Россиядан, Түркмөнстандан жана Өзбекстандан импорттун эсебинен жабылат.",
+      "imageAlt": "Бишкектин полигонундагы таштандыны утилдештирүүчү жана энергия өндүрүүчү заводдун имараты",
+      "imageCaption": ""
+    },
+    "en": {
+      "title": "Bishkek waste-to-energy plant supplies over 220 million kWh to grid in first year",
+      "summary": "Bishkek's municipal solid waste disposal and power plant received more than 417,000 tonnes of waste and delivered over 220 million kWh to the grid in its first year. A second unit with 2,000 tonnes per day and 60 MW is planned for October 2028.",
+      "body": "The eco-technological plant for municipal solid waste disposal and power generation at Bishkek's sanitary landfill had received more than 417,000 tonnes of waste and delivered over 220 million kWh to the power grid as of 25 December 2026. The Bishkek mayor's office reported the first-year results on 27 December, the anniversary of the plant's launch, the Kabar news agency said.\n\nThe plant currently takes in 1,000 to 1,200 tonnes of waste per day and can generate up to 30 MW. It employs 160 people, 77 of them citizens of Kyrgyzstan.\n\nBishkek Mayor Aibek Dzhunushaliev said the plant's second unit is scheduled for launch in October 2028. It is designed to process up to 2,000 tonnes of waste per day and generate up to 60 MW. When the time capsule for the second phase was laid on 11 June 2026, its annual output was estimated at about 307 million kWh. According to the mayor, commissioning the second unit will allow the landfill's sanitary protection zone to be reduced; a 5,000-seat stadium and a park on the site are also under consideration.\n\nWaste deliveries to the plant began in November 2025, and it was officially opened on 27 December 2025 in the presence of President Sadyr Japarov. The project is being implemented by a Chinese-owned operating company with the investor's own funds; the investment totalled $95 million. The concession runs for 35 years, after which the plant will pass to the state. The first phase has a design capacity of up to 365,000 tonnes of waste per year.\n\nThe plant's output matters for the country amid an electricity shortfall. The Energy Ministry expects consumption in Kyrgyzstan to reach 19.6 billion kWh in 2026 against domestic generation of 15.5 billion kWh; the 4.1 billion kWh gap is covered by imports from Kazakhstan, Russia, Turkmenistan and Uzbekistan.",
+      "imageAlt": "Building of the waste-to-energy plant at the Bishkek landfill",
+      "imageCaption": ""
+    },
+    "zh": {
+      "title": "比什凯克垃圾焚烧发电厂首年向电网供电超2.2亿千瓦时",
+      "summary": "比什凯克生活垃圾处理及发电厂运营首年接收垃圾逾41.7万吨，向电网输送电力超过2.2亿千瓦时。日处理2000吨、装机60兆瓦的二号机组计划于2028年10月投运。",
+      "body": "截至2026年12月25日，位于比什凯克卫生填埋场的生态技术型生活垃圾处理及发电厂已接收垃圾逾41.7万吨，向电网输送电力超过2.2亿千瓦时。据Kabar通讯社报道，比什凯克市政府于12月27日即该厂投运一周年之际公布了首年运营结果。\n\n目前该厂日接收垃圾1000至1200吨，发电能力最高30兆瓦。工厂员工160人，其中77人为吉尔吉斯斯坦公民。\n\n比什凯克市长朱努沙利耶夫表示，工厂二号机组计划于2028年10月投运，设计日处理垃圾能力最高2000吨，发电能力最高60兆瓦。2026年6月11日二期工程奠基时，其年发电量预计约为3.07亿千瓦时。市长称，二号机组投运后可缩小填埋场的卫生防护区；当局还在研究在该地块建设可容纳5000名观众的体育场和公园。\n\n该厂于2025年11月开始接收垃圾，2025年12月27日在扎帕罗夫总统出席下正式投运。项目由一家中资运营公司以投资者自有资金实施，投资额为9500万美元。特许经营期为35年，期满后工厂移交国家。一期设计处理能力为每年最多36.5万吨垃圾。\n\n在电力短缺背景下，该厂发电对吉尔吉斯斯坦具有现实意义。据能源部预测，2026年吉尔吉斯斯坦用电量将达196亿千瓦时，而本国发电量为155亿千瓦时，41亿千瓦时的缺口由从哈萨克斯坦、俄罗斯、土库曼斯坦和乌兹别克斯坦进口电力弥补。",
+      "imageAlt": "比什凯克填埋场垃圾焚烧发电厂厂房外景",
+      "imageCaption": ""
+    },
+    "tr": {
+      "title": "Bişkek'te çöpten enerji tesisi ilk yılında şebekeye 220 milyon kWh'ten fazla verdi",
+      "summary": "Bişkek'teki evsel katı atık bertaraf ve elektrik üretim tesisi, faaliyetinin ilk yılında 417 bin tondan fazla atık kabul etti ve şebekeye 220 milyon kWh'ten fazla elektrik verdi. Günlük 2.000 ton ve 60 MW kapasiteli ikinci ünitenin Ekim 2028'de devreye alınması planlanıyor.",
+      "body": "Bişkek sıhhi depolama sahasındaki evsel katı atık bertaraf ve elektrik üretimi yapan eko-teknolojik tesis, 25 Aralık 2026 itibarıyla 417 bin tondan fazla atık kabul etti ve elektrik şebekesine 220 milyon kWh'ten fazla enerji verdi. Kabar ajansının bildirdiğine göre Bişkek Belediyesi ilk yılın sonuçlarını tesisin açılışının yıl dönümü olan 27 Aralık'ta açıkladı.\n\nTesis şu anda günde 1.000 ila 1.200 ton atık kabul ediyor ve 30 MW'a kadar elektrik üretebiliyor. Tesiste 160 kişi çalışıyor; bunların 77'si Kırgızistan vatandaşı.\n\nBişkek Belediye Başkanı Aybek Cunuşaliyev, tesisin ikinci ünitesinin Ekim 2028'de devreye alınmasının planlandığını söyledi. Ünite, günde 2.000 tona kadar atık işleyecek ve 60 MW'a kadar elektrik üretecek şekilde tasarlandı. 11 Haziran 2026'da ikinci aşamanın temeline zaman kapsülü yerleştirildiğinde yıllık üretimi yaklaşık 307 milyon kWh olarak tahmin edilmişti. Belediye başkanına göre ikinci ünitenin devreye girmesi, depolama sahasının sıhhi koruma bölgesinin daraltılmasına imkân verecek; alanda 5 bin kişilik bir stadyum ve park inşası da değerlendiriliyor.\n\nTesise atık sevkiyatı Kasım 2025'te başladı; tesis 27 Aralık 2025'te Cumhurbaşkanı Sadır Caparov'un katılımıyla resmen açıldı. Proje, yatırımcının kendi kaynaklarıyla Çin sermayeli bir işletmeci şirket tarafından yürütülüyor; yatırım tutarı 95 milyon dolar. İmtiyaz süresi 35 yıl olup bu sürenin sonunda tesis devlete devredilecek. Birinci aşamanın tasarım kapasitesi yılda 365 bin tona kadar atık.\n\nTesisin üretimi, elektrik açığı yaşanan ülke için önem taşıyor. Enerji Bakanlığı'nın tahminine göre Kırgızistan'da 2026 yılı tüketimi 19,6 milyar kWh, yerli üretim ise 15,5 milyar kWh olacak; 4,1 milyar kWh'lik fark Kazakistan, Rusya, Türkmenistan ve Özbekistan'dan yapılan ithalatla karşılanıyor.",
+      "imageAlt": "Bişkek depolama sahasındaki çöpten enerji üreten tesisin binası",
+      "imageCaption": ""
+    },
+    "ar": {
+      "title": "محطة النفايات في بيشكيك تزود الشبكة بأكثر من 220 مليون كيلوواط ساعة في عامها الأول",
+      "summary": "استقبلت محطة معالجة النفايات الصلبة وتوليد الكهرباء في بيشكيك خلال عامها الأول أكثر من 417 ألف طن من النفايات، وزودت الشبكة بأكثر من 220 مليون كيلوواط ساعة. ومن المقرر تشغيل الوحدة الثانية بطاقة 2000 طن يومياً و60 ميغاواط في أكتوبر 2028.",
+      "body": "استقبلت المحطة البيئية التقنية لمعالجة النفايات المنزلية الصلبة وتوليد الكهرباء في المكب الصحي لمدينة بيشكيك، حتى 25 ديسمبر 2026، أكثر من 417 ألف طن من النفايات، وزودت شبكة الكهرباء بأكثر من 220 مليون كيلوواط ساعة. وأعلنت بلدية بيشكيك نتائج العام الأول في 27 ديسمبر، في الذكرى الأولى لتشغيل المحطة، بحسب وكالة \"كابار\".\n\nوتستقبل المحطة حالياً ما بين 1000 و1200 طن من النفايات يومياً، وتصل قدرتها على التوليد إلى 30 ميغاواط. ويعمل فيها 160 شخصاً، منهم 77 من مواطني قيرغيزستان.\n\nوقال رئيس بلدية بيشكيك أيبيك جونوشالييف إن من المقرر تشغيل الوحدة الثانية للمحطة في أكتوبر 2028، وهي مصممة لمعالجة ما يصل إلى 2000 طن من النفايات يومياً وتوليد ما يصل إلى 60 ميغاواط. وعند وضع كبسولة الأساس للمرحلة الثانية في 11 يونيو 2026، قُدّر إنتاجها السنوي بنحو 307 ملايين كيلوواط ساعة. وبحسب رئيس البلدية، سيتيح تشغيل الوحدة الثانية تقليص المنطقة الصحية الواقية حول المكب، كما يجري النظر في بناء ملعب يتسع لخمسة آلاف متفرج وحديقة في الموقع.\n\nوبدأ نقل النفايات إلى المحطة في نوفمبر 2025، وافتُتحت رسمياً في 27 ديسمبر 2025 بحضور الرئيس صدر جباروف. وتنفذ المشروع شركة تشغيل برأس مال صيني بأموال المستثمر، وبلغ حجم الاستثمار 95 مليون دولار. ومدة الامتياز 35 عاماً، تنتقل بعدها المحطة إلى الدولة. وتبلغ الطاقة التصميمية للمرحلة الأولى ما يصل إلى 365 ألف طن من النفايات سنوياً.\n\nوتكتسب إنتاجية المحطة أهمية للبلاد في ظل عجز الكهرباء. فوفقاً لتوقعات وزارة الطاقة، سيبلغ الاستهلاك في قيرغيزستان عام 2026 نحو 19.6 مليار كيلوواط ساعة مقابل إنتاج محلي قدره 15.5 مليار كيلوواط ساعة، ويُغطى الفارق البالغ 4.1 مليار كيلوواط ساعة بالاستيراد من كازاخستان وروسيا وتركمانستان وأوزبكستان.",
+      "imageAlt": "مبنى محطة تحويل النفايات إلى طاقة في مكب بيشكيك",
+      "imageCaption": ""
+    }
+  }
+}
