@@ -1,0 +1,79 @@
+{
+ "newsKey": "kg-sme-soft-loans-9-7bn-som-2026-12-31",
+ "sector": "news",
+ "sources": [
+  {
+   "name": "Кабар",
+   "url": "https://ru.kabar.kg/news/obem-lgotnogo-kreditovaniya-biznesa-v-kr-uvelichili-do-97-mlrd-somov/"
+  },
+  {
+   "name": "24.kg",
+   "url": "https://24.kg/article/na-lgotnye-kredity-biznesu-v-kyrgyzstane-vydelyat-eshe-2-milliarda-somov"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/banki/2026/12/30/biznesu-v-kyrgyzstane-vydali-8-5-mlrd-somov-lgotnykh-kreditov/"
+  },
+  {
+   "name": "Economist.kg",
+   "url": "https://economist.kg/biznes/2026/02/24/shvieiniki-moghut-poluchit-lghotnyie-kriedity-chieriez-upolnomochiennyie-banki-kr-minekonom/"
+  }
+ ],
+ "relatedProjects": [
+  "IACA-193",
+  "IACA-199"
+ ],
+ "photos": [
+  {
+   "url": "file:///tmp/claude-0/-home-user-iacainvest/ed1e0bd4-d204-5062-bac8-6630cf0b7ec0/scratchpad/daily-2026-12-31/kg-garment-workshop-kabar.jpg",
+   "credit": "Кабар",
+   "license": "Использовано с указанием источника",
+   "pageUrl": "https://ru.kabar.kg/news/shvejnaya-otrasl-kyrgyzstana-perehodit-k-ustojchivoj-i-konkurentnoj-modeli/",
+   "illustrative": true
+  }
+ ],
+ "items": {
+  "ru": {
+   "title": "Кабмин Кыргызстана увеличил льготное кредитование МСБ до 9,7 млрд сомов",
+   "summary": "Объем программы льготного кредитования малого и среднего бизнеса вырос на 2 млрд сомов. На 29 декабря предприниматели получили 8,5 млрд сомов; швейные предприятия кредитуются под 0%, другие приоритетные отрасли — под 6% годовых.",
+   "body": "Кабинет министров Кыргызстана увеличил финансирование программы льготного кредитования малого и среднего бизнеса на 2 млрд сомов — с 7,7 млрд до 9,7 млрд сомов (около $111 млн по курсу Нацбанка 87,45 сома за доллар). Об этом 30 декабря сообщило Министерство экономики и коммерции.\n\nПо данным министерства, на 29 декабря 2026 года предприниматели получили льготные кредиты на 8,5 млрд сомов, что больше прежнего лимита программы. С учетом увеличения в программе остается около 1,2 млрд сомов.\n\nДля предприятий швейной промышленности в качестве антикризисной меры предусмотрены беспроцентные кредиты. Для малого и среднего бизнеса в других приоритетных отраслях ставка составляет 6% годовых. Программа рассчитана на пять лет, средства направляются на расширение и модернизацию производства, сохранение и создание рабочих мест, повышение конкурентоспособности отечественной продукции и развитие экспорта. Кредиты выдают «АБанк», «Элдик Банк» и микрокредитная компания «Фонд развития предпринимательства».\n\nПрограмма «Льготное кредитование субъектов МСП КР путем субсидирования процентных ставок» утверждена распоряжением кабмина от 12 января 2026 года № 1-р: государство субсидирует процентные ставки уполномоченных финансово-кредитных организаций. В феврале Минэкономики сообщало, что программа рассчитана до 2030 года и что к льготному финансированию получила доступ швейная отрасль.\n\nДополнительные 2 млрд сомов покрывают превышение выдачи над прежним лимитом — 0,8 млрд сомов — и сохраняют резерв для новых заявок.",
+   "imageAlt": "Швеи за работой в швейном цехе в Кыргызстане",
+   "imageCaption": ""
+  },
+  "ky": {
+   "title": "Кыргызстандын Министрлер Кабинети ЧОИ үчүн жеңилдетилген кредиттерди 9,7 млрд сомго чейин көбөйттү",
+   "summary": "Чакан жана орто бизнести жеңилдетилген кредиттөө программасынын көлөмү 2 млрд сомго көбөйдү. 29-декабрга карата ишкерлер 8,5 млрд сом алышкан; тигүү ишканалары 0%, башка артыкчылыктуу тармактар жылдык 6% менен кредит алат.",
+   "body": "Кыргызстандын Министрлер Кабинети чакан жана орто бизнести жеңилдетилген кредиттөө программасын каржылоону 2 млрд сомго — 7,7 млрддан 9,7 млрд сомго чейин (Улуттук банктын 1 доллар үчүн 87,45 сом курсу боюнча болжол менен $111 млн) көбөйттү. Бул тууралуу 30-декабрда Экономика жана коммерция министрлиги билдирди.\n\nМинистрликтин маалыматы боюнча, 2026-жылдын 29-декабрына карата ишкерлер 8,5 млрд сомдук жеңилдетилген кредит алышкан, бул программанын мурунку лимитинен көп. Көбөйтүүнү эске алганда программада болжол менен 1,2 млрд сом калат.\n\nТигүү өнөр жайынын ишканаларына кризиске каршы чара катары пайызсыз кредиттер каралган. Башка артыкчылыктуу тармактардагы чакан жана орто бизнес үчүн чен жылдык 6% түзөт. Программа беш жылга эсептелген, каражат өндүрүштү кеңейтүүгө жана модернизациялоого, жумуш орундарын сактоого жана түзүүгө, ата мекендик продукциянын атаандаштыкка жөндөмдүүлүгүн жогорулатууга жана экспортту өнүктүрүүгө багытталат. Кредиттерди «АБанк», «Элдик Банк» жана «Ишкердикти өнүктүрүү фонду» микрокредиттик компаниясы берет.\n\n«Пайыздык чендерди субсидиялоо аркылуу КРдагы ЧОИ субъекттерин жеңилдетилген кредиттөө» программасы Министрлер Кабинетинин 2026-жылдын 12-январындагы № 1-р тескемеси менен бекитилген: мамлекет ыйгарым укуктуу финансы-кредит уюмдарынын пайыздык чендерин субсидиялайт. Февраль айында Экономика министрлиги программа 2030-жылга чейин эсептелгенин жана жеңилдетилген каржылоого тигүү тармагы да жеткиликтүү болгонун билдирген.\n\nКошумча 2 млрд сом берилген кредиттердин мурунку лимиттен ашкан бөлүгүн — 0,8 млрд сомду — жаап, жаңы өтүнмөлөр үчүн резервди сактайт.",
+   "imageAlt": "Кыргызстандагы тигүү цехинде иштеп жаткан тигүүчүлөр",
+   "imageCaption": ""
+  },
+  "en": {
+   "title": "Kyrgyzstan raises preferential SME lending programme to 9.7 billion soms",
+   "summary": "The government added 2 billion soms to its preferential lending programme for small and medium-sized businesses. As of 29 December entrepreneurs had received 8.5 billion soms; garment makers borrow at 0%, other priority sectors at 6% a year.",
+   "body": "Kyrgyzstan's Cabinet of Ministers has increased funding for its preferential lending programme for small and medium-sized businesses by 2 billion soms, from 7.7 billion to 9.7 billion soms (about $111 million at the National Bank rate of 87.45 soms per dollar). The Ministry of Economy and Commerce announced the decision on 30 December.\n\nAccording to the ministry, entrepreneurs had received 8.5 billion soms in preferential loans as of 29 December 2026, more than the programme's previous limit. After the increase, about 1.2 billion soms remain available.\n\nGarment manufacturers receive interest-free loans as an anti-crisis measure. Small and medium-sized businesses in other priority sectors pay 6% a year. The programme runs for five years, and the funds go to expanding and modernising production, preserving and creating jobs, making domestic products more competitive and developing exports. Loans are issued by ABank, Eldik Bank and the microcredit company Entrepreneurship Development Fund.\n\nThe programme, \"Preferential lending to SMEs of the Kyrgyz Republic through interest rate subsidies\", was approved by Cabinet Order No. 1-r of 12 January 2026: the state subsidises the interest rates of authorised financial institutions. In February the Ministry of Economy said the programme would run until 2030 and that the garment industry had gained access to the preferential financing.\n\nThe additional 2 billion soms cover the 0.8 billion soms by which lending exceeded the previous limit and leave a reserve for new applications.",
+   "imageAlt": "Seamstresses at work in a garment workshop in Kyrgyzstan",
+   "imageCaption": ""
+  },
+  "zh": {
+   "title": "吉尔吉斯斯坦将中小企业优惠贷款规模增至97亿索姆",
+   "summary": "吉尔吉斯斯坦政府将中小企业优惠贷款计划规模增加20亿索姆。截至12月29日，企业家已获得85亿索姆贷款；缝纫企业贷款利率为0%，其他优先行业为年利率6%。",
+   "body": "吉尔吉斯斯坦内阁将中小企业优惠贷款计划的资金增加20亿索姆，由77亿索姆增至97亿索姆（按国家银行1美元兑87.45索姆的汇率计算，约合1.11亿美元）。经济和商务部于12月30日宣布了这一决定。\n\n据该部介绍，截至2026年12月29日，企业家已获得85亿索姆优惠贷款，超过该计划此前的额度。增资后，计划中尚余约12亿索姆。\n\n作为反危机措施，缝纫行业企业可获得无息贷款。其他优先行业的中小企业贷款年利率为6%。该计划为期五年，资金用于扩大生产和实现生产现代化、保留和创造就业岗位、提高国产商品竞争力以及发展出口。贷款由ABank、Eldik Bank和小额信贷公司“创业发展基金”发放。\n\n“通过利率补贴向吉尔吉斯共和国中小企业提供优惠贷款”计划由内阁2026年1月12日第1-r号令批准：国家对授权金融信贷机构的利率进行补贴。经济部曾于2月表示，该计划实施至2030年，缝纫行业也已获得优惠融资渠道。\n\n新增的20亿索姆弥补了贷款发放额超出此前额度的8亿索姆，并为新的申请保留了余额。",
+   "imageAlt": "吉尔吉斯斯坦一家缝纫车间里工作的缝纫工",
+   "imageCaption": ""
+  },
+  "tr": {
+   "title": "Kırgızistan KOBİ'lere yönelik imtiyazlı kredi programını 9,7 milyar soma çıkardı",
+   "summary": "Kırgızistan hükümeti küçük ve orta ölçekli işletmelere yönelik imtiyazlı kredi programına 2 milyar som ekledi. 29 Aralık itibarıyla girişimciler 8,5 milyar som kredi aldı; konfeksiyon işletmeleri yüzde 0, diğer öncelikli sektörler yıllık yüzde 6 faizle borçlanıyor.",
+   "body": "Kırgızistan Bakanlar Kabinesi, küçük ve orta ölçekli işletmelere yönelik imtiyazlı kredi programının finansmanını 2 milyar som artırarak 7,7 milyardan 9,7 milyar soma çıkardı (Ulusal Banka'nın dolar başına 87,45 somluk kuruyla yaklaşık 111 milyon dolar). Kararı 30 Aralık'ta Ekonomi ve Ticaret Bakanlığı duyurdu.\n\nBakanlığın verilerine göre girişimciler 29 Aralık 2026 itibarıyla 8,5 milyar som tutarında imtiyazlı kredi aldı; bu, programın önceki limitinin üzerinde. Artışla birlikte programda yaklaşık 1,2 milyar som kalıyor.\n\nKonfeksiyon sektöründeki işletmelere kriz önlemi olarak faizsiz kredi sağlanıyor. Diğer öncelikli sektörlerdeki küçük ve orta ölçekli işletmeler için faiz oranı yıllık yüzde 6. Beş yıllık program kapsamındaki kaynaklar üretimin genişletilmesi ve modernizasyonu, istihdamın korunması ve yeni iş yerleri yaratılması, yerli ürünlerin rekabet gücünün artırılması ve ihracatın geliştirilmesi için kullanılıyor. Kredileri ABank, Eldik Bank ve mikrokredi şirketi Girişimciliği Geliştirme Fonu veriyor.\n\n\"Faiz oranlarının sübvanse edilmesi yoluyla Kırgız Cumhuriyeti KOBİ'lerine imtiyazlı kredi\" programı, Bakanlar Kabinesi'nin 12 Ocak 2026 tarihli ve 1-r sayılı kararnamesiyle onaylandı: devlet, yetkili finans ve kredi kuruluşlarının faiz oranlarını sübvanse ediyor. Ekonomi Bakanlığı şubat ayında programın 2030'a kadar süreceğini ve konfeksiyon sektörünün de imtiyazlı finansmana erişim kazandığını açıklamıştı.\n\nEk 2 milyar som, kredi kullandırımının önceki limiti aştığı 0,8 milyar somu karşılıyor ve yeni başvurular için bir rezerv bırakıyor.",
+   "imageAlt": "Kırgızistan'da bir konfeksiyon atölyesinde çalışan dikiş işçileri",
+   "imageCaption": ""
+  },
+  "ar": {
+   "title": "قيرغيزستان ترفع برنامج القروض الميسرة للمشروعات الصغيرة والمتوسطة إلى 9.7 مليار سوم",
+   "summary": "زادت حكومة قيرغيزستان حجم برنامج القروض الميسرة للمشروعات الصغيرة والمتوسطة بمقدار 2 مليار سوم. وحتى 29 ديسمبر حصل رواد الأعمال على 8.5 مليار سوم، وتقترض مصانع الخياطة بفائدة 0%، وبقية القطاعات ذات الأولوية بفائدة 6% سنوياً.",
+   "body": "زاد مجلس الوزراء في قيرغيزستان تمويل برنامج القروض الميسرة للمشروعات الصغيرة والمتوسطة بمقدار 2 مليار سوم، من 7.7 مليار إلى 9.7 مليار سوم (نحو 111 مليون دولار وفق سعر البنك الوطني البالغ 87.45 سوم للدولار). وأعلنت وزارة الاقتصاد والتجارة القرار في 30 ديسمبر.\n\nووفقاً للوزارة، حصل رواد الأعمال حتى 29 ديسمبر 2026 على قروض ميسرة بقيمة 8.5 مليار سوم، وهو ما يتجاوز الحد السابق للبرنامج. وبعد الزيادة يتبقى في البرنامج نحو 1.2 مليار سوم.\n\nوتحصل مؤسسات صناعة الخياطة على قروض بلا فوائد بوصف ذلك إجراءً لمواجهة الأزمة. أما المشروعات الصغيرة والمتوسطة في القطاعات الأخرى ذات الأولوية فتبلغ الفائدة عليها 6% سنوياً. ومدة البرنامج خمس سنوات، وتوجَّه أمواله إلى توسيع الإنتاج وتحديثه، والحفاظ على فرص العمل وخلق وظائف جديدة، ورفع القدرة التنافسية للمنتجات المحلية وتطوير الصادرات. وتمنح القروض كل من ABank وEldik Bank وشركة التمويل الأصغر «صندوق تنمية ريادة الأعمال».\n\nوقد أُقر برنامج «الإقراض الميسر لمشروعات الأعمال الصغيرة والمتوسطة في جمهورية قيرغيزستان عبر دعم أسعار الفائدة» بموجب أمر مجلس الوزراء رقم 1-r الصادر في 12 يناير 2026، إذ تدعم الدولة أسعار الفائدة لدى المؤسسات المالية والائتمانية المعتمدة. وكانت وزارة الاقتصاد قد أعلنت في فبراير أن البرنامج يمتد حتى عام 2030 وأن قطاع الخياطة بات مشمولاً بالتمويل الميسر.\n\nوتغطي الـ2 مليار سوم الإضافية مبلغ 0.8 مليار سوم الذي تجاوزت به القروض الممنوحة الحد السابق، وتُبقي احتياطياً للطلبات الجديدة.",
+   "imageAlt": "عاملات خياطة في ورشة لصناعة الملابس في قيرغيزستان",
+   "imageCaption": ""
+  }
+ }
+}
